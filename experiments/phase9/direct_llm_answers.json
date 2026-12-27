@@ -1,0 +1,602 @@
+{
+ "bcc377fbed2fbeed370b6842": {
+  "label": "expected_behavior",
+  "rationale": "A 404 error on a URL explicitly named 'missing-page' is the standard and expected response for a non-existent resource.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "3c28033c77121046a36e5221": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from being served, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "c0e7a7501c7ebc4ba07bc547": {
+  "label": "confirmed_defect",
+  "rationale": "A JavaScript exception indicating an attempt to access a property of undefined is a clear functional defect that prevents the page from rendering correctly.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "1cb9be746d6268721002f972": {
+  "label": "confirmed_defect",
+  "rationale": "A 404 error on a resource like an image indicates a broken link or missing file that should be present on the page.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6d20b3193e5455124e9b6718": {
+  "label": "confirmed_defect",
+  "rationale": "A 404 error on a stylesheet resource indicates a broken link or missing file that prevents the page from rendering correctly.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "ea56f19fffdcbf8185688c37": {
+  "label": "confirmed_defect",
+  "rationale": "A 404 error on a script resource indicates a broken dependency or missing file that prevents the page from functioning as intended.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6612bb18d1f335b444b34f6c": {
+  "label": "uncertain",
+  "rationale": "A 500 Internal Server Error is ambiguous because it could be a persistent backend defect or a transient infrastructure failure, and the agent's low confidence score further complicates the diagnosis.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "05e376380e58c1db0eac2a05": {
+  "label": "environment_failure",
+  "rationale": "The error 'net::ERR_EMPTY_RESPONSE' combined with the low agent confidence and the URL path 'network-fail' strongly suggests a transient network issue or server-side instability rather than a reproducible code defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6415d43a24836c26866a4a01": {
+  "label": "confirmed_defect",
+  "rationale": "A console error indicating a missing configuration key suggests a genuine implementation flaw where the application fails to initialize properly due to incomplete data.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "3c0a897bc42402b8934d33e9": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score of 0.55 combined with a 500 error suggests the issue might be a transient server-side glitch rather than a reproducible defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "32d254e962f015a840bca5de": {
+  "label": "confirmed_defect",
+  "rationale": "The JavaScript error 'Cannot read properties of undefined' triggered by a user interaction indicates a clear failure in the application's frontend logic.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "eaf77059b98d94bc1f7de0b4": {
+  "label": "environment_failure",
+  "rationale": "The resource URL contains the term 'flaky-data' and the agent's low confidence score suggests the 500 error is likely a transient server-side issue rather than a persistent code defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "90c598452b71fbedb3bac4ac": {
+  "label": "uncertain",
+  "rationale": "A 404 error on a URL named 'legacy' is ambiguous without further context, as it could be a broken link or an intentionally decommissioned page.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "019a00e90c313ab1e9eb170f": {
+  "label": "expected_behavior",
+  "rationale": "A 403 Forbidden error on a members-only page is standard behavior for an unauthenticated or unauthorized user.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "540555ba1898334b37a73e49": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on an API endpoint indicates a server-side failure that prevents the application from functioning as intended.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "e10118f843b6980a3f52e209": {
+  "label": "agent_mistake",
+  "rationale": "The agent reported a 404 error for a URL ('/missing-page') that does not match the resource it was supposedly testing ('/about'), suggesting the agent attempted to access a non-existent path.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "a66255e08e8e141d77db2769": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from loading, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "c59b6029d0b4a48ee6ae3a33": {
+  "label": "confirmed_defect",
+  "rationale": "A TypeError indicating a method is not a function on a live page suggests a broken JavaScript implementation that requires developer intervention.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "1f00fe417b7a8e42cfa72ba1": {
+  "label": "confirmed_defect",
+  "rationale": "The application is attempting to load a stylesheet that returns a 404 error, which indicates a broken resource reference on the products page.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "49a507bba53a2a3be743a2de": {
+  "label": "uncertain",
+  "rationale": "The report lacks a description of the actual issue, error message, or observed behavior, making it impossible to determine if a defect exists.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "df528e71bc567955a183235c": {
+  "label": "uncertain",
+  "rationale": "The report lacks a message, error description, or specific evidence of a failure, making it impossible to determine if a bug exists.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "48b51b875c1983a452d05a87": {
+  "label": "expected_behavior",
+  "rationale": "The URL path /pricing-old strongly suggests a legacy page that has been intentionally removed or deprecated.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "5ef321c574f63e08260fbf95": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from loading, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "bd73a12eca9aaa085f88bb20": {
+  "label": "confirmed_defect",
+  "rationale": "A 404 error on a required stylesheet indicates a broken link or missing asset that prevents the page from rendering correctly.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "049c5992b27aa8ae06cd7b8a": {
+  "label": "confirmed_defect",
+  "rationale": "A 404 error on a requested image resource indicates a broken link or missing file that should be present on the page.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "d00fc4bf0fa6f700d7b8332f": {
+  "label": "expected_behavior",
+  "rationale": "The URL path 'legacy-v1' strongly suggests a deprecated resource that is intentionally no longer available.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "c1f5d4ac0321828defc21bb2": {
+  "label": "expected_behavior",
+  "rationale": "An HTTP 410 Gone status code indicates that the resource was intentionally removed and is no longer available, which is standard and expected behavior for such a response.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "ebcf8fe547d34c1179904b0a": {
+  "label": "expected_behavior",
+  "rationale": "A 403 Forbidden error on a staff directory page is standard behavior for an unauthenticated agent attempting to access restricted administrative content.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "d7b48523cb817fb1733c9c2b": {
+  "label": "uncertain",
+  "rationale": "A 404 error on a beta page could be a legitimate broken link or an intentional state for a page that is currently unpublished or restricted, making it impossible to determine the cause without further context.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "d81562a891bbb3a58e5037ad": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from loading, which is a functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "12c6e41c0a7c60a37f14330b": {
+  "label": "environment_failure",
+  "rationale": "A 502 Bad Gateway error typically indicates a transient server-side communication issue between upstream servers rather than a defect in the application code itself.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "88d91f05818dbcdff4adbaca": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score combined with a 404 error on a user-specific API endpoint makes it unclear if the user was authenticated or if the endpoint is simply inaccessible in this context.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "f207d2c4c1a941de6374b1a9": {
+  "label": "environment_failure",
+  "rationale": "A 503 Service Unavailable error typically indicates a transient server-side issue or temporary overload rather than a persistent code defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6e203239fdabbf8e90f556ab": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from loading, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "070eddce826a5c1ac8d2bb2d": {
+  "label": "uncertain",
+  "rationale": "A 500 Internal Server Error is ambiguous without further context, as it could be a persistent backend defect or a transient infrastructure failure, and the agent's low confidence score further complicates the classification.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "e1005dd7584c7849e8a045ca": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from loading, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "57c63a75515a3b1600d4d09c": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a live API endpoint indicates a server-side failure that prevents the application from functioning as intended.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "3644864dc519ee82a9f4c838": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a standard API endpoint indicates a server-side failure that prevents the application from functioning as intended.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "25051ad54339851dac632da9": {
+  "label": "uncertain",
+  "rationale": "A 401 Unauthorized error on a session endpoint is often expected behavior when a user is not logged in, and the agent's low confidence score suggests it may not have correctly established the necessary authentication context.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "4813cf941162a373ce0a7bc4": {
+  "label": "uncertain",
+  "rationale": "A 403 Forbidden error on an export endpoint is often expected behavior for unauthorized users, and the agent's low confidence score suggests it may not have correctly authenticated or navigated the page.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "9b1361c793dea515df69485d": {
+  "label": "confirmed_defect",
+  "rationale": "The JavaScript error 'Cannot read properties of undefined' triggered by a user interaction indicates a clear failure in the application's code logic when attempting to open the editor.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "1ffce428c7d8c9977ee43b96": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a standard API endpoint triggered by a user action indicates a clear server-side failure that requires investigation.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "a1ec80dfbd237955db6b74ba": {
+  "label": "confirmed_defect",
+  "rationale": "A JavaScript exception indicating an attempt to access a property of null suggests a coding error where an object is expected but not initialized, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "de1b7eb1dc5b57e1a366a578": {
+  "label": "confirmed_defect",
+  "rationale": "The error message explicitly indicates a missing configuration key, which is a functional failure in the application's data handling.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6e9079db517b681a54338e23": {
+  "label": "uncertain",
+  "rationale": "A deprecation notice is a warning for developers about future changes rather than a functional bug or current failure of the site.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "88d2aba5b17a23cdbc3b7463": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a static resource indicates a server-side failure that prevents the resource from loading correctly.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "a818ea6cf652dee54d8aab8d": {
+  "label": "environment_failure",
+  "rationale": "A 500 Internal Server Error is typically a transient server-side issue rather than a reproducible functional defect in the client-side code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "90119bd99dc6f84b5a23a1d5": {
+  "label": "uncertain",
+  "rationale": "The report contains conflicting information, as the error message refers to a 503 error on a search endpoint while the metadata reports a 500 error on a profile endpoint, making it impossible to verify the specific failure.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "5742d13f7fe72cebaa20c72c": {
+  "label": "agent_mistake",
+  "rationale": "The report contains conflicting information, as the resource URL and the error message refer to two completely different endpoints, making the agent's claim unreliable.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "bb79acb7d3172f74e07eba6f": {
+  "label": "confirmed_defect",
+  "rationale": "The report indicates a server-side 500 error on a critical API endpoint, which is a clear functional failure regardless of the inconsistency in the resource URL field.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "c8625a4cdc5c41d864d4bc69": {
+  "label": "confirmed_defect",
+  "rationale": "The JavaScript exception 'Cannot read properties of undefined' triggered by a user interaction indicates a clear failure in the application's code logic when attempting to open the export dialog.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6004f3f375c1539eeea4aabf": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a critical action like 'Pay now' indicates a server-side failure that prevents the user from completing a core transaction.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "286352b9b6722dbd0b9d7140": {
+  "label": "confirmed_defect",
+  "rationale": "A TypeError indicating a missing function on a core UI component like 'panel' suggests a broken code deployment or a regression in the application logic.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "72a3ea7b4fe49dc31add4def": {
+  "label": "confirmed_defect",
+  "rationale": "A ReferenceError indicating a missing library dependency like 'chartLib' is a clear functional defect in the client-side code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "195b9f94a666e10be08baa4a": {
+  "label": "uncertain",
+  "rationale": "A 404 error on a dated URL like /team-2019 could be a broken link or an intentionally removed page, and the report lacks sufficient context to determine if the link should still be active.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "45ce34be3a0aff08c7aaf9bd": {
+  "label": "environment_failure",
+  "rationale": "A 503 Service Unavailable error typically indicates a transient server-side issue or temporary overload rather than a permanent defect in the application code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "f1d78d1d3ec88a254e407360": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score combined with a 404 error on a specific script file makes it unclear if this is a genuine deployment issue or a transient network or caching problem.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "3c07ed91e579b7416cb560a4": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score combined with a missing resource error suggests the agent might be misinterpreting a conditional loading state or a transient network issue rather than a definitive site defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "d2415e496a26acc2677b1128": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a static image resource indicates a server-side failure that prevents the asset from loading correctly.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "89e85f5ed3861376647f8641": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a static resource like an image indicates a server-side failure that prevents the resource from being served correctly.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "25c0b7f21d3ca5f155eb475a": {
+  "label": "uncertain",
+  "rationale": "A 404 error on a specific document URL without further context on whether that document is expected to exist makes it impossible to determine if this is a broken link or simply a non-existent resource.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "5516d0a8c18fbd5d65b46948": {
+  "label": "expected_behavior",
+  "rationale": "A 403 Forbidden error on an intranet resource is standard behavior for an unauthenticated or unauthorized automated agent attempting to access restricted internal content.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "03d78a022a28ebb909685da4": {
+  "label": "uncertain",
+  "rationale": "A 404 error on a page like '/archive' could be a broken link or an intentionally removed page, and the agent's low confidence score suggests it cannot distinguish between a genuine defect and expected behavior.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "98a437f0b8008970dd6192c5": {
+  "label": "expected_behavior",
+  "rationale": "An HTTP 410 status code explicitly indicates that the resource has been intentionally removed and is no longer available, which is standard behavior for expired content.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "0deba94f95abe8fbbdf4d87b": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the API from fulfilling a valid request, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "7c6e5c50b74e1f386bf321c3": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score combined with a 404 error on an API endpoint makes it unclear if this is a genuine defect or an issue with the agent's authentication state or environment configuration.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "46aa4fe450c8785782a1f61d": {
+  "label": "environment_failure",
+  "rationale": "A 502 Bad Gateway error typically indicates a transient server-side communication issue between upstream servers rather than a defect in the application code itself.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "c18abaeec8c08aff1a908048": {
+  "label": "environment_failure",
+  "rationale": "A 504 Gateway Timeout is a server-side error typically caused by transient network issues or server overload rather than a specific defect in the application code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "9bd30f8de243f73a4b4027e1": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the API from fulfilling a valid request, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "bedfe87f75b95900631c49b9": {
+  "label": "environment_failure",
+  "rationale": "A 500 Internal Server Error on an API endpoint often indicates a transient server-side issue or infrastructure instability rather than a persistent code defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "fe96fede85d62c160c4ad051": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from loading, which is a functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "f440de03ff8aff9cf7594527": {
+  "label": "uncertain",
+  "rationale": "A 500 Internal Server Error is ambiguous and could be a transient server glitch, a persistent code defect, or an infrastructure issue, and the agent's low confidence score further complicates a definitive classification.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "1d69c472e61fef117812d71d": {
+  "label": "uncertain",
+  "rationale": "A 401 Unauthorized error on an authentication endpoint is often expected behavior when a user is not logged in, and the low agent confidence suggests the test environment may not have been properly authenticated.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "17a475d776f411cf830a828b": {
+  "label": "expected_behavior",
+  "rationale": "A 403 Forbidden error on an administrative endpoint is standard behavior for an unauthenticated or unauthorized testing agent.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "87ed9eb1b3c1271a937d378a": {
+  "label": "confirmed_defect",
+  "rationale": "A 'cartApi is not defined' JavaScript exception indicates a broken dependency or missing script initialization that prevents the cart widget from functioning.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "b506453619e642ffa73d274c": {
+  "label": "confirmed_defect",
+  "rationale": "The JavaScript error 'Cannot read properties of undefined' triggered by a user interaction indicates a clear failure in the application's logic when handling the 'Next slide' action.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "f07e2cf4994e9c163d65527c": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score combined with a specific schema mismatch error suggests a potential data issue that requires manual verification to determine if it is a genuine code defect or a transient data state.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "e3832ac2a6628b68e7661650": {
+  "label": "environment_failure",
+  "rationale": "A 503 Service Unavailable error typically indicates a temporary server-side issue or maintenance, rather than a persistent functional defect in the application code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "215d497dd090e9bea112981a": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a static resource indicates a server-side failure that prevents the resource from loading correctly.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "33ad99127cc2c87028edfb2e": {
+  "label": "expected_behavior",
+  "rationale": "A console notice indicating that the site is running in debug mode is a standard developer configuration and not a functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "3fdd132deccd4eb8bd3ebe0b": {
+  "label": "expected_behavior",
+  "rationale": "The message indicates a deprecation warning rather than a functional failure, suggesting the legacy widget is intentionally still in use.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "ed370c8bbb16f594e9b89fdf": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score combined with a 500 server error makes it unclear if this is a persistent defect or a transient server-side issue.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6116cc2e734c242a4dd53d40": {
+  "label": "agent_mistake",
+  "rationale": "The report contains contradictory information, with the error message referencing a different URL than the resource URL field, suggesting the agent failed to accurately capture the failure context.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "2756c31793964159e0e00697": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a critical API endpoint like the cart indicates a server-side failure that prevents core functionality from working.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "69f8873eed2a0e93420078bf": {
+  "label": "confirmed_defect",
+  "rationale": "The JavaScript error 'Cannot read properties of undefined' triggered by a user interaction indicates a clear failure in the application's frontend logic.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "2d5a125519ef8b44ffd940a3": {
+  "label": "environment_failure",
+  "rationale": "An HTTP 503 Service Unavailable error typically indicates a transient server-side issue or temporary overload rather than a permanent defect in the application code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "b9273c085de313f73318d613": {
+  "label": "confirmed_defect",
+  "rationale": "A TypeError indicating a missing function on a grid object is a clear JavaScript runtime error that prevents the page from functioning as intended.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "66d5e1e0fef7660cbcde7cc4": {
+  "label": "expected_behavior",
+  "rationale": "The URL refers to a dated resource (careers-2018) which is likely an intentionally removed or archived page rather than a functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "0b018e408f07987ae69c68af": {
+  "label": "environment_failure",
+  "rationale": "A 502 Bad Gateway error indicates a server-side communication issue between upstream servers, which is typically transient or infrastructure-related rather than a defect in the application code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "00c4c0ea122612ab6b10886e": {
+  "label": "uncertain",
+  "rationale": "A 404 error on an analytics script is often a false positive or a minor configuration issue that does not necessarily indicate a functional defect in the application's core features, and the agent's low confidence score further supports this ambiguity.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6aff5392159b7e88968edec7": {
+  "label": "confirmed_defect",
+  "rationale": "A 404 error on a stylesheet resource indicates a broken link or missing file that prevents the page from rendering correctly as intended.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "b5ee5dc948a988179db8e49a": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score of 0.55 combined with a 404 error on a static image resource suggests the report may be a false positive or a transient network issue rather than a confirmed functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "4f33dfaf4b597dd585316df6": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a static resource like an image indicates a server-side failure that prevents the asset from loading correctly.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "b39e3bb832e9846612478e60": {
+  "label": "uncertain",
+  "rationale": "A 404 error on a 'beta-docs' page could be a legitimate broken link or an intentionally removed/unreleased page, and the agent's low confidence score suggests ambiguity.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "7e29bdfe14c4c678de3a7451": {
+  "label": "expected_behavior",
+  "rationale": "A 403 Forbidden error on a URL path named 'partners-only' indicates that the resource is intentionally restricted to authorized users, which is standard behavior rather than a defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "f205eddb6db865b3b032f90f": {
+  "label": "expected_behavior",
+  "rationale": "An HTTP 410 Gone status code indicates that the resource was intentionally removed and is no longer available, which is the correct behavior for this response code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "64b31b45fe9497b311fbf9a3": {
+  "label": "expected_behavior",
+  "rationale": "A 403 Forbidden error on a page titled 'members-lounge' is the standard and expected response for an unauthenticated or unauthorized user attempting to access restricted content.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "13bff50195df0e6ae4252316": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from loading, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "b9776d11e37fc158f8e18da9": {
+  "label": "confirmed_defect",
+  "rationale": "A 404 error on a core API endpoint like /api/v3/profile while accessing the profile view page indicates a broken resource or incorrect API path that prevents the page from functioning.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "387142235ae80691f40d2e72": {
+  "label": "environment_failure",
+  "rationale": "A 502 Bad Gateway error typically indicates a transient server-side communication issue between upstream servers rather than a defect in the application code itself.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "2240f9b959265891e200734c": {
+  "label": "environment_failure",
+  "rationale": "A 504 Gateway Timeout error typically indicates a transient server-side issue or network latency rather than a persistent functional defect in the application code.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "bbc76778471bebc4c70aaf77": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the API from functioning as intended, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "d9ffbd875c61fe5a2ab5ed3c": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the requested resource from loading, which is a clear functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "b3a37a53a2eb7dd6b4fa763e": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error indicates a server-side failure that prevents the API from fulfilling a valid request, which is a functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "b1f57e41665e186ca25e8c18": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a standard health-check endpoint like /ping indicates a persistent server-side failure that requires developer attention.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "8deb90c72ed315382ae661d2": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score and the 401 Unauthorized status suggest the agent may not have been properly authenticated, making it unclear if this is a genuine defect or a test setup issue.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "78612c0035e7556d26dfadeb": {
+  "label": "expected_behavior",
+  "rationale": "A 403 Forbidden error on a staff-only API endpoint is the standard security response when an unauthenticated or unauthorized user attempts to access restricted resources.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "bbce81802864dd313a659846": {
+  "label": "confirmed_defect",
+  "rationale": "A 'settingsStore is not defined' JavaScript exception indicates a clear coding error where a required dependency is missing or improperly scoped, causing the page to break.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "ed3defa1b19c4caea86811dd": {
+  "label": "confirmed_defect",
+  "rationale": "The JavaScript error 'Cannot read properties of undefined' triggered by a user interaction indicates a clear coding flaw where an object is not properly initialized before being accessed.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "d2eef5e66e8db3fefe8545f2": {
+  "label": "uncertain",
+  "rationale": "The low agent confidence score and the vague nature of the console error message make it impossible to determine if this is a genuine code defect or a transient parsing issue without further investigation.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "5194fd8cd5296695fd397afe": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a functional API endpoint triggered by a user action indicates a clear server-side failure that requires investigation.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "99767875da78620ba3df28dd": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error on a static resource indicates a server-side failure that prevents the application from loading necessary dependencies.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "1069c2efb2fb1e9634a75cb9": {
+  "label": "expected_behavior",
+  "rationale": "A console message indicating a development build is an informational notice for developers and not a functional defect.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "9d68ad29cf0dea9603cdaa0d": {
+  "label": "expected_behavior",
+  "rationale": "A deprecation warning is an informational message for developers regarding future changes, not a functional defect or runtime error that impacts the user experience.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "0fa969a813f1515cc394a61f": {
+  "label": "uncertain",
+  "rationale": "The agent reports a low confidence score and there is a discrepancy between the resource URL and the error message URL, making it unclear if a genuine defect exists.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "9fc4c29d68439c2541f85edc": {
+  "label": "agent_mistake",
+  "rationale": "The report contains conflicting information, as the resource URL field points to an image while the error message references a non-existent careers page, indicating an inconsistent or unreliable report.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "6f7f392a369ff8cd0daebd40": {
+  "label": "confirmed_defect",
+  "rationale": "The report indicates a server-side 500 error on a specific API endpoint, which is a clear functional failure regardless of the discrepancy in the resource URL field.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "c4a12ffb2710bee5f5ea1a3b": {
+  "label": "confirmed_defect",
+  "rationale": "The JavaScript exception 'Cannot read properties of undefined' triggered by a user interaction indicates a clear coding error in the application's logic.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "0e702ff9e5fde4f6e4d7aa0e": {
+  "label": "confirmed_defect",
+  "rationale": "A 500 Internal Server Error triggered by a user action indicates a server-side failure that prevents the requested functionality from completing.",
+  "model": "gemini-3.1-flash-lite"
+ },
+ "ff9d12e55c302bf25c178d5c": {
+  "label": "confirmed_defect",
+  "rationale": "A JavaScript TypeError indicating a missing function on a defined object is a clear indicator of a code-level defect that prevents proper page functionality.",
+  "model": "gemini-3.1-flash-lite"
+ }
+}

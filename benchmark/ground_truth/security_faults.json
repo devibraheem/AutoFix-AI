@@ -1,0 +1,44 @@
+{
+  "description": "Seeded configuration weaknesses of benchmark/security/server.py (derived from how the app was written, NOT from scanner output). Same-author benchmark: it shows detection of faults the app was designed to contain, not general accuracy.",
+  "insecure": {
+    "expected_confirmed": [
+      {"wtype": "hdr.csp_missing", "where": "every HTML page"},
+      {"wtype": "hdr.xfo_missing", "where": "every HTML page"},
+      {"wtype": "hdr.xcto_missing", "where": "every response"},
+      {"wtype": "hdr.referrer_policy_missing", "where": "every HTML page"},
+      {"wtype": "hdr.permissions_policy_missing", "where": "every HTML page"},
+      {"wtype": "cookie.no_httponly", "name": "session"},
+      {"wtype": "cookie.no_httponly", "name": "prefs"},
+      {"wtype": "cookie.no_samesite", "name": "session"},
+      {"wtype": "cookie.no_samesite", "name": "prefs"},
+      {"wtype": "cookie.loose_scope", "name": "prefs"},
+      {"wtype": "disclosure.server_version", "where": "Server: Apache/2.4.29 (Ubuntu)"},
+      {"wtype": "disclosure.x_powered_by", "where": "X-Powered-By: PHP/5.6.40"},
+      {"wtype": "cors.wildcard", "where": "/api/data (ACAO * with credentials)"},
+      {"wtype": "info.directory_listing", "where": "/files/"},
+      {"wtype": "info.error_disclosure", "where": "/error (stack trace)"},
+      {"wtype": "info.private_ip", "where": "/ (10.20.30.40 in markup)"},
+      {"wtype": "html.sri_missing", "where": "/ (external script without integrity)"},
+      {"wtype": "html.cross_domain_script", "where": "/ (script from another domain)"}
+    ],
+    "expected_potential": [
+      {"wtype": "disclosure.version_known_vulns", "where": "banner-based (PHP 5.6.40 / Apache 2.4.29)"},
+      {"wtype": "lib.vulnerable_js", "where": "/static/jquery-1.8.1.min.js (version banner)"},
+      {"wtype": "info.suspicious_comments", "where": "/ (HTML comment with a TODO/debug note)"},
+      {"wtype": "html.csrf_token_absent", "where": "/login (form without CSRF token; heuristic)"}
+    ],
+    "not_checked_on_loopback": ["transport.*", "form.password_over_http"]
+  },
+  "secure": {
+    "expected_confirmed": [],
+    "tolerated_potential_leads": [
+      {"wtype": "html.csrf_token_absent", "why": "ZAP heuristic: the login form has no CSRF token field (the benchmark has no state-changing handler)"},
+      {"wtype": "info.error_disclosure", "why": "ZAP flags any HTTP 500 page; A3's independent check finds no error text, so it stays a low-confidence potential lead"}
+    ]
+  },
+  "tls": {
+    "selfsigned": {"expected_confirmed": ["transport.cert_untrusted"], "expected_absent": ["transport.cert_expired", "transport.cert_hostname"]},
+    "expired": {"expected_confirmed": ["transport.cert_expired"], "expected_absent": ["transport.cert_hostname"]},
+    "legacy": {"expected_confirmed": ["transport.legacy_tls"], "expected_absent": ["transport.cert_hostname"]}
+  }
+}

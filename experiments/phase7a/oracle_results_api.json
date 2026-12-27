@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-05T04:01:27.631Z",
+  "node": "v24.16.0",
+  "results": [
+    {
+      "app": "api",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 9.3,
+      "total": 10,
+      "passed": 10,
+      "failed": []
+    },
+    {
+      "app": "api",
+      "case_id": "API-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 9.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F01] a 500 response shows an error with a retry button, not a list",
+          "tag": "API-F01",
+          "message": "Error: expect(received).toMatch(expected)\n\nExpected pattern: /500/\nReceived string:  \"The server sent an unexpected response.\"\n    at Object.toMatch (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\api\\api.test.tsx:66:40)\n    at Generator.next (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 15.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F02] a request that never answers ends with a timeout error",
+          "tag": "API-F02",
+          "message": "Error: Unable to find an element with testID: posts-error\n\n<RNCSafeAreaProvider>\n  <RNSScreenStack>\n    <RNSScreen\n      aria-hidden={false}"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 18.4,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F03] a 200 response with an unexpected JSON shape is rejected with an error message",
+          "tag": "API-F03",
+          "message": "Error: Unable to find an element with testID: posts-error\n\n<RNCSafeAreaProvider>\n  <RNSScreenStack>\n    <RNSScreen\n      aria-hidden={false}"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-F04",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 9.9,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F04] refreshing replaces the list instead of appending to it",
+          "tag": "API-F04",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 3\nReceived: 6\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\api\\api.test.tsx:105:21)\n    at Generator.next (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-F05",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 23.2,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F05] old data kept after a failed refresh is labelled as an outdated copy",
+          "tag": "API-F05",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\api\\api.test.tsx:114:42)\n    at Generator.next (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-R01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 31.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-R01] a 401 response is rejected with a session-expired state that leads to sign-in",
+          "tag": "API-R01",
+          "message": "Error: Unable to find an element with testID: posts-session-expired\n\n<RNCSafeAreaProvider>\n  <RNSScreenStack>\n    <RNSScreen\n      aria-hidden={false}"
+        }
+      ]
+    }
+  ]
+}

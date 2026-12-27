@@ -1,0 +1,17 @@
+[
+  {
+    "profile": "insecure",
+    "tls": null,
+    "status": "completed",
+    "scanner": "ok",
+    "note": "same-author benchmark: not a measure of general accuracy",
+    "expected_confirmed": 18,
+    "expected_confirmed_found": 18,
+    "expected_confirmed_missing": [],
+    "unexpected_confirmed": [],
+    "expected_potential": 4,
+    "expected_potential_found": 4,
+    "expected_potential_missing": [],
+    "extra_potential_leads": []
+  }
+]

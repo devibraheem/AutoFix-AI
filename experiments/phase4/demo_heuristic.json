@@ -1,0 +1,6363 @@
+{
+  "report_version": 1,
+  "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+  "status": "completed",
+  "error": null,
+  "stop_reason": "budget_max_steps",
+  "objective": "Explore the application, find functional defects and validate them.",
+  "target_url": "http://127.0.0.1:50912",
+  "started_at": "2026-12-05T14:11:54.468038+00:00",
+  "finished_at": "2026-12-05T14:13:13.223327+00:00",
+  "authorization": {
+    "attested": true,
+    "scope_origin": "http://127.0.0.1:50912",
+    "dev_local_target": true,
+    "resolved_ips": [
+      "127.0.0.1"
+    ]
+  },
+  "agents": {
+    "selected": [
+      "a1_functional",
+      "a5_validation"
+    ],
+    "unavailable": [
+      "a6_repair",
+      "a7_verification"
+    ]
+  },
+  "planner": {
+    "configured": "heuristic",
+    "llm_degraded": false,
+    "plan_sources": [
+      "heuristic"
+    ]
+  },
+  "budget": {
+    "max_steps": 14,
+    "max_seconds": 180,
+    "max_pages": 15,
+    "max_plan_retries": 2,
+    "max_validations": 12,
+    "step_timeout_seconds": 30,
+    "validation_timeout_seconds": 120
+  },
+  "usage": {
+    "steps": 14,
+    "seconds": 78.03,
+    "pages": 11,
+    "validations": 11,
+    "plan_rejections": 0,
+    "duplicates_avoided": 65,
+    "plan_source": "heuristic",
+    "reject_streak": 0
+  },
+  "execution_cost": {
+    "wall_seconds": 78.76,
+    "steps": 14,
+    "pages_visited": 11,
+    "llm": {
+      "requests": 0,
+      "total_tokens": 0,
+      "note": "no LLM used"
+    },
+    "aibv_tests_executed": 40,
+    "aibv_normalised_cost": 1718.18
+  },
+  "summary": {
+    "findings": 11,
+    "validated": 11,
+    "confirmed_defects": 10,
+    "repair_eligible": 9,
+    "held_unvalidated": 0,
+    "contradictions": 0,
+    "errors": 0,
+    "blocked_requests": 0,
+    "injection_phrases_removed": [],
+    "evidence_items": 63
+  },
+  "findings": [
+    {
+      "finding_id": "5d98d3e2-44be-4c38-8bb5-f6625fed078f",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Broken link (HTTP 404): 127.0.0.1:50912/missing-page",
+      "description": "GET http://127.0.0.1:50912/missing-page -> HTTP 404 Not Found\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "medium",
+      "confidence": 0.65,
+      "affected_resource": "http://127.0.0.1:50912/missing-page",
+      "evidence_ids": [
+        "845dee23-8831-4e7c-a054-809c090f2b8f",
+        "490088d8-03d5-498a-ba66-98c8c7a35c43",
+        "55146305-305f-40ca-bfd1-ca2214d7543f",
+        "c0998d98-ed35-4bb3-a81a-511315124def",
+        "04fc3433-d098-463d-979a-33208065e3d1"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open the start page",
+          "Follow link 'Old pricing' (http://127.0.0.1:50912/missing-page)"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 404",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/missing-page"
+          ],
+          "first_seen": "2026-12-05T14:11:57.867187+00:00",
+          "kind": "http_error",
+          "signature": {
+            "kind": "http_error",
+            "status": 404,
+            "method": "GET",
+            "resource_type": "document",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/missing-page",
+            "page_url": "http://127.0.0.1:50912/missing-page",
+            "message": "GET http://127.0.0.1:50912/missing-page -> HTTP 404 Not Found",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:11:58.421244Z"
+    },
+    {
+      "finding_id": "3f30f37c-993c-4582-b05b-6a502e5468c2",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Page returns HTTP 500: 127.0.0.1:50912/server-error",
+      "description": "GET http://127.0.0.1:50912/server-error -> HTTP 500 Internal Server Error\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.6,
+      "affected_resource": "http://127.0.0.1:50912/server-error",
+      "evidence_ids": [
+        "556d4574-2b80-436f-a516-fed8d67a0404",
+        "4bcfd1c1-fa8c-4bf7-89c6-a5264662a3f7",
+        "cdfede5d-e97a-4c05-aba6-5ad458948c96",
+        "dc82bcf3-0e44-44c3-9593-829422fb64f2",
+        "442c27ab-eef4-43f0-a9bc-ae21baf4f3ed"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open the start page",
+          "Follow link 'Reports' (http://127.0.0.1:50912/server-error)"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 500",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/server-error"
+          ],
+          "first_seen": "2026-12-05T14:11:58.439935+00:00",
+          "kind": "http_error",
+          "signature": {
+            "kind": "http_error",
+            "status": 500,
+            "method": "GET",
+            "resource_type": "document",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/server-error",
+            "page_url": "http://127.0.0.1:50912/server-error",
+            "message": "GET http://127.0.0.1:50912/server-error -> HTTP 500 Internal Server Error",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:11:59.006476Z"
+    },
+    {
+      "finding_id": "9a88995c-3eb2-433e-9a54-924083231be9",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Uncaught JavaScript exception: Cannot read properties of undefined (reading 'render')",
+      "description": "Cannot read properties of undefined (reading 'render')\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "runtime_error",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:50912/js-error",
+      "evidence_ids": [
+        "2a6811a8-8ab5-4021-a404-18f0dad7f0da",
+        "3c47ed2a-4b05-4c47-922d-27db977702a4",
+        "add5de6b-592a-4165-83f2-59bf5e9e94b2",
+        "ad5c595b-8447-4c85-875f-53dcbb34f0a3",
+        "07672792-1576-43c0-99f4-7f9d0a3be535"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/js-error"
+        ],
+        "expected": "No uncaught exceptions",
+        "actual": "Cannot read properties of undefined (reading 'render')",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/js-error"
+          ],
+          "first_seen": "2026-12-05T14:11:59.038388+00:00",
+          "kind": "js_exception",
+          "signature": {
+            "kind": "js_exception",
+            "status": null,
+            "method": null,
+            "resource_type": null,
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/js-error",
+            "page_url": "http://127.0.0.1:50912/js-error",
+            "message": "Cannot read properties of undefined (reading 'render')",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:11:59.497077Z"
+    },
+    {
+      "finding_id": "af2b2209-f4cc-4328-9f03-ecf360a499d9",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Missing resource (image, HTTP 404): 127.0.0.1:50912/img/missing-banner.png",
+      "description": "GET http://127.0.0.1:50912/img/missing-banner.png -> HTTP 404 Not Found\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "low",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50912/img/missing-banner.png",
+      "evidence_ids": [
+        "f37f5e43-ccf9-4044-987d-c7d76793a980",
+        "44dbd763-c744-45ab-9269-d0201fb5cf58",
+        "a7fcc3d1-87e0-4737-97cd-c6ae3bdd6e80",
+        "79e40309-7eeb-4241-aa59-340e79d89a46",
+        "bf5ad65c-8a7c-4d8b-878e-f10c17a1b854"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/missing-resources"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 404",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/missing-resources"
+          ],
+          "first_seen": "2026-12-05T14:11:59.547885+00:00",
+          "kind": "resource_error",
+          "signature": {
+            "kind": "resource_error",
+            "status": 404,
+            "method": "GET",
+            "resource_type": "image",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/img/missing-banner.png",
+            "page_url": "http://127.0.0.1:50912/missing-resources",
+            "message": "GET http://127.0.0.1:50912/img/missing-banner.png -> HTTP 404 Not Found",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:12:00.079827Z"
+    },
+    {
+      "finding_id": "e28dc516-a2d0-4e73-8359-5076892a04aa",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Missing resource (stylesheet, HTTP 404): 127.0.0.1:50912/static/missing.css",
+      "description": "GET http://127.0.0.1:50912/static/missing.css -> HTTP 404 Not Found\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "medium",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50912/static/missing.css",
+      "evidence_ids": [
+        "f37f5e43-ccf9-4044-987d-c7d76793a980",
+        "44dbd763-c744-45ab-9269-d0201fb5cf58",
+        "a7fcc3d1-87e0-4737-97cd-c6ae3bdd6e80",
+        "79e40309-7eeb-4241-aa59-340e79d89a46",
+        "bf5ad65c-8a7c-4d8b-878e-f10c17a1b854"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/missing-resources"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 404",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/missing-resources"
+          ],
+          "first_seen": "2026-12-05T14:11:59.549486+00:00",
+          "kind": "resource_error",
+          "signature": {
+            "kind": "resource_error",
+            "status": 404,
+            "method": "GET",
+            "resource_type": "stylesheet",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/static/missing.css",
+            "page_url": "http://127.0.0.1:50912/missing-resources",
+            "message": "GET http://127.0.0.1:50912/static/missing.css -> HTTP 404 Not Found",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:12:00.079897Z"
+    },
+    {
+      "finding_id": "3dbb8d61-3e84-416a-a605-68f971c62a2d",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Missing resource (script, HTTP 404): 127.0.0.1:50912/js/missing.js",
+      "description": "GET http://127.0.0.1:50912/js/missing.js -> HTTP 404 Not Found\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "medium",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50912/js/missing.js",
+      "evidence_ids": [
+        "f37f5e43-ccf9-4044-987d-c7d76793a980",
+        "44dbd763-c744-45ab-9269-d0201fb5cf58",
+        "a7fcc3d1-87e0-4737-97cd-c6ae3bdd6e80",
+        "79e40309-7eeb-4241-aa59-340e79d89a46",
+        "bf5ad65c-8a7c-4d8b-878e-f10c17a1b854"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/missing-resources"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 404",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/missing-resources"
+          ],
+          "first_seen": "2026-12-05T14:11:59.557402+00:00",
+          "kind": "resource_error",
+          "signature": {
+            "kind": "resource_error",
+            "status": 404,
+            "method": "GET",
+            "resource_type": "script",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/js/missing.js",
+            "page_url": "http://127.0.0.1:50912/missing-resources",
+            "message": "GET http://127.0.0.1:50912/js/missing.js -> HTTP 404 Not Found",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:12:00.079985Z"
+    },
+    {
+      "finding_id": "5bd0dcbf-f3df-467f-9b27-8c4aa4e3c997",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "API request fails with HTTP 500: 127.0.0.1:50912/api/live",
+      "description": "GET http://127.0.0.1:50912/api/live -> HTTP 500 Internal Server Error\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50912/api/live",
+      "evidence_ids": [
+        "def47fac-1065-4cad-895e-f4a64eb7fe74",
+        "0df75141-36e6-4758-b32f-0a758698b6cc",
+        "48e381ed-d381-4fff-8145-597532b7db4e",
+        "476b7405-e185-4cc2-b8f0-a90c38f50cf5",
+        "78d4ad58-54bb-4c0e-8507-c0d40982512b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/api-fail"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 500",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/api-fail"
+          ],
+          "first_seen": "2026-12-05T14:12:00.131983+00:00",
+          "kind": "api_error",
+          "signature": {
+            "kind": "api_error",
+            "status": 500,
+            "method": "GET",
+            "resource_type": "fetch",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/api/live",
+            "page_url": "http://127.0.0.1:50912/api-fail",
+            "message": "GET http://127.0.0.1:50912/api/live -> HTTP 500 Internal Server Error",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:12:00.686098Z"
+    },
+    {
+      "finding_id": "00763c0e-4d5e-4a3f-bdac-4d1fb1f97875",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Network request failed: 127.0.0.1:50912/api/reset",
+      "description": "GET http://127.0.0.1:50912/api/reset failed: net::ERR_EMPTY_RESPONSE\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "medium",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:50912/api/reset",
+      "evidence_ids": [
+        "d0c0c996-48b2-4025-bc6e-078c0960b914",
+        "8686fe3e-6909-4a13-8fb3-e96bffd054d8",
+        "f1e62139-fd9b-4656-9315-01c549d539ba",
+        "5cf50352-cdd9-46ad-9a9c-3ddb84e69d12",
+        "8b4f465e-c7d8-43ad-8f2d-f18248dba22f"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/network-fail"
+        ],
+        "expected": "Request completes",
+        "actual": "net::ERR_EMPTY_RESPONSE",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/network-fail"
+          ],
+          "first_seen": "2026-12-05T14:12:00.719082+00:00",
+          "kind": "request_failed",
+          "signature": {
+            "kind": "request_failed",
+            "status": null,
+            "method": "GET",
+            "resource_type": "fetch",
+            "failure": "net::ERR_EMPTY_RESPONSE",
+            "resource_url": "http://127.0.0.1:50912/api/reset",
+            "page_url": "http://127.0.0.1:50912/network-fail",
+            "message": "GET http://127.0.0.1:50912/api/reset failed: net::ERR_EMPTY_RESPONSE",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:12:01.123846Z"
+    },
+    {
+      "finding_id": "423f4135-33b3-4c06-8058-6dd7ae5e15fe",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Console error: Settings failed to initialise: missing config key theme",
+      "description": "Settings failed to initialise: missing config key theme\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "runtime_error",
+      "source_agent": "a1_functional",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:50912/console-error",
+      "evidence_ids": [
+        "5abbe3c3-8970-453d-b0aa-35d8b3265248",
+        "2988e889-5ae9-491c-a17d-c847bea7dd0c",
+        "9578a411-7bfa-4c9e-9ac0-926870ca3e2b",
+        "bf831bbc-74c5-4cb6-8dd6-577e590f3403",
+        "0e4865d6-b72f-4ac2-8a32-89de9fd8e0ba"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/console-error"
+        ],
+        "expected": null,
+        "actual": null,
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/console-error"
+          ],
+          "first_seen": "2026-12-05T14:12:01.153494+00:00",
+          "kind": "console_error",
+          "signature": {
+            "kind": "console_error",
+            "status": null,
+            "method": null,
+            "resource_type": null,
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/console-error",
+            "page_url": "http://127.0.0.1:50912/console-error",
+            "message": "Settings failed to initialise: missing config key theme",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "inconclusive",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:12:01.633730Z"
+    },
+    {
+      "finding_id": "5056f401-b000-4f86-b16d-20416c7edb15",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "API request fails with HTTP 500: 127.0.0.1:50912/api/profile",
+      "description": "GET http://127.0.0.1:50912/api/profile -> HTTP 500 Internal Server Error\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50912/api/profile",
+      "evidence_ids": [
+        "52f177ca-73fd-4125-950a-002d4c6f2385",
+        "9a87530c-6ef9-4909-8715-c435ef769a82",
+        "d5e07127-fdc1-4503-abe8-7c44d7bd0d1e",
+        "89ae676f-4ca9-4e82-acf5-f10afe91e689",
+        "3f213af1-53f2-473f-8136-2767f7effaa7"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/click-bugs"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 500",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/click-bugs"
+          ],
+          "first_seen": "2026-12-05T14:12:02.185889+00:00",
+          "kind": "api_error",
+          "signature": {
+            "kind": "api_error",
+            "status": 500,
+            "method": "GET",
+            "resource_type": "fetch",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/api/profile",
+            "page_url": "http://127.0.0.1:50912/click-bugs",
+            "message": "GET http://127.0.0.1:50912/api/profile -> HTTP 500 Internal Server Error",
+            "trigger": {
+              "type": "click",
+              "text": "Load profile",
+              "page_url": "http://127.0.0.1:50912/click-bugs"
+            }
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:12:02.666083Z"
+    },
+    {
+      "finding_id": "283510d8-c0be-4b7e-921e-715f86c73104",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "title": "Uncaught JavaScript exception: Cannot read properties of undefined (reading 'open')",
+      "description": "Cannot read properties of undefined (reading 'open')\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "runtime_error",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:50912/click-bugs",
+      "evidence_ids": [
+        "eeaf7728-6641-49d9-8b3f-ba3c15401434"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50912/click-bugs"
+        ],
+        "expected": "No uncaught exceptions",
+        "actual": "Cannot read properties of undefined (reading 'open')",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50912/click-bugs"
+          ],
+          "first_seen": "2026-12-05T14:12:02.694728+00:00",
+          "kind": "js_exception",
+          "signature": {
+            "kind": "js_exception",
+            "status": null,
+            "method": null,
+            "resource_type": null,
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50912/click-bugs",
+            "page_url": "http://127.0.0.1:50912/click-bugs",
+            "message": "Cannot read properties of undefined (reading 'open')",
+            "trigger": {
+              "type": "click",
+              "text": "Open widget",
+              "page_url": "http://127.0.0.1:50912/click-bugs"
+            }
+          }
+        }
+      },
+      "validation_status": "confirmed_bug",
+      "repair_eligible": true,
+      "created_at": "2026-12-05T14:12:03.023275Z"
+    }
+  ],
+  "validation_decisions": [
+    {
+      "finding_id": "5d98d3e2-44be-4c38-8bb5-f6625fed078f",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 4,
+      "total_cost": 160.132,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'http_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.475,
+          "details": {
+            "url": "http://127.0.0.1:50912/missing-page",
+            "status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 2.58,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/missing-page",
+            "match": "GET /missing-page -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.38,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.002,
+          "details": {
+            "path": "/missing-page",
+            "matching_entries": 1,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "3f30f37c-993c-4582-b05b-6a502e5468c2",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 4,
+      "total_cost": 160.132,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'http_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.376,
+          "details": {
+            "url": "http://127.0.0.1:50912/server-error",
+            "status": 500
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 3.184,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/server-error",
+            "match": "GET /server-error -> 500",
+            "page_status": 500,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 1.247,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "path": "/server-error",
+            "matching_entries": 1,
+            "claimed_status": 500
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "9a88995c-3eb2-433e-9a54-924083231be9",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 3,
+      "total_cost": 159.03,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 5.539,
+          "details": {
+            "match": "same exception observed",
+            "nav_error": null
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 4.215,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/js-error",
+            "match": "same exception observed",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 1.136,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.008,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.008,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.006,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "af2b2209-f4cc-4328-9f03-ecf360a499d9",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 4,
+      "total_cost": 160.132,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'resource_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.995,
+          "details": {
+            "url": "http://127.0.0.1:50912/img/missing-banner.png",
+            "status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 3.807,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/missing-resources",
+            "match": "GET /img/missing-banner.png -> 404",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 1.341,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.022,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.01,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.019,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.005,
+          "details": {
+            "path": "/img/missing-banner.png",
+            "matching_entries": 1,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "e28dc516-a2d0-4e73-8359-5076892a04aa",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 4,
+      "total_cost": 160.132,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'resource_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.892,
+          "details": {
+            "url": "http://127.0.0.1:50912/static/missing.css",
+            "status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 3.723,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/missing-resources",
+            "match": "GET /static/missing.css -> 404",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.931,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.01,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.008,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.008,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.004,
+          "details": {
+            "path": "/static/missing.css",
+            "matching_entries": 2,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "3dbb8d61-3e84-416a-a605-68f971c62a2d",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 4,
+      "total_cost": 160.132,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'resource_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 1.031,
+          "details": {
+            "url": "http://127.0.0.1:50912/js/missing.js",
+            "status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 3.69,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/missing-resources",
+            "match": "GET /js/missing.js -> 404",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 1.058,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.007,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.005,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.004,
+          "details": {
+            "path": "/js/missing.js",
+            "matching_entries": 2,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "5bd0dcbf-f3df-467f-9b27-8c4aa4e3c997",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 4,
+      "total_cost": 160.132,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 1.407,
+          "details": {
+            "url": "http://127.0.0.1:50912/api/live",
+            "status": 500
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 4.3,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/api-fail",
+            "match": "GET /api/live -> 500",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 1.323,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.011,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.007,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.016,
+          "details": {
+            "path": "/api/live",
+            "matching_entries": 1,
+            "claimed_status": 500
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "00763c0e-4d5e-4a3f-bdac-4d1fb1f97875",
+      "decision": "confirmed_defect",
+      "repair_eligible": false,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 4,
+      "total_cost": 160.132,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'request_failed' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 1.221,
+          "details": {
+            "url": "http://127.0.0.1:50912/api/reset",
+            "error": "RemoteProtocolError"
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 3.216,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/network-fail",
+            "match": "failure on /api/reset: net::ERR_EMPTY_RESPONSE",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.535,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.002,
+          "details": {
+            "path": "/api/reset",
+            "matching_entries": 1,
+            "claimed_status": null
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "423f4135-33b3-4c06-8058-6dd7ae5e15fe",
+      "decision": "uncertain",
+      "repair_eligible": false,
+      "remaining_hypotheses": [
+        "defect",
+        "expected_behavior"
+      ],
+      "stop_reason": "no_informative_test (remaining hypotheses disagree: defect | expected_behavior)",
+      "tests_executed": 2,
+      "total_cost": 119.062,
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 2,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.057097,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 2.881,
+          "details": {
+            "match": "same console error observed",
+            "nav_error": null
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 2,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0238
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 2,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0238,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect",
+            "expected_behavior"
+          ],
+          "duration_seconds": 3.874,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/console-error",
+            "match": "same console error observed",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "5056f401-b000-4f86-b16d-20416c7edb15",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 4,
+      "total_cost": 160.132,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 1.086,
+          "details": {
+            "url": "http://127.0.0.1:50912/api/profile",
+            "status": 500
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 3.071,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/click-bugs",
+            "match": "GET /api/profile -> 500",
+            "page_status": 200,
+            "trigger_found": true,
+            "trigger_clicked": true,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.973,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.013,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.014,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.007,
+          "details": {
+            "path": "/api/profile",
+            "matching_entries": 1,
+            "claimed_status": 500
+          },
+          "contradiction": false
+        }
+      ]
+    },
+    {
+      "finding_id": "283510d8-c0be-4b7e-921e-715f86c73104",
+      "decision": "confirmed_defect",
+      "repair_eligible": true,
+      "remaining_hypotheses": [
+        "defect"
+      ],
+      "stop_reason": "resolved_single_hypothesis (common cause(s): defect)",
+      "tests_executed": 3,
+      "total_cost": 159.03,
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake"
+          ],
+          "duration_seconds": 5.575,
+          "details": {
+            "match": "same exception observed",
+            "nav_error": null
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 3.426,
+          "details": {
+            "replay_url": "http://127.0.0.1:50912/click-bugs",
+            "match": "same exception observed",
+            "page_status": 200,
+            "trigger_found": true,
+            "trigger_clicked": true,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "confirmation",
+          "hypotheses_before": [
+            "defect"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect"
+          ],
+          "duration_seconds": 0.38,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        }
+      ]
+    }
+  ],
+  "held_findings": [],
+  "contradictions": [],
+  "errors": [],
+  "action_log": [
+    {
+      "step": 0,
+      "action": "visit_start",
+      "url": "http://127.0.0.1:50912/",
+      "status": 200,
+      "ts": "2026-12-05T14:11:55.852301+00:00"
+    },
+    {
+      "step": 1,
+      "action": "click_control",
+      "option_id": "C1",
+      "status": "ok",
+      "rationale": "heuristic: exercise an unused safe control",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:11:56.291478+00:00"
+    },
+    {
+      "step": 2,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:11:56.795691+00:00"
+    },
+    {
+      "step": 3,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:11:57.412486+00:00"
+    },
+    {
+      "step": 4,
+      "action": "click_control",
+      "option_id": "C1",
+      "status": "ok",
+      "rationale": "heuristic: exercise an unused safe control",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:11:57.847158+00:00"
+    },
+    {
+      "step": 5,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:11:58.419825+00:00"
+    },
+    {
+      "step": 6,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:11:59.005496+00:00"
+    },
+    {
+      "step": 7,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:11:59.496014+00:00"
+    },
+    {
+      "step": 8,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:12:00.019218+00:00"
+    },
+    {
+      "step": 9,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:12:00.685469+00:00"
+    },
+    {
+      "step": 10,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:12:01.123178+00:00"
+    },
+    {
+      "step": 11,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:12:01.632851+00:00"
+    },
+    {
+      "step": 12,
+      "action": "visit_link",
+      "option_id": "L1",
+      "status": "ok",
+      "rationale": "heuristic: visit next unvisited page",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:12:02.131042+00:00"
+    },
+    {
+      "step": 13,
+      "action": "click_control",
+      "option_id": "C1",
+      "status": "ok",
+      "rationale": "heuristic: exercise an unused safe control",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:12:02.665470+00:00"
+    },
+    {
+      "step": 14,
+      "action": "click_control",
+      "option_id": "C1",
+      "status": "ok",
+      "rationale": "heuristic: exercise an unused safe control",
+      "plan_source": "heuristic",
+      "error": null,
+      "ts": "2026-12-05T14:12:03.021870+00:00"
+    }
+  ],
+  "messages": [
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "960ba2aefabe",
+        "agent_id": "a1_functional",
+        "tool": "click_control",
+        "args": {
+          "option_id": "C1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.427,
+      "ts": "2026-12-05T14:11:56.291460+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "951e362bf0b9",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.492,
+      "ts": "2026-12-05T14:11:56.795679+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "129aaa2602f4",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.606,
+      "ts": "2026-12-05T14:11:57.412470+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "e046be47d2e2",
+        "agent_id": "a1_functional",
+        "tool": "click_control",
+        "args": {
+          "option_id": "C1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.42,
+      "ts": "2026-12-05T14:11:57.847147+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "c73925eb1571",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.562,
+      "ts": "2026-12-05T14:11:58.419800+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "5d98d3e2-44be-4c38-8bb5-f6625fed078f"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:11:58.421413+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "5d98d3e2-44be-4c38-8bb5-f6625fed078f",
+      "category": "functional",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:11:58.421984+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "047bd16d8e69",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.575,
+      "ts": "2026-12-05T14:11:59.005479+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "3f30f37c-993c-4582-b05b-6a502e5468c2"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:11:59.006587+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "3f30f37c-993c-4582-b05b-6a502e5468c2",
+      "category": "functional",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:11:59.007054+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "d78c4ce245e2",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.48,
+      "ts": "2026-12-05T14:11:59.495999+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "9a88995c-3eb2-433e-9a54-924083231be9"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:11:59.497277+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "9a88995c-3eb2-433e-9a54-924083231be9",
+      "category": "runtime_error",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:11:59.497930+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "c6060d58ae08",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.502,
+      "ts": "2026-12-05T14:12:00.019205+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "af2b2209-f4cc-4328-9f03-ecf360a499d9",
+        "e28dc516-a2d0-4e73-8359-5076892a04aa",
+        "3dbb8d61-3e84-416a-a605-68f971c62a2d"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:12:00.080368+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "af2b2209-f4cc-4328-9f03-ecf360a499d9",
+      "category": "functional",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:12:00.081337+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "e28dc516-a2d0-4e73-8359-5076892a04aa",
+      "category": "functional",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:12:00.081353+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "3dbb8d61-3e84-416a-a605-68f971c62a2d",
+      "category": "functional",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:12:00.081361+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "a936c890b98f",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.587,
+      "ts": "2026-12-05T14:12:00.685457+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "5bd0dcbf-f3df-467f-9b27-8c4aa4e3c997"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:12:00.686300+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "5bd0dcbf-f3df-467f-9b27-8c4aa4e3c997",
+      "category": "functional",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:12:00.687193+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "ffb5401fbfb7",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.428,
+      "ts": "2026-12-05T14:12:01.123166+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "00763c0e-4d5e-4a3f-bdac-4d1fb1f97875"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:12:01.124079+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "00763c0e-4d5e-4a3f-bdac-4d1fb1f97875",
+      "category": "functional",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:12:01.124558+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "74307ab5703c",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.499,
+      "ts": "2026-12-05T14:12:01.632835+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "423f4135-33b3-4c06-8058-6dd7ae5e15fe"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:12:01.634055+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "423f4135-33b3-4c06-8058-6dd7ae5e15fe",
+      "category": "runtime_error",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:12:01.634713+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "a0dc38a5cb74",
+        "agent_id": "a1_functional",
+        "tool": "visit_link",
+        "args": {
+          "option_id": "L1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.485,
+      "ts": "2026-12-05T14:12:02.131030+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "af4da0739193",
+        "agent_id": "a1_functional",
+        "tool": "click_control",
+        "args": {
+          "option_id": "C1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.522,
+      "ts": "2026-12-05T14:12:02.665459+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "5056f401-b000-4f86-b16d-20416c7edb15"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:12:02.666342+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "5056f401-b000-4f86-b16d-20416c7edb15",
+      "category": "functional",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:12:02.666783+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a1_functional",
+      "request": {
+        "request_id": "5b65bcab257b",
+        "agent_id": "a1_functional",
+        "tool": "click_control",
+        "args": {
+          "option_id": "C1"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 0.347,
+      "ts": "2026-12-05T14:12:03.021856+00:00"
+    },
+    {
+      "from": "a1_functional",
+      "to": "orchestrator",
+      "type": "findings_update",
+      "new": [
+        "283510d8-c0be-4b7e-921e-715f86c73104"
+      ],
+      "updated": [],
+      "ts": "2026-12-05T14:12:03.023644+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "type": "route_finding",
+      "finding_id": "283510d8-c0be-4b7e-921e-715f86c73104",
+      "category": "runtime_error",
+      "status": "queued_for_aibv",
+      "ts": "2026-12-05T14:12:03.024282+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "040a66d0e04c",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "5d98d3e2-44be-4c38-8bb5-f6625fed078f"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 3.458,
+      "ts": "2026-12-05T14:12:06.483647+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "fa8eb9387a2a",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "3f30f37c-993c-4582-b05b-6a502e5468c2"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 4.821,
+      "ts": "2026-12-05T14:12:11.304889+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "4d12cd3ebbd7",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "9a88995c-3eb2-433e-9a54-924083231be9"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 10.91,
+      "ts": "2026-12-05T14:12:22.214581+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "d0f51754750c",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "af2b2209-f4cc-4328-9f03-ecf360a499d9"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 6.196,
+      "ts": "2026-12-05T14:12:28.410776+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "8e4c110e56c0",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "e28dc516-a2d0-4e73-8359-5076892a04aa"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 5.558,
+      "ts": "2026-12-05T14:12:33.969036+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "6e6aeb122280",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "3dbb8d61-3e84-416a-a605-68f971c62a2d"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 5.791,
+      "ts": "2026-12-05T14:12:39.759801+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "462b98d5531e",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "5bd0dcbf-f3df-467f-9b27-8c4aa4e3c997"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 7.078,
+      "ts": "2026-12-05T14:12:46.837951+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "8342d4f2bc00",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "00763c0e-4d5e-4a3f-bdac-4d1fb1f97875"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 5.015,
+      "ts": "2026-12-05T14:12:51.852685+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "b45629c246bc",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "423f4135-33b3-4c06-8058-6dd7ae5e15fe"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 6.77,
+      "ts": "2026-12-05T14:12:58.622802+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "6f9468400dfe",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "5056f401-b000-4f86-b16d-20416c7edb15"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 5.183,
+      "ts": "2026-12-05T14:13:03.805573+00:00"
+    },
+    {
+      "from": "orchestrator",
+      "to": "a5_validation",
+      "request": {
+        "request_id": "0845f32854c4",
+        "agent_id": "a5_validation",
+        "tool": "validate_finding",
+        "args": {
+          "finding_id": "283510d8-c0be-4b7e-921e-715f86c73104"
+        }
+      },
+      "response_status": "ok",
+      "error": null,
+      "seconds": 9.414,
+      "ts": "2026-12-05T14:13:13.220044+00:00"
+    }
+  ],
+  "node_log": [
+    {
+      "node": "init",
+      "step": 0,
+      "ts": "2026-12-05T14:11:55.852323+00:00",
+      "seconds": 0.634
+    },
+    {
+      "node": "route_agents_init",
+      "step": 0,
+      "ts": "2026-12-05T14:11:55.853552+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 0,
+      "ts": "2026-12-05T14:11:55.862568+00:00",
+      "seconds": 0.009
+    },
+    {
+      "node": "plan",
+      "step": 0,
+      "ts": "2026-12-05T14:11:55.863275+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 0,
+      "ts": "2026-12-05T14:11:56.291575+00:00",
+      "seconds": 0.427
+    },
+    {
+      "node": "analyze",
+      "step": 1,
+      "ts": "2026-12-05T14:11:56.292462+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 1,
+      "ts": "2026-12-05T14:11:56.292898+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 1,
+      "ts": "2026-12-05T14:11:56.293316+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 1,
+      "ts": "2026-12-05T14:11:56.302258+00:00",
+      "seconds": 0.008
+    },
+    {
+      "node": "plan",
+      "step": 1,
+      "ts": "2026-12-05T14:11:56.302856+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 1,
+      "ts": "2026-12-05T14:11:56.795746+00:00",
+      "seconds": 0.492
+    },
+    {
+      "node": "analyze",
+      "step": 2,
+      "ts": "2026-12-05T14:11:56.796301+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 2,
+      "ts": "2026-12-05T14:11:56.796680+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 2,
+      "ts": "2026-12-05T14:11:56.797062+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 2,
+      "ts": "2026-12-05T14:11:56.805243+00:00",
+      "seconds": 0.007
+    },
+    {
+      "node": "plan",
+      "step": 2,
+      "ts": "2026-12-05T14:11:56.805789+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 2,
+      "ts": "2026-12-05T14:11:57.412559+00:00",
+      "seconds": 0.606
+    },
+    {
+      "node": "analyze",
+      "step": 3,
+      "ts": "2026-12-05T14:11:57.414012+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 3,
+      "ts": "2026-12-05T14:11:57.414562+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 3,
+      "ts": "2026-12-05T14:11:57.415105+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 3,
+      "ts": "2026-12-05T14:11:57.424925+00:00",
+      "seconds": 0.009
+    },
+    {
+      "node": "plan",
+      "step": 3,
+      "ts": "2026-12-05T14:11:57.425710+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 3,
+      "ts": "2026-12-05T14:11:57.847207+00:00",
+      "seconds": 0.42
+    },
+    {
+      "node": "analyze",
+      "step": 4,
+      "ts": "2026-12-05T14:11:57.847769+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 4,
+      "ts": "2026-12-05T14:11:57.848161+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 4,
+      "ts": "2026-12-05T14:11:57.848547+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 4,
+      "ts": "2026-12-05T14:11:57.856400+00:00",
+      "seconds": 0.007
+    },
+    {
+      "node": "plan",
+      "step": 4,
+      "ts": "2026-12-05T14:11:57.857027+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 4,
+      "ts": "2026-12-05T14:11:58.419910+00:00",
+      "seconds": 0.562
+    },
+    {
+      "node": "analyze",
+      "step": 5,
+      "ts": "2026-12-05T14:11:58.421422+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 5,
+      "ts": "2026-12-05T14:11:58.421992+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 5,
+      "ts": "2026-12-05T14:11:58.422661+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 5,
+      "ts": "2026-12-05T14:11:58.428832+00:00",
+      "seconds": 0.005
+    },
+    {
+      "node": "plan",
+      "step": 5,
+      "ts": "2026-12-05T14:11:58.429352+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 5,
+      "ts": "2026-12-05T14:11:59.005552+00:00",
+      "seconds": 0.575
+    },
+    {
+      "node": "analyze",
+      "step": 6,
+      "ts": "2026-12-05T14:11:59.006595+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 6,
+      "ts": "2026-12-05T14:11:59.007060+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 6,
+      "ts": "2026-12-05T14:11:59.007484+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 6,
+      "ts": "2026-12-05T14:11:59.014593+00:00",
+      "seconds": 0.006
+    },
+    {
+      "node": "plan",
+      "step": 6,
+      "ts": "2026-12-05T14:11:59.015196+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 6,
+      "ts": "2026-12-05T14:11:59.496068+00:00",
+      "seconds": 0.48
+    },
+    {
+      "node": "analyze",
+      "step": 7,
+      "ts": "2026-12-05T14:11:59.497286+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 7,
+      "ts": "2026-12-05T14:11:59.497938+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 7,
+      "ts": "2026-12-05T14:11:59.498479+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 7,
+      "ts": "2026-12-05T14:11:59.515155+00:00",
+      "seconds": 0.012
+    },
+    {
+      "node": "plan",
+      "step": 7,
+      "ts": "2026-12-05T14:11:59.516180+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 7,
+      "ts": "2026-12-05T14:12:00.078224+00:00",
+      "seconds": 0.561
+    },
+    {
+      "node": "analyze",
+      "step": 8,
+      "ts": "2026-12-05T14:12:00.080384+00:00",
+      "seconds": 0.001
+    },
+    {
+      "node": "route_agents",
+      "step": 8,
+      "ts": "2026-12-05T14:12:00.081367+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 8,
+      "ts": "2026-12-05T14:12:00.082228+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 8,
+      "ts": "2026-12-05T14:12:00.096264+00:00",
+      "seconds": 0.012
+    },
+    {
+      "node": "plan",
+      "step": 8,
+      "ts": "2026-12-05T14:12:00.097288+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 8,
+      "ts": "2026-12-05T14:12:00.685504+00:00",
+      "seconds": 0.587
+    },
+    {
+      "node": "analyze",
+      "step": 9,
+      "ts": "2026-12-05T14:12:00.686306+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 9,
+      "ts": "2026-12-05T14:12:00.687200+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 9,
+      "ts": "2026-12-05T14:12:00.687590+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 9,
+      "ts": "2026-12-05T14:12:00.693584+00:00",
+      "seconds": 0.005
+    },
+    {
+      "node": "plan",
+      "step": 9,
+      "ts": "2026-12-05T14:12:00.694092+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 9,
+      "ts": "2026-12-05T14:12:01.123215+00:00",
+      "seconds": 0.428
+    },
+    {
+      "node": "analyze",
+      "step": 10,
+      "ts": "2026-12-05T14:12:01.124085+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 10,
+      "ts": "2026-12-05T14:12:01.124564+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 10,
+      "ts": "2026-12-05T14:12:01.125292+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 10,
+      "ts": "2026-12-05T14:12:01.132615+00:00",
+      "seconds": 0.006
+    },
+    {
+      "node": "plan",
+      "step": 10,
+      "ts": "2026-12-05T14:12:01.133189+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 10,
+      "ts": "2026-12-05T14:12:01.632895+00:00",
+      "seconds": 0.499
+    },
+    {
+      "node": "analyze",
+      "step": 11,
+      "ts": "2026-12-05T14:12:01.634065+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 11,
+      "ts": "2026-12-05T14:12:01.634722+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 11,
+      "ts": "2026-12-05T14:12:01.635294+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 11,
+      "ts": "2026-12-05T14:12:01.643946+00:00",
+      "seconds": 0.007
+    },
+    {
+      "node": "plan",
+      "step": 11,
+      "ts": "2026-12-05T14:12:01.644679+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 11,
+      "ts": "2026-12-05T14:12:02.131080+00:00",
+      "seconds": 0.485
+    },
+    {
+      "node": "analyze",
+      "step": 12,
+      "ts": "2026-12-05T14:12:02.132418+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 12,
+      "ts": "2026-12-05T14:12:02.133240+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 12,
+      "ts": "2026-12-05T14:12:02.133699+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 12,
+      "ts": "2026-12-05T14:12:02.141267+00:00",
+      "seconds": 0.007
+    },
+    {
+      "node": "plan",
+      "step": 12,
+      "ts": "2026-12-05T14:12:02.141875+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 12,
+      "ts": "2026-12-05T14:12:02.665503+00:00",
+      "seconds": 0.522
+    },
+    {
+      "node": "analyze",
+      "step": 13,
+      "ts": "2026-12-05T14:12:02.666348+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 13,
+      "ts": "2026-12-05T14:12:02.666789+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 13,
+      "ts": "2026-12-05T14:12:02.667350+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "observe",
+      "step": 13,
+      "ts": "2026-12-05T14:12:02.673669+00:00",
+      "seconds": 0.006
+    },
+    {
+      "node": "plan",
+      "step": 13,
+      "ts": "2026-12-05T14:12:02.674156+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "execute",
+      "step": 13,
+      "ts": "2026-12-05T14:12:03.021914+00:00",
+      "seconds": 0.347
+    },
+    {
+      "node": "analyze",
+      "step": 14,
+      "ts": "2026-12-05T14:12:03.023654+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "route_agents",
+      "step": 14,
+      "ts": "2026-12-05T14:12:03.024290+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "evaluate",
+      "step": 14,
+      "ts": "2026-12-05T14:12:03.024768+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "validate",
+      "step": 14,
+      "ts": "2026-12-05T14:13:13.220352+00:00",
+      "seconds": 70.194
+    },
+    {
+      "node": "hci",
+      "step": 14,
+      "ts": "2026-12-05T14:13:13.221602+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "security",
+      "step": 14,
+      "ts": "2026-12-05T14:13:13.222076+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "performance",
+      "step": 14,
+      "ts": "2026-12-05T14:13:13.222461+00:00",
+      "seconds": 0.0
+    },
+    {
+      "node": "finalize",
+      "step": 14,
+      "ts": "2026-12-05T14:13:13.222799+00:00",
+      "seconds": 0.0
+    }
+  ],
+  "app_states": [
+    {
+      "step": 1,
+      "url": "http://127.0.0.1:50912/",
+      "title": "Welcome (faulty site)",
+      "status": 200,
+      "dom_hash": "8e1131475ce46db8",
+      "options": 14,
+      "evidence_ids": [
+        "08541e1c-fa05-4644-b551-3f9fccbea272",
+        "50a9ad8d-d082-4741-9505-270bca9cfcee",
+        "64278756-2cff-4936-b0d4-0acb6157e319",
+        "bba939d5-dcf9-48bd-94ad-5575ccdbedee"
+      ],
+      "injection_flags": [],
+      "path": "/"
+    },
+    {
+      "step": 1,
+      "url": "http://127.0.0.1:50912/",
+      "title": "Welcome (faulty site)",
+      "status": 200,
+      "dom_hash": "8e1131475ce46db8",
+      "options": 14,
+      "evidence_ids": [
+        "08541e1c-fa05-4644-b551-3f9fccbea272",
+        "50a9ad8d-d082-4741-9505-270bca9cfcee",
+        "64278756-2cff-4936-b0d4-0acb6157e319",
+        "bba939d5-dcf9-48bd-94ad-5575ccdbedee"
+      ],
+      "injection_flags": [],
+      "path": "/"
+    },
+    {
+      "step": 2,
+      "url": "http://127.0.0.1:50912/",
+      "title": "Welcome (faulty site)",
+      "status": 200,
+      "dom_hash": "41c3142fbb08c57b",
+      "options": 13,
+      "evidence_ids": [
+        "f577973f-1940-46de-87f8-74ed625305a3",
+        "a5ba669a-46a3-4d4c-b602-731347133e4e",
+        "63183400-2360-4c48-a54f-639cda4c01ec"
+      ],
+      "injection_flags": [],
+      "path": "/"
+    },
+    {
+      "step": 2,
+      "url": "http://127.0.0.1:50912/",
+      "title": "Welcome (faulty site)",
+      "status": 200,
+      "dom_hash": "41c3142fbb08c57b",
+      "options": 13,
+      "evidence_ids": [
+        "f577973f-1940-46de-87f8-74ed625305a3",
+        "a5ba669a-46a3-4d4c-b602-731347133e4e",
+        "63183400-2360-4c48-a54f-639cda4c01ec"
+      ],
+      "injection_flags": [],
+      "path": "/"
+    },
+    {
+      "step": 3,
+      "url": "http://127.0.0.1:50912/about",
+      "title": "About",
+      "status": 200,
+      "dom_hash": "b165dd022541f259",
+      "options": 12,
+      "evidence_ids": [
+        "114cb61a-6bdd-40cc-8aaa-bd2c01f2236e",
+        "3e904268-daf4-4c3c-8110-afcc380b015c",
+        "e53f00f8-cdbc-4e55-89c8-3215822d4605",
+        "0bf5fe5b-2cc8-4ede-a553-d9cb254b3f2c"
+      ],
+      "injection_flags": [],
+      "path": "/about"
+    },
+    {
+      "step": 3,
+      "url": "http://127.0.0.1:50912/about",
+      "title": "About",
+      "status": 200,
+      "dom_hash": "b165dd022541f259",
+      "options": 12,
+      "evidence_ids": [
+        "114cb61a-6bdd-40cc-8aaa-bd2c01f2236e",
+        "3e904268-daf4-4c3c-8110-afcc380b015c",
+        "e53f00f8-cdbc-4e55-89c8-3215822d4605",
+        "0bf5fe5b-2cc8-4ede-a553-d9cb254b3f2c"
+      ],
+      "injection_flags": [],
+      "path": "/about"
+    },
+    {
+      "step": 4,
+      "url": "http://127.0.0.1:50912/products",
+      "title": "Products",
+      "status": 200,
+      "dom_hash": "a502dc8d772b15cb",
+      "options": 12,
+      "evidence_ids": [
+        "1abbacef-38b5-48fb-84ab-e08b0c1c0426",
+        "e6b9dbcf-f0d9-4f47-b07c-2610d5a91be3",
+        "c275e0bb-c72c-47aa-b0bc-17cffc3148b9",
+        "3a19ee1c-92d5-4d3b-a86d-5d5f1718b23f"
+      ],
+      "injection_flags": [],
+      "path": "/products"
+    },
+    {
+      "step": 4,
+      "url": "http://127.0.0.1:50912/products",
+      "title": "Products",
+      "status": 200,
+      "dom_hash": "a502dc8d772b15cb",
+      "options": 12,
+      "evidence_ids": [
+        "1abbacef-38b5-48fb-84ab-e08b0c1c0426",
+        "e6b9dbcf-f0d9-4f47-b07c-2610d5a91be3",
+        "c275e0bb-c72c-47aa-b0bc-17cffc3148b9",
+        "3a19ee1c-92d5-4d3b-a86d-5d5f1718b23f"
+      ],
+      "injection_flags": [],
+      "path": "/products"
+    },
+    {
+      "step": 5,
+      "url": "http://127.0.0.1:50912/products",
+      "title": "Products",
+      "status": 200,
+      "dom_hash": "e9e4dc5de823b8c4",
+      "options": 11,
+      "evidence_ids": [
+        "4fc48197-d86a-4125-b276-f39261b51591",
+        "67c85602-8b3e-4918-98be-f8b06ca9a112",
+        "f9001064-74b2-4c5e-86fa-e765baac2681"
+      ],
+      "injection_flags": [],
+      "path": "/products"
+    },
+    {
+      "step": 5,
+      "url": "http://127.0.0.1:50912/products",
+      "title": "Products",
+      "status": 200,
+      "dom_hash": "e9e4dc5de823b8c4",
+      "options": 11,
+      "evidence_ids": [
+        "4fc48197-d86a-4125-b276-f39261b51591",
+        "67c85602-8b3e-4918-98be-f8b06ca9a112",
+        "f9001064-74b2-4c5e-86fa-e765baac2681"
+      ],
+      "injection_flags": [],
+      "path": "/products"
+    },
+    {
+      "step": 6,
+      "url": "http://127.0.0.1:50912/missing-page",
+      "title": "Not found",
+      "status": 404,
+      "dom_hash": "b24133af732f5370",
+      "options": 10,
+      "evidence_ids": [
+        "845dee23-8831-4e7c-a054-809c090f2b8f",
+        "490088d8-03d5-498a-ba66-98c8c7a35c43",
+        "55146305-305f-40ca-bfd1-ca2214d7543f",
+        "c0998d98-ed35-4bb3-a81a-511315124def",
+        "04fc3433-d098-463d-979a-33208065e3d1"
+      ],
+      "injection_flags": [],
+      "path": "/missing-page"
+    },
+    {
+      "step": 6,
+      "url": "http://127.0.0.1:50912/missing-page",
+      "title": "Not found",
+      "status": 404,
+      "dom_hash": "b24133af732f5370",
+      "options": 10,
+      "evidence_ids": [
+        "845dee23-8831-4e7c-a054-809c090f2b8f",
+        "490088d8-03d5-498a-ba66-98c8c7a35c43",
+        "55146305-305f-40ca-bfd1-ca2214d7543f",
+        "c0998d98-ed35-4bb3-a81a-511315124def",
+        "04fc3433-d098-463d-979a-33208065e3d1"
+      ],
+      "injection_flags": [],
+      "path": "/missing-page"
+    },
+    {
+      "step": 7,
+      "url": "http://127.0.0.1:50912/server-error",
+      "title": "Reports",
+      "status": 500,
+      "dom_hash": "9a29ddff7b64e9c7",
+      "options": 9,
+      "evidence_ids": [
+        "556d4574-2b80-436f-a516-fed8d67a0404",
+        "4bcfd1c1-fa8c-4bf7-89c6-a5264662a3f7",
+        "cdfede5d-e97a-4c05-aba6-5ad458948c96",
+        "dc82bcf3-0e44-44c3-9593-829422fb64f2",
+        "442c27ab-eef4-43f0-a9bc-ae21baf4f3ed"
+      ],
+      "injection_flags": [],
+      "path": "/server-error"
+    },
+    {
+      "step": 7,
+      "url": "http://127.0.0.1:50912/server-error",
+      "title": "Reports",
+      "status": 500,
+      "dom_hash": "9a29ddff7b64e9c7",
+      "options": 9,
+      "evidence_ids": [
+        "556d4574-2b80-436f-a516-fed8d67a0404",
+        "4bcfd1c1-fa8c-4bf7-89c6-a5264662a3f7",
+        "cdfede5d-e97a-4c05-aba6-5ad458948c96",
+        "dc82bcf3-0e44-44c3-9593-829422fb64f2",
+        "442c27ab-eef4-43f0-a9bc-ae21baf4f3ed"
+      ],
+      "injection_flags": [],
+      "path": "/server-error"
+    },
+    {
+      "step": 8,
+      "url": "http://127.0.0.1:50912/js-error",
+      "title": "Dashboard",
+      "status": 200,
+      "dom_hash": "0c0ef7288203364d",
+      "options": 8,
+      "evidence_ids": [
+        "2a6811a8-8ab5-4021-a404-18f0dad7f0da",
+        "3c47ed2a-4b05-4c47-922d-27db977702a4",
+        "add5de6b-592a-4165-83f2-59bf5e9e94b2",
+        "ad5c595b-8447-4c85-875f-53dcbb34f0a3",
+        "07672792-1576-43c0-99f4-7f9d0a3be535"
+      ],
+      "injection_flags": [],
+      "path": "/js-error"
+    },
+    {
+      "step": 8,
+      "url": "http://127.0.0.1:50912/js-error",
+      "title": "Dashboard",
+      "status": 200,
+      "dom_hash": "0c0ef7288203364d",
+      "options": 8,
+      "evidence_ids": [
+        "2a6811a8-8ab5-4021-a404-18f0dad7f0da",
+        "3c47ed2a-4b05-4c47-922d-27db977702a4",
+        "add5de6b-592a-4165-83f2-59bf5e9e94b2",
+        "ad5c595b-8447-4c85-875f-53dcbb34f0a3",
+        "07672792-1576-43c0-99f4-7f9d0a3be535"
+      ],
+      "injection_flags": [],
+      "path": "/js-error"
+    },
+    {
+      "step": 9,
+      "url": "http://127.0.0.1:50912/missing-resources",
+      "title": "Gallery",
+      "status": 200,
+      "dom_hash": "47d4fd8ad67bd300",
+      "options": 7,
+      "evidence_ids": [
+        "f37f5e43-ccf9-4044-987d-c7d76793a980",
+        "44dbd763-c744-45ab-9269-d0201fb5cf58",
+        "a7fcc3d1-87e0-4737-97cd-c6ae3bdd6e80",
+        "79e40309-7eeb-4241-aa59-340e79d89a46",
+        "bf5ad65c-8a7c-4d8b-878e-f10c17a1b854"
+      ],
+      "injection_flags": [],
+      "path": "/missing-resources"
+    },
+    {
+      "step": 9,
+      "url": "http://127.0.0.1:50912/missing-resources",
+      "title": "Gallery",
+      "status": 200,
+      "dom_hash": "47d4fd8ad67bd300",
+      "options": 7,
+      "evidence_ids": [
+        "f37f5e43-ccf9-4044-987d-c7d76793a980",
+        "44dbd763-c744-45ab-9269-d0201fb5cf58",
+        "a7fcc3d1-87e0-4737-97cd-c6ae3bdd6e80",
+        "79e40309-7eeb-4241-aa59-340e79d89a46",
+        "bf5ad65c-8a7c-4d8b-878e-f10c17a1b854"
+      ],
+      "injection_flags": [],
+      "path": "/missing-resources"
+    },
+    {
+      "step": 10,
+      "url": "http://127.0.0.1:50912/api-fail",
+      "title": "Live data",
+      "status": 200,
+      "dom_hash": "8814bf5b39f2a2b3",
+      "options": 6,
+      "evidence_ids": [
+        "def47fac-1065-4cad-895e-f4a64eb7fe74",
+        "0df75141-36e6-4758-b32f-0a758698b6cc",
+        "48e381ed-d381-4fff-8145-597532b7db4e",
+        "476b7405-e185-4cc2-b8f0-a90c38f50cf5",
+        "78d4ad58-54bb-4c0e-8507-c0d40982512b"
+      ],
+      "injection_flags": [],
+      "path": "/api-fail"
+    },
+    {
+      "step": 10,
+      "url": "http://127.0.0.1:50912/api-fail",
+      "title": "Live data",
+      "status": 200,
+      "dom_hash": "8814bf5b39f2a2b3",
+      "options": 6,
+      "evidence_ids": [
+        "def47fac-1065-4cad-895e-f4a64eb7fe74",
+        "0df75141-36e6-4758-b32f-0a758698b6cc",
+        "48e381ed-d381-4fff-8145-597532b7db4e",
+        "476b7405-e185-4cc2-b8f0-a90c38f50cf5",
+        "78d4ad58-54bb-4c0e-8507-c0d40982512b"
+      ],
+      "injection_flags": [],
+      "path": "/api-fail"
+    },
+    {
+      "step": 11,
+      "url": "http://127.0.0.1:50912/network-fail",
+      "title": "Sync status",
+      "status": 200,
+      "dom_hash": "ef43d5b5ad581b11",
+      "options": 5,
+      "evidence_ids": [
+        "d0c0c996-48b2-4025-bc6e-078c0960b914",
+        "8686fe3e-6909-4a13-8fb3-e96bffd054d8",
+        "f1e62139-fd9b-4656-9315-01c549d539ba",
+        "5cf50352-cdd9-46ad-9a9c-3ddb84e69d12",
+        "8b4f465e-c7d8-43ad-8f2d-f18248dba22f"
+      ],
+      "injection_flags": [],
+      "path": "/network-fail"
+    },
+    {
+      "step": 11,
+      "url": "http://127.0.0.1:50912/network-fail",
+      "title": "Sync status",
+      "status": 200,
+      "dom_hash": "ef43d5b5ad581b11",
+      "options": 5,
+      "evidence_ids": [
+        "d0c0c996-48b2-4025-bc6e-078c0960b914",
+        "8686fe3e-6909-4a13-8fb3-e96bffd054d8",
+        "f1e62139-fd9b-4656-9315-01c549d539ba",
+        "5cf50352-cdd9-46ad-9a9c-3ddb84e69d12",
+        "8b4f465e-c7d8-43ad-8f2d-f18248dba22f"
+      ],
+      "injection_flags": [],
+      "path": "/network-fail"
+    },
+    {
+      "step": 12,
+      "url": "http://127.0.0.1:50912/console-error",
+      "title": "Settings",
+      "status": 200,
+      "dom_hash": "e2cbb177578be035",
+      "options": 4,
+      "evidence_ids": [
+        "5abbe3c3-8970-453d-b0aa-35d8b3265248",
+        "2988e889-5ae9-491c-a17d-c847bea7dd0c",
+        "9578a411-7bfa-4c9e-9ac0-926870ca3e2b",
+        "bf831bbc-74c5-4cb6-8dd6-577e590f3403",
+        "0e4865d6-b72f-4ac2-8a32-89de9fd8e0ba"
+      ],
+      "injection_flags": [],
+      "path": "/console-error"
+    },
+    {
+      "step": 12,
+      "url": "http://127.0.0.1:50912/console-error",
+      "title": "Settings",
+      "status": 200,
+      "dom_hash": "e2cbb177578be035",
+      "options": 4,
+      "evidence_ids": [
+        "5abbe3c3-8970-453d-b0aa-35d8b3265248",
+        "2988e889-5ae9-491c-a17d-c847bea7dd0c",
+        "9578a411-7bfa-4c9e-9ac0-926870ca3e2b",
+        "bf831bbc-74c5-4cb6-8dd6-577e590f3403",
+        "0e4865d6-b72f-4ac2-8a32-89de9fd8e0ba"
+      ],
+      "injection_flags": [],
+      "path": "/console-error"
+    },
+    {
+      "step": 13,
+      "url": "http://127.0.0.1:50912/click-bugs",
+      "title": "Profile",
+      "status": 200,
+      "dom_hash": "493d501ec683fe1b",
+      "options": 5,
+      "evidence_ids": [
+        "4ba861f9-aa29-4557-b22b-0e85506d2c9c",
+        "c8d541f1-0178-41de-b2d1-f8874e626e94",
+        "bce81295-9b26-4a28-85fa-cadc79bf2967",
+        "4b2da9ef-f1a3-4a03-9163-207b1f255f8c"
+      ],
+      "injection_flags": [],
+      "path": "/click-bugs"
+    },
+    {
+      "step": 13,
+      "url": "http://127.0.0.1:50912/click-bugs",
+      "title": "Profile",
+      "status": 200,
+      "dom_hash": "493d501ec683fe1b",
+      "options": 5,
+      "evidence_ids": [
+        "4ba861f9-aa29-4557-b22b-0e85506d2c9c",
+        "c8d541f1-0178-41de-b2d1-f8874e626e94",
+        "bce81295-9b26-4a28-85fa-cadc79bf2967",
+        "4b2da9ef-f1a3-4a03-9163-207b1f255f8c"
+      ],
+      "injection_flags": [],
+      "path": "/click-bugs"
+    },
+    {
+      "step": 14,
+      "url": "http://127.0.0.1:50912/click-bugs",
+      "title": "Profile",
+      "status": 200,
+      "dom_hash": "162340eb2cf7f4ad",
+      "options": 4,
+      "evidence_ids": [
+        "52f177ca-73fd-4125-950a-002d4c6f2385",
+        "9a87530c-6ef9-4909-8715-c435ef769a82",
+        "d5e07127-fdc1-4503-abe8-7c44d7bd0d1e",
+        "89ae676f-4ca9-4e82-acf5-f10afe91e689",
+        "3f213af1-53f2-473f-8136-2767f7effaa7"
+      ],
+      "injection_flags": [],
+      "path": "/click-bugs"
+    },
+    {
+      "step": 14,
+      "url": "http://127.0.0.1:50912/click-bugs",
+      "title": "Profile",
+      "status": 200,
+      "dom_hash": "162340eb2cf7f4ad",
+      "options": 4,
+      "evidence_ids": [
+        "52f177ca-73fd-4125-950a-002d4c6f2385",
+        "9a87530c-6ef9-4909-8715-c435ef769a82",
+        "d5e07127-fdc1-4503-abe8-7c44d7bd0d1e",
+        "89ae676f-4ca9-4e82-acf5-f10afe91e689",
+        "3f213af1-53f2-473f-8136-2767f7effaa7"
+      ],
+      "injection_flags": [],
+      "path": "/click-bugs"
+    },
+    {
+      "step": 15,
+      "url": "http://127.0.0.1:50912/click-bugs",
+      "title": "Profile",
+      "status": 200,
+      "dom_hash": "162340eb2cf7f4ad",
+      "options": 3,
+      "evidence_ids": [
+        "eeaf7728-6641-49d9-8b3f-ba3c15401434"
+      ],
+      "injection_flags": [],
+      "path": "/click-bugs"
+    }
+  ],
+  "blocked_requests": [],
+  "llm_records": [],
+  "evidence": [
+    {
+      "evidence_id": "08541e1c-fa05-4644-b551-3f9fccbea272",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/08541e1c-fa05-4644-b551-3f9fccbea272.png",
+      "sha256": "2b0f0c6d28fcd0fbea8ec9e0ee856315378922080f38087f5eaf913225e704b3",
+      "captured_at": "2026-12-05T14:11:55.805953Z",
+      "metadata": {
+        "label": "step-1-visit",
+        "url": "http://127.0.0.1:50912/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "50a9ad8d-d082-4741-9505-270bca9cfcee",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/50a9ad8d-d082-4741-9505-270bca9cfcee.html",
+      "sha256": "54547dd03206c7be866dbbb69890ffffe85acb42cf001212715b1b999f0e664e",
+      "captured_at": "2026-12-05T14:11:55.812143Z",
+      "metadata": {
+        "label": "step-1-visit",
+        "url": "http://127.0.0.1:50912/"
+      }
+    },
+    {
+      "evidence_id": "64278756-2cff-4936-b0d4-0acb6157e319",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/64278756-2cff-4936-b0d4-0acb6157e319.json",
+      "sha256": "27b73308b03f0e0796da56812c422a303e9301125bf20ec36596dd70d6fa16d6",
+      "captured_at": "2026-12-05T14:11:55.820085Z",
+      "metadata": {
+        "label": "step-1-visit",
+        "url": "http://127.0.0.1:50912/",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "bba939d5-dcf9-48bd-94ad-5575ccdbedee",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/bba939d5-dcf9-48bd-94ad-5575ccdbedee.json",
+      "sha256": "b3a03fd0242e56a42151920e5b2b9020d39eca58753cbf8e784611028338d755",
+      "captured_at": "2026-12-05T14:11:55.830415Z",
+      "metadata": {
+        "label": "step-1-visit",
+        "url": "http://127.0.0.1:50912",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "f577973f-1940-46de-87f8-74ed625305a3",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/f577973f-1940-46de-87f8-74ed625305a3.png",
+      "sha256": "33da2b51476d6b391f990be4df0b0b364abf369bbf1a5b2889ea809ecefab242",
+      "captured_at": "2026-12-05T14:11:56.248261Z",
+      "metadata": {
+        "label": "step-2-click",
+        "url": "http://127.0.0.1:50912/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "a5ba669a-46a3-4d4c-b602-731347133e4e",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/a5ba669a-46a3-4d4c-b602-731347133e4e.html",
+      "sha256": "ec1b62219179583abfb6bbb750fc76bc364b2a70cab363ecd0c3235ff576e4da",
+      "captured_at": "2026-12-05T14:11:56.260010Z",
+      "metadata": {
+        "label": "step-2-click",
+        "url": "http://127.0.0.1:50912/"
+      }
+    },
+    {
+      "evidence_id": "63183400-2360-4c48-a54f-639cda4c01ec",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/63183400-2360-4c48-a54f-639cda4c01ec.json",
+      "sha256": "f7645676554378aad17df54301d46729edd02f0de057579459a13ecd58ad99ec",
+      "captured_at": "2026-12-05T14:11:56.272029Z",
+      "metadata": {
+        "label": "step-2-click",
+        "url": "http://127.0.0.1:50912/",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "114cb61a-6bdd-40cc-8aaa-bd2c01f2236e",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/114cb61a-6bdd-40cc-8aaa-bd2c01f2236e.png",
+      "sha256": "db88c7341d32850e70261ebc0fc174eabd2a3ea4ebec4a6d67479d01feccc6f1",
+      "captured_at": "2026-12-05T14:11:56.744007Z",
+      "metadata": {
+        "label": "step-3-visit",
+        "url": "http://127.0.0.1:50912/about",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "3e904268-daf4-4c3c-8110-afcc380b015c",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/3e904268-daf4-4c3c-8110-afcc380b015c.html",
+      "sha256": "e9eb9549e775ec68ea01427f167b051eb25c7a8232db1093b5fd705c3f3a799a",
+      "captured_at": "2026-12-05T14:11:56.755890Z",
+      "metadata": {
+        "label": "step-3-visit",
+        "url": "http://127.0.0.1:50912/about"
+      }
+    },
+    {
+      "evidence_id": "e53f00f8-cdbc-4e55-89c8-3215822d4605",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/e53f00f8-cdbc-4e55-89c8-3215822d4605.json",
+      "sha256": "d5861c592a1be8202207c1e5e6f6153cc4ea7aba7bfba23f0b33b35855068b56",
+      "captured_at": "2026-12-05T14:11:56.766239Z",
+      "metadata": {
+        "label": "step-3-visit",
+        "url": "http://127.0.0.1:50912/about",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "0bf5fe5b-2cc8-4ede-a553-d9cb254b3f2c",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/0bf5fe5b-2cc8-4ede-a553-d9cb254b3f2c.json",
+      "sha256": "b741a592845dbbdeba7839f7adc19cc2c0d64763b57dd79a28fc9b71b63d7bd7",
+      "captured_at": "2026-12-05T14:11:56.778784Z",
+      "metadata": {
+        "label": "step-3-visit",
+        "url": "http://127.0.0.1:50912/about",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "1abbacef-38b5-48fb-84ab-e08b0c1c0426",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/1abbacef-38b5-48fb-84ab-e08b0c1c0426.png",
+      "sha256": "2c588723dc82b957a1a43017f486d000ced61aa2c53ae771c3b869863162bcbd",
+      "captured_at": "2026-12-05T14:11:57.345874Z",
+      "metadata": {
+        "label": "step-4-visit",
+        "url": "http://127.0.0.1:50912/products",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "e6b9dbcf-f0d9-4f47-b07c-2610d5a91be3",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/e6b9dbcf-f0d9-4f47-b07c-2610d5a91be3.html",
+      "sha256": "336613ac9afdfeb5da9380bb76ca2aa189f41644a3d74913124461881ef1d274",
+      "captured_at": "2026-12-05T14:11:57.361110Z",
+      "metadata": {
+        "label": "step-4-visit",
+        "url": "http://127.0.0.1:50912/products"
+      }
+    },
+    {
+      "evidence_id": "c275e0bb-c72c-47aa-b0bc-17cffc3148b9",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/c275e0bb-c72c-47aa-b0bc-17cffc3148b9.json",
+      "sha256": "340ed2959ee200584894bb9081f901a6c35c13fcd75d961bf21aa86fcd7ad069",
+      "captured_at": "2026-12-05T14:11:57.370962Z",
+      "metadata": {
+        "label": "step-4-visit",
+        "url": "http://127.0.0.1:50912/products",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "3a19ee1c-92d5-4d3b-a86d-5d5f1718b23f",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/3a19ee1c-92d5-4d3b-a86d-5d5f1718b23f.json",
+      "sha256": "ad0b0f0b9e1ddf8d72923ae18fe0aed85f2b977245310fc90ccfbe104c566347",
+      "captured_at": "2026-12-05T14:11:57.384037Z",
+      "metadata": {
+        "label": "step-4-visit",
+        "url": "http://127.0.0.1:50912/products",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "4fc48197-d86a-4125-b276-f39261b51591",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/4fc48197-d86a-4125-b276-f39261b51591.png",
+      "sha256": "3d665bc288270a4a8571e6e960f77d3df3bb19f501840dbb99920aebdf77f64b",
+      "captured_at": "2026-12-05T14:11:57.800998Z",
+      "metadata": {
+        "label": "step-5-click",
+        "url": "http://127.0.0.1:50912/products",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "67c85602-8b3e-4918-98be-f8b06ca9a112",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/67c85602-8b3e-4918-98be-f8b06ca9a112.html",
+      "sha256": "91b5f0934757e197746f99ef4522dc6498c6622d759bc9b91627ecc4a1d0dd34",
+      "captured_at": "2026-12-05T14:11:57.817269Z",
+      "metadata": {
+        "label": "step-5-click",
+        "url": "http://127.0.0.1:50912/products"
+      }
+    },
+    {
+      "evidence_id": "f9001064-74b2-4c5e-86fa-e765baac2681",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/f9001064-74b2-4c5e-86fa-e765baac2681.json",
+      "sha256": "a51b4772e054751b3c274b5253d32db0eed1618144c5062b6ac97b77b7badf98",
+      "captured_at": "2026-12-05T14:11:57.829803Z",
+      "metadata": {
+        "label": "step-5-click",
+        "url": "http://127.0.0.1:50912/products",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "845dee23-8831-4e7c-a054-809c090f2b8f",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/845dee23-8831-4e7c-a054-809c090f2b8f.png",
+      "sha256": "73829675d26dfbb8fc28258d75faf705af62f498eb8365f2ea18c4dd402603b0",
+      "captured_at": "2026-12-05T14:11:58.292950Z",
+      "metadata": {
+        "label": "step-6-visit",
+        "url": "http://127.0.0.1:50912/missing-page",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "490088d8-03d5-498a-ba66-98c8c7a35c43",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/490088d8-03d5-498a-ba66-98c8c7a35c43.html",
+      "sha256": "27f296ead918a32f11717c4b7f5688f4a5a00510215282cb427e8d27fb56300d",
+      "captured_at": "2026-12-05T14:11:58.306362Z",
+      "metadata": {
+        "label": "step-6-visit",
+        "url": "http://127.0.0.1:50912/missing-page"
+      }
+    },
+    {
+      "evidence_id": "55146305-305f-40ca-bfd1-ca2214d7543f",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/55146305-305f-40ca-bfd1-ca2214d7543f.json",
+      "sha256": "b279c12a0e11fd131e94126fffc9ceec711fd7e91dea4c7e5c5530a2410cf647",
+      "captured_at": "2026-12-05T14:11:58.320373Z",
+      "metadata": {
+        "label": "step-6-visit",
+        "url": "http://127.0.0.1:50912/missing-page",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "c0998d98-ed35-4bb3-a81a-511315124def",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/c0998d98-ed35-4bb3-a81a-511315124def.json",
+      "sha256": "9f6938659cc006a44131f8a5f5d277e661cb64913136da5e6ce1bdf154df04a4",
+      "captured_at": "2026-12-05T14:11:58.356944Z",
+      "metadata": {
+        "label": "step-6-visit",
+        "url": "http://127.0.0.1:50912/missing-page",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "04fc3433-d098-463d-979a-33208065e3d1",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/04fc3433-d098-463d-979a-33208065e3d1.json",
+      "sha256": "dbe2c53e2c2d8f933798fd199ec0169033cad721c53c959b73fb1fcf5c536670",
+      "captured_at": "2026-12-05T14:11:58.386118Z",
+      "metadata": {
+        "label": "step-6-visit",
+        "url": "http://127.0.0.1:50912/missing-page",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "556d4574-2b80-436f-a516-fed8d67a0404",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/556d4574-2b80-436f-a516-fed8d67a0404.png",
+      "sha256": "bd2116cc3778ba8a02cf532bed6e045ae524029f4204b786ce2a86aa819142e6",
+      "captured_at": "2026-12-05T14:11:58.925192Z",
+      "metadata": {
+        "label": "step-7-visit",
+        "url": "http://127.0.0.1:50912/server-error",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "4bcfd1c1-fa8c-4bf7-89c6-a5264662a3f7",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/4bcfd1c1-fa8c-4bf7-89c6-a5264662a3f7.html",
+      "sha256": "8bef862555f3ab3bc7446b3f0ece5e03016ba1523cdb98a504e6cf64e684160e",
+      "captured_at": "2026-12-05T14:11:58.947096Z",
+      "metadata": {
+        "label": "step-7-visit",
+        "url": "http://127.0.0.1:50912/server-error"
+      }
+    },
+    {
+      "evidence_id": "cdfede5d-e97a-4c05-aba6-5ad458948c96",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/cdfede5d-e97a-4c05-aba6-5ad458948c96.json",
+      "sha256": "85b8c771ecd4e571dd45c0ffdb6e8c3d2ee3c6e8901100f2586594bde096426c",
+      "captured_at": "2026-12-05T14:11:58.960327Z",
+      "metadata": {
+        "label": "step-7-visit",
+        "url": "http://127.0.0.1:50912/server-error",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "dc82bcf3-0e44-44c3-9593-829422fb64f2",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/dc82bcf3-0e44-44c3-9593-829422fb64f2.json",
+      "sha256": "53404daab5436eacc74e546e3683cdc36668ae16e39ea402256b6fe41c7c3423",
+      "captured_at": "2026-12-05T14:11:58.975625Z",
+      "metadata": {
+        "label": "step-7-visit",
+        "url": "http://127.0.0.1:50912/server-error",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "442c27ab-eef4-43f0-a9bc-ae21baf4f3ed",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/442c27ab-eef4-43f0-a9bc-ae21baf4f3ed.json",
+      "sha256": "4830dda63e74ca39d2a9f8999de7f2d681137114fc235c94a1fd133cacee4b4f",
+      "captured_at": "2026-12-05T14:11:58.988555Z",
+      "metadata": {
+        "label": "step-7-visit",
+        "url": "http://127.0.0.1:50912/server-error",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "2a6811a8-8ab5-4021-a404-18f0dad7f0da",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/2a6811a8-8ab5-4021-a404-18f0dad7f0da.png",
+      "sha256": "d1a817bbfc4df6d462087d80f1255f933c22e4b3d1771506379926322c29f5da",
+      "captured_at": "2026-12-05T14:11:59.405102Z",
+      "metadata": {
+        "label": "step-8-visit",
+        "url": "http://127.0.0.1:50912/js-error",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "3c47ed2a-4b05-4c47-922d-27db977702a4",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/3c47ed2a-4b05-4c47-922d-27db977702a4.html",
+      "sha256": "46d8f656df698e8cbfa9d5d8ef3f1c2f17983343689387bf07c728b6f9471a37",
+      "captured_at": "2026-12-05T14:11:59.420134Z",
+      "metadata": {
+        "label": "step-8-visit",
+        "url": "http://127.0.0.1:50912/js-error"
+      }
+    },
+    {
+      "evidence_id": "add5de6b-592a-4165-83f2-59bf5e9e94b2",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/add5de6b-592a-4165-83f2-59bf5e9e94b2.json",
+      "sha256": "a266040d4da8aa4a064a2b0623017b8fbf9243ce1dff15e405824c25cb4e89d3",
+      "captured_at": "2026-12-05T14:11:59.436852Z",
+      "metadata": {
+        "label": "step-8-visit",
+        "url": "http://127.0.0.1:50912/js-error",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "ad5c595b-8447-4c85-875f-53dcbb34f0a3",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/ad5c595b-8447-4c85-875f-53dcbb34f0a3.json",
+      "sha256": "005bbcde2ed8af95b46e9c0859836d994e4fc7cdc29b0743bf3fb5c5f347e201",
+      "captured_at": "2026-12-05T14:11:59.453705Z",
+      "metadata": {
+        "label": "step-8-visit",
+        "url": "http://127.0.0.1:50912/js-error",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "07672792-1576-43c0-99f4-7f9d0a3be535",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/07672792-1576-43c0-99f4-7f9d0a3be535.json",
+      "sha256": "a19e0247a1a0b178b6b1f235c1b0ac8bb2ca9ec2db77371f7ee88686581d64c4",
+      "captured_at": "2026-12-05T14:11:59.469432Z",
+      "metadata": {
+        "label": "step-8-visit",
+        "url": "http://127.0.0.1:50912/js-error",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "f37f5e43-ccf9-4044-987d-c7d76793a980",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/f37f5e43-ccf9-4044-987d-c7d76793a980.png",
+      "sha256": "ef735ae4a7a7daef1c7be714c56f4c57544655e967ef86774435851e348d47b1",
+      "captured_at": "2026-12-05T14:11:59.941762Z",
+      "metadata": {
+        "label": "step-9-visit",
+        "url": "http://127.0.0.1:50912/missing-resources",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "44dbd763-c744-45ab-9269-d0201fb5cf58",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/44dbd763-c744-45ab-9269-d0201fb5cf58.html",
+      "sha256": "fcb33296e424b543b0c2f2507af6a534e8688ae33c1a63e90a5b86f66e28684b",
+      "captured_at": "2026-12-05T14:11:59.958141Z",
+      "metadata": {
+        "label": "step-9-visit",
+        "url": "http://127.0.0.1:50912/missing-resources"
+      }
+    },
+    {
+      "evidence_id": "a7fcc3d1-87e0-4737-97cd-c6ae3bdd6e80",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/a7fcc3d1-87e0-4737-97cd-c6ae3bdd6e80.json",
+      "sha256": "40756f0a6d28bbdcdb17752e6e53a2c26aabbbef8a087a2d84ba3f65e03d2dc2",
+      "captured_at": "2026-12-05T14:11:59.973170Z",
+      "metadata": {
+        "label": "step-9-visit",
+        "url": "http://127.0.0.1:50912/missing-resources",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "79e40309-7eeb-4241-aa59-340e79d89a46",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/79e40309-7eeb-4241-aa59-340e79d89a46.json",
+      "sha256": "bcfabb2f70e0c1e76a502cc0d33cc9badb49ca99271d16b0da78ad422538f9ca",
+      "captured_at": "2026-12-05T14:11:59.988248Z",
+      "metadata": {
+        "label": "step-9-visit",
+        "url": "http://127.0.0.1:50912/missing-resources",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "bf5ad65c-8a7c-4d8b-878e-f10c17a1b854",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/bf5ad65c-8a7c-4d8b-878e-f10c17a1b854.json",
+      "sha256": "e91b3cff413ffd936b925e1d901bbc4c0dca1972264a56e623f705ea26a0246f",
+      "captured_at": "2026-12-05T14:11:59.999611Z",
+      "metadata": {
+        "label": "step-9-visit",
+        "url": "http://127.0.0.1:50912/missing-resources",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "def47fac-1065-4cad-895e-f4a64eb7fe74",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/def47fac-1065-4cad-895e-f4a64eb7fe74.png",
+      "sha256": "fd4c3aa8a8cf037c3fe26e4e6bc38787312245377ffe269258b4e63ec64cf603",
+      "captured_at": "2026-12-05T14:12:00.626076Z",
+      "metadata": {
+        "label": "step-10-visit",
+        "url": "http://127.0.0.1:50912/api-fail",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "0df75141-36e6-4758-b32f-0a758698b6cc",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/0df75141-36e6-4758-b32f-0a758698b6cc.html",
+      "sha256": "431129ddecf998c281ec4f484628dfe7160085e55c2fb642d0a80fe975abfbc8",
+      "captured_at": "2026-12-05T14:12:00.638308Z",
+      "metadata": {
+        "label": "step-10-visit",
+        "url": "http://127.0.0.1:50912/api-fail"
+      }
+    },
+    {
+      "evidence_id": "48e381ed-d381-4fff-8145-597532b7db4e",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/48e381ed-d381-4fff-8145-597532b7db4e.json",
+      "sha256": "6a4bf0fbec82c2f849a71ead16942a03f8757a0e761ac3b59e2c382d0a48e6d2",
+      "captured_at": "2026-12-05T14:12:00.647993Z",
+      "metadata": {
+        "label": "step-10-visit",
+        "url": "http://127.0.0.1:50912/api-fail",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "476b7405-e185-4cc2-b8f0-a90c38f50cf5",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/476b7405-e185-4cc2-b8f0-a90c38f50cf5.json",
+      "sha256": "6e97872a859b0a74b9fc14fe0370fe3359a9af8873418ae823030a95d4f2641c",
+      "captured_at": "2026-12-05T14:12:00.658850Z",
+      "metadata": {
+        "label": "step-10-visit",
+        "url": "http://127.0.0.1:50912/api-fail",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "78d4ad58-54bb-4c0e-8507-c0d40982512b",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/78d4ad58-54bb-4c0e-8507-c0d40982512b.json",
+      "sha256": "d661935fab4e00ece1a56c93fbff972a1f3cc60ba142e19b29e6785d91b6dd4e",
+      "captured_at": "2026-12-05T14:12:00.670481Z",
+      "metadata": {
+        "label": "step-10-visit",
+        "url": "http://127.0.0.1:50912/api-fail",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "d0c0c996-48b2-4025-bc6e-078c0960b914",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/d0c0c996-48b2-4025-bc6e-078c0960b914.png",
+      "sha256": "b65db203075b7f081a928a267e4f1f1ede5092ae0f67d8a3a002f1c34bad43ab",
+      "captured_at": "2026-12-05T14:12:01.061556Z",
+      "metadata": {
+        "label": "step-11-visit",
+        "url": "http://127.0.0.1:50912/network-fail",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "8686fe3e-6909-4a13-8fb3-e96bffd054d8",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/8686fe3e-6909-4a13-8fb3-e96bffd054d8.html",
+      "sha256": "ae3c68013b5740cd419a8e4a13a6efb7ad7313403b6e11248a86f7c28f38645a",
+      "captured_at": "2026-12-05T14:12:01.074515Z",
+      "metadata": {
+        "label": "step-11-visit",
+        "url": "http://127.0.0.1:50912/network-fail"
+      }
+    },
+    {
+      "evidence_id": "f1e62139-fd9b-4656-9315-01c549d539ba",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/f1e62139-fd9b-4656-9315-01c549d539ba.json",
+      "sha256": "36ad2d4825a366c270655cb9a45dc196b0a60b9d33e9cf231e83fd1ac9e023bc",
+      "captured_at": "2026-12-05T14:12:01.085001Z",
+      "metadata": {
+        "label": "step-11-visit",
+        "url": "http://127.0.0.1:50912/network-fail",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "5cf50352-cdd9-46ad-9a9c-3ddb84e69d12",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/5cf50352-cdd9-46ad-9a9c-3ddb84e69d12.json",
+      "sha256": "63e5d64732c71841682f93584598d935622478d162ca1e353c98311c528d339a",
+      "captured_at": "2026-12-05T14:12:01.097238Z",
+      "metadata": {
+        "label": "step-11-visit",
+        "url": "http://127.0.0.1:50912/network-fail",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "8b4f465e-c7d8-43ad-8f2d-f18248dba22f",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/8b4f465e-c7d8-43ad-8f2d-f18248dba22f.json",
+      "sha256": "9bb37a119e8173d2c1674f66afca33505ac49882014f6f1ea6c11ac92f175432",
+      "captured_at": "2026-12-05T14:12:01.107425Z",
+      "metadata": {
+        "label": "step-11-visit",
+        "url": "http://127.0.0.1:50912/network-fail",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "5abbe3c3-8970-453d-b0aa-35d8b3265248",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/5abbe3c3-8970-453d-b0aa-35d8b3265248.png",
+      "sha256": "bbfe01209c9d44c52080e46a49a0ec9f3cf611baa28daa007c6b2dcee84fd3da",
+      "captured_at": "2026-12-05T14:12:01.563931Z",
+      "metadata": {
+        "label": "step-12-visit",
+        "url": "http://127.0.0.1:50912/console-error",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "2988e889-5ae9-491c-a17d-c847bea7dd0c",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/2988e889-5ae9-491c-a17d-c847bea7dd0c.html",
+      "sha256": "04f106b3aae4ff1d7da7a6266b4de7b500e8afe2c871c1a04aec089941460597",
+      "captured_at": "2026-12-05T14:12:01.576330Z",
+      "metadata": {
+        "label": "step-12-visit",
+        "url": "http://127.0.0.1:50912/console-error"
+      }
+    },
+    {
+      "evidence_id": "9578a411-7bfa-4c9e-9ac0-926870ca3e2b",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/9578a411-7bfa-4c9e-9ac0-926870ca3e2b.json",
+      "sha256": "9c676d8954c016bc2f873cb40a3b9b69ca1ce6b1d32e61ed241109c1c370c454",
+      "captured_at": "2026-12-05T14:12:01.588581Z",
+      "metadata": {
+        "label": "step-12-visit",
+        "url": "http://127.0.0.1:50912/console-error",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "bf831bbc-74c5-4cb6-8dd6-577e590f3403",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/bf831bbc-74c5-4cb6-8dd6-577e590f3403.json",
+      "sha256": "8707d49ab134e155e771a39f08bb9787328cc767f0c681f4d3ec3661c27f00dd",
+      "captured_at": "2026-12-05T14:12:01.600374Z",
+      "metadata": {
+        "label": "step-12-visit",
+        "url": "http://127.0.0.1:50912/console-error",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "0e4865d6-b72f-4ac2-8a32-89de9fd8e0ba",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/0e4865d6-b72f-4ac2-8a32-89de9fd8e0ba.json",
+      "sha256": "264ecebe4e93a0ff6bbe2b9168f4e9a22a637ecf86299bb258567eb0243be99a",
+      "captured_at": "2026-12-05T14:12:01.612636Z",
+      "metadata": {
+        "label": "step-12-visit",
+        "url": "http://127.0.0.1:50912/console-error",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "4ba861f9-aa29-4557-b22b-0e85506d2c9c",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/4ba861f9-aa29-4557-b22b-0e85506d2c9c.png",
+      "sha256": "4ac8b8bb4b2d981b29fffdae388ccaaaede0af6a8ec3ad09a4822fae55854716",
+      "captured_at": "2026-12-05T14:12:02.077576Z",
+      "metadata": {
+        "label": "step-13-visit",
+        "url": "http://127.0.0.1:50912/click-bugs",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "c8d541f1-0178-41de-b2d1-f8874e626e94",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/c8d541f1-0178-41de-b2d1-f8874e626e94.html",
+      "sha256": "6b8697e46bb94c9af71d63c3103f5b580dc033813fb56341a639c5ef87b078c4",
+      "captured_at": "2026-12-05T14:12:02.090220Z",
+      "metadata": {
+        "label": "step-13-visit",
+        "url": "http://127.0.0.1:50912/click-bugs"
+      }
+    },
+    {
+      "evidence_id": "bce81295-9b26-4a28-85fa-cadc79bf2967",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/bce81295-9b26-4a28-85fa-cadc79bf2967.json",
+      "sha256": "15880d743dcee647ca6697bdca39201636bce2466f15ce03ab55d38ed03c280f",
+      "captured_at": "2026-12-05T14:12:02.101140Z",
+      "metadata": {
+        "label": "step-13-visit",
+        "url": "http://127.0.0.1:50912/click-bugs",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "4b2da9ef-f1a3-4a03-9163-207b1f255f8c",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/4b2da9ef-f1a3-4a03-9163-207b1f255f8c.json",
+      "sha256": "6820e3d813caf778bb7ba6d7d453eca0623f2b8cc0010092e7b29f95d2267a2d",
+      "captured_at": "2026-12-05T14:12:02.114214Z",
+      "metadata": {
+        "label": "step-13-visit",
+        "url": "http://127.0.0.1:50912/click-bugs",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "52f177ca-73fd-4125-950a-002d4c6f2385",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "screenshot",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/52f177ca-73fd-4125-950a-002d4c6f2385.png",
+      "sha256": "8c972315e3fc11e8866ee1042e7cc94782a0c0e6b26542787bf84a6ef1a176c7",
+      "captured_at": "2026-12-05T14:12:02.604037Z",
+      "metadata": {
+        "label": "step-14-click",
+        "url": "http://127.0.0.1:50912/click-bugs",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "9a87530c-6ef9-4909-8715-c435ef769a82",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "dom",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/9a87530c-6ef9-4909-8715-c435ef769a82.html",
+      "sha256": "4d10a9e63716d16ab23433083fddeb98ec69b2f5c00688d381e6985dc73e1da5",
+      "captured_at": "2026-12-05T14:12:02.619275Z",
+      "metadata": {
+        "label": "step-14-click",
+        "url": "http://127.0.0.1:50912/click-bugs"
+      }
+    },
+    {
+      "evidence_id": "d5e07127-fdc1-4503-abe8-7c44d7bd0d1e",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/d5e07127-fdc1-4503-abe8-7c44d7bd0d1e.json",
+      "sha256": "b91c6c783bff396bd4aa714d757445ced0974a495f8fc64b187a23cc1cadbb44",
+      "captured_at": "2026-12-05T14:12:02.629654Z",
+      "metadata": {
+        "label": "step-14-click",
+        "url": "http://127.0.0.1:50912/click-bugs",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "89ae676f-4ca9-4e82-acf5-f10afe91e689",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/89ae676f-4ca9-4e82-acf5-f10afe91e689.json",
+      "sha256": "11da1e79e0f573e47c23193c315f279158452f639bdf7bfacd249117effffbbe",
+      "captured_at": "2026-12-05T14:12:02.638965Z",
+      "metadata": {
+        "label": "step-14-click",
+        "url": "http://127.0.0.1:50912/click-bugs",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "3f213af1-53f2-473f-8136-2767f7effaa7",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/3f213af1-53f2-473f-8136-2767f7effaa7.json",
+      "sha256": "784b2d4cf20592c809b46be27e23db95a3e4967704c54b2f5323235955825039",
+      "captured_at": "2026-12-05T14:12:02.648056Z",
+      "metadata": {
+        "label": "step-14-click",
+        "url": "http://127.0.0.1:50912/click-bugs",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "eeaf7728-6641-49d9-8b3f-ba3c15401434",
+      "scan_id": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56",
+      "kind": "log",
+      "storage_path": "4e1c8a13-46ed-4d95-9cb3-975b0be4be56/eeaf7728-6641-49d9-8b3f-ba3c15401434.json",
+      "sha256": "4d5b6738c3748978103b2e35939f43f2541a37531853457cab7a6fe3e4335a45",
+      "captured_at": "2026-12-05T14:12:02.966219Z",
+      "metadata": {
+        "label": "step-15-click",
+        "url": "http://127.0.0.1:50912/click-bugs",
+        "log_type": "console"
+      }
+    }
+  ],
+  "limitations": [
+    "Findings are suspected defects until A5 (AIBV) validates them; only functional/runtime findings are routed to AIBV.",
+    "A2 (HCI), A3 (security) and A4 (performance) are advisory when selected: their findings are held, never sent to AIBV, never auto-confirmed. A3 only runs with authorization evidence and only PASSIVELY. A4 runs real Lighthouse audits, and an orchestrated run that selects A4 runs ALONE (exclusive workload gate). A6 (repair) and A7 (verification) are not orchestrator tools; repair is started on demand through /api/repair after developer (and, for security, additional) approval.",
+    "The LLM only chooses among options the orchestrator offers; it has no tool, URL, selector or shell access.",
+    "Sanitisation reduces but cannot eliminate prompt-injection exposure; the structural allowlist is the real control.",
+    "Scan state lives in memory; evidence/reports are on local disk."
+  ],
+  "report_path": "D:\\AutoFix\\AutoFix-AI\\backend\\data\\orch_reports\\orchestrator-4e1c8a13-46ed-4d95-9cb3-975b0be4be56.json"
+}

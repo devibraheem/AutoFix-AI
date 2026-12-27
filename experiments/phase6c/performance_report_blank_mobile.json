@@ -1,0 +1,159 @@
+{
+  "scan_id": "b8d40a19-084b-4547-a02c-a299c502311c",
+  "agent": "a4_performance",
+  "started_at": "2026-12-04T18:30:33.580868+00:00",
+  "target_url": "http://127.0.0.1:59994/blank",
+  "status": "failed",
+  "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees.",
+  "limitations": [
+    "Lab measurements from Lighthouse in THIS environment: simulated throttling (Lantern) on a possibly loaded or faster/slower machine, not real devices or networks. Compare runs on the same machine only.",
+    "Core Web Vitals thresholds are defined for real-user (field) data; A4 applies them to lab data as indicators. INP is a field metric and is not measured (TBT is the lab proxy).",
+    "Real-user field data is not collected: it is reported as unavailable unless a source returned it (the Lighthouse CLI has none for local or unpublished origins).",
+    "Estimated savings are Lighthouse's simulated estimates, not guaranteed gains; several audits overlap (savings are not additive).",
+    "Only the page load of the given URLs (cold cache, no login, no interaction) is measured; behaviour after interaction, in other viewports or on other pages is not covered.",
+    "The browser runs behind A4's scope-restricted egress proxy (the SSRF guarantees of the earlier phases); the proxy adds a small, constant latency to every run. Lighthouse's CPU benchmark index and run warnings are recorded so a machine under load is visible.",
+    "Isolation from other AutoFix workloads is enforced in this process only (workload gate); other programs on the machine can still disturb a run.",
+    "Android performance (startup, responsiveness, resource usage) is an adapter interface only until Phase 7."
+  ],
+  "findings": [],
+  "summary": {
+    "findings": 0,
+    "measured_defect": 0,
+    "optimization_opportunity": 0,
+    "uncertain": 0,
+    "pages": 1,
+    "successful_runs": 0,
+    "failed_runs": 1,
+    "metrics_unavailable": [
+      "CLS",
+      "FCP",
+      "LCP",
+      "SI",
+      "TBT",
+      "TTFB",
+      "TTI"
+    ]
+  },
+  "finished_at": "2026-12-04T18:31:09.952934+00:00",
+  "error": "no Lighthouse run produced usable metrics: NO_FCP: Lighthouse runtime error NO_FCP: The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+  "measurement": {
+    "tool": {
+      "status": "ok",
+      "lighthouse": "13.7.0",
+      "node": "node.EXE",
+      "chrome": "chromium-1255"
+    },
+    "form_factor": "mobile",
+    "runs_requested": 1,
+    "sequential": true,
+    "network_path": "scope-restricted egress proxy (constant added latency)",
+    "controlled_conditions": {
+      "exclusive_workload_gate": false,
+      "cpu_benchmark_indices": []
+    },
+    "seconds": 36.4
+  },
+  "pages": [
+    {
+      "url": "http://127.0.0.1:59994/blank",
+      "runs_ok": 0,
+      "runs_failed": 1,
+      "failures": [
+        {
+          "run": 1,
+          "code": "NO_FCP",
+          "reason": "Lighthouse runtime error NO_FCP: The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+        }
+      ],
+      "metrics": {
+        "LCP": {
+          "available": false,
+          "reason": "no successful run",
+          "runs_available": 0
+        },
+        "CLS": {
+          "available": false,
+          "reason": "no successful run",
+          "runs_available": 0
+        },
+        "TBT": {
+          "available": false,
+          "reason": "no successful run",
+          "runs_available": 0
+        },
+        "FCP": {
+          "available": false,
+          "reason": "no successful run",
+          "runs_available": 0
+        },
+        "SI": {
+          "available": false,
+          "reason": "no successful run",
+          "runs_available": 0
+        },
+        "TTI": {
+          "available": false,
+          "reason": "no successful run",
+          "runs_available": 0
+        },
+        "TTFB": {
+          "available": false,
+          "reason": "no successful run",
+          "runs_available": 0
+        }
+      },
+      "opportunities": {},
+      "resources": {
+        "transfer_bytes": {
+          "n": 0
+        },
+        "requests": {
+          "n": 0
+        },
+        "by_type": {},
+        "largest": []
+      },
+      "environment": {},
+      "performance_scores": [],
+      "run_warnings": [],
+      "cpu_benchmark_index": {
+        "n": 0
+      },
+      "field_data": {
+        "status": "unavailable",
+        "reason": "no successful run"
+      },
+      "evidence_ids": [],
+      "per_run": []
+    }
+  ],
+  "skipped_pages": [],
+  "blocked_requests": [
+    {
+      "host": "www.google.com",
+      "port": 0,
+      "method": "CONNECT",
+      "reason": "'www.google.com:443' is outside the approved scan scope"
+    },
+    {
+      "host": "www.google.com",
+      "port": 0,
+      "method": "CONNECT",
+      "reason": "'www.google.com:443' is outside the approved scan scope"
+    }
+  ],
+  "field_data": {
+    "status": "unavailable",
+    "reason": "no real-user (field) data source: lab and field data are never mixed; the Lighthouse CLI returns none for local/unpublished origins"
+  },
+  "explanation": {
+    "requested": false,
+    "status": "not_requested",
+    "rejected": [],
+    "items_explained_by_llm": 0
+  },
+  "benchmark_server_hits": {
+    "/blank": 1,
+    "/favicon.ico": 1
+  }
+}

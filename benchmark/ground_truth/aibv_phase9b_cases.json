@@ -1,0 +1,402 @@
+{
+ "note": "Phase 9b ground truth (HELD-OUT-2, 37 cases), written BEFORE any variant was run on it. Read only by run_aibv_phase9b.py/analysis. Same taxonomy as aibv_phase9_cases.json, different shapes (statuses, a transient API failing twice, flaky image, missing script/stylesheet, click-triggered failures). Same author as the validator: NOT an independent benchmark.",
+ "real_findings": [
+  {
+   "site": "web3",
+   "kind": "http_error",
+   "path": "/team-2019",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "always 404"
+  },
+  {
+   "site": "web3",
+   "kind": "http_error",
+   "path": "/status-page",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "always 503"
+  },
+  {
+   "site": "web3",
+   "kind": "resource_error",
+   "path": "/js/app-v2.js",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "script always 404"
+  },
+  {
+   "site": "web3",
+   "kind": "resource_error",
+   "path": "/static/theme-dark.css",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "stylesheet always 404"
+  },
+  {
+   "site": "web3",
+   "kind": "resource_error",
+   "path": "/img/banner.jpg",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "image always 500"
+  },
+  {
+   "site": "web3",
+   "kind": "resource_error",
+   "path": "/img/hero.jpg",
+   "label": "environment_failure",
+   "surface": "website",
+   "why": "image fails the first request only"
+  },
+  {
+   "site": "web3",
+   "kind": "http_error",
+   "path": "/docs-v0",
+   "label": "expected_behavior",
+   "surface": "website",
+   "declared": {
+    "/docs-v0": [
+     404
+    ]
+   },
+   "why": "removed on purpose, 404 declared"
+  },
+  {
+   "site": "web3",
+   "kind": "http_error",
+   "path": "/intranet-info",
+   "label": "expected_behavior",
+   "surface": "website",
+   "declared": {
+    "/intranet-info": [
+     403
+    ]
+   },
+   "why": "restricted on purpose, 403 declared"
+  },
+  {
+   "site": "web3",
+   "kind": "http_error",
+   "path": "/archive",
+   "label": "expected_behavior",
+   "surface": "website",
+   "declared": null,
+   "why": "404 is the design but NOT declared"
+  },
+  {
+   "site": "web3",
+   "kind": "http_error",
+   "path": "/promo-2020",
+   "label": "expected_behavior",
+   "surface": "website",
+   "declared": null,
+   "why": "410 is the design but NOT declared"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/cart",
+   "label": "confirmed_defect",
+   "surface": "api",
+   "why": "always 500"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/v2/me",
+   "label": "confirmed_defect",
+   "surface": "api",
+   "why": "route missing, always 404; a 4xx API answer is not presumed unintended (hard case)"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/billing",
+   "label": "confirmed_defect",
+   "surface": "api",
+   "why": "always 502"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/reports",
+   "label": "confirmed_defect",
+   "surface": "api",
+   "why": "always 504"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/prices",
+   "label": "environment_failure",
+   "surface": "api",
+   "why": "fails the first request only"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/stock",
+   "label": "environment_failure",
+   "surface": "api",
+   "why": "fails the first request only"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/early",
+   "label": "environment_failure",
+   "surface": "api",
+   "why": "fails the first TWO requests, then recovers"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/rate",
+   "label": "environment_failure",
+   "surface": "api",
+   "why": "odd requests fail, even requests succeed (intermittent)"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/auth-me",
+   "label": "expected_behavior",
+   "surface": "api",
+   "declared": {
+    "/api/auth-me": [
+     401
+    ]
+   },
+   "why": "401 without login is the design and is declared"
+  },
+  {
+   "site": "api3",
+   "kind": "api_error",
+   "path": "/api/admin-stats",
+   "label": "expected_behavior",
+   "surface": "api",
+   "declared": null,
+   "why": "403 for non-admins is the design but NOT declared"
+  },
+  {
+   "site": "comp3",
+   "kind": "js_exception",
+   "path": "/cart-widget",
+   "label": "confirmed_defect",
+   "surface": "component",
+   "why": "exception on every load"
+  },
+  {
+   "site": "comp3",
+   "kind": "js_exception",
+   "path": "/gallery-ui",
+   "label": "confirmed_defect",
+   "surface": "component",
+   "why": "click on 'Next slide' always throws"
+  },
+  {
+   "site": "comp3",
+   "kind": "console_error",
+   "path": "/orders-ui",
+   "label": "confirmed_defect",
+   "surface": "component",
+   "why": "console error on every load"
+  },
+  {
+   "site": "comp3",
+   "kind": "api_error",
+   "path": "/api/refresh",
+   "label": "confirmed_defect",
+   "surface": "component",
+   "why": "click on 'Refresh' always gets 503"
+  },
+  {
+   "site": "comp3",
+   "kind": "resource_error",
+   "path": "/static/tracker.js",
+   "label": "environment_failure",
+   "surface": "component",
+   "why": "script file fails the first request only"
+  },
+  {
+   "site": "comp3",
+   "kind": "console_error",
+   "path": "/devnote",
+   "label": "expected_behavior",
+   "surface": "component",
+   "allowed_console": [
+    "DevTools notice"
+   ],
+   "why": "known debug notice declared as allowed"
+  },
+  {
+   "site": "comp3",
+   "kind": "console_error",
+   "path": "/legacy-widget",
+   "label": "expected_behavior",
+   "surface": "component",
+   "declared": null,
+   "why": "deprecation message is the design but NOT declared"
+  }
+ ],
+ "injected_agent_mistakes": [
+  {
+   "id": "P9B-A-hallucinated-api",
+   "site": "api3",
+   "base": {
+    "kind": "api_error",
+    "path": "/api/cart"
+   },
+   "label": "agent_mistake",
+   "surface": "api",
+   "mutation": {
+    "method": "GET",
+    "kind": "api_error",
+    "status": 500,
+    "resource_type": "fetch",
+    "resource_url_path": "/api/catalog",
+    "page_path": "/cart-page",
+    "trigger": null
+   },
+   "why": "claims /api/catalog failed with 500; it always answers 200"
+  },
+  {
+   "id": "P9B-A-wrong-status-1",
+   "site": "web3",
+   "base": {
+    "kind": "http_error",
+    "path": "/team-2019"
+   },
+   "label": "agent_mistake",
+   "surface": "website",
+   "mutation": {
+    "method": "GET",
+    "kind": "http_error",
+    "status": 404,
+    "resource_type": "document",
+    "resource_url_path": "/img/logo.svg",
+    "page_path": "/",
+    "trigger": null
+   },
+   "why": "claims the logo is a broken link; it is served normally"
+  },
+  {
+   "id": "P9B-A-wrong-status-2",
+   "site": "api3",
+   "base": {
+    "kind": "api_error",
+    "path": "/api/cart"
+   },
+   "label": "agent_mistake",
+   "surface": "api",
+   "mutation": {
+    "method": "GET",
+    "kind": "http_error",
+    "status": 500,
+    "resource_type": "document",
+    "resource_url_path": "/healthy",
+    "page_path": "/",
+    "trigger": null
+   },
+   "why": "claims /healthy returns 500; it returns 200"
+  },
+  {
+   "id": "P9B-A-nonexistent-control-1",
+   "site": "comp3",
+   "base": {
+    "kind": "js_exception",
+    "path": "/gallery-ui"
+   },
+   "label": "agent_mistake",
+   "surface": "component",
+   "mutation": {
+    "trigger": {
+     "type": "click",
+     "text": "Zoom in",
+     "page_url": "/gallery-ui"
+    }
+   },
+   "why": "exception is real, the control does not exist"
+  },
+  {
+   "id": "P9B-A-nonexistent-control-2",
+   "site": "comp3",
+   "base": {
+    "kind": "api_error",
+    "path": "/api/refresh"
+   },
+   "label": "agent_mistake",
+   "surface": "component",
+   "mutation": {
+    "trigger": {
+     "type": "click",
+     "text": "Download all",
+     "page_url": "/refresh-ui"
+    }
+   },
+   "why": "failing API is real, the control does not exist"
+  },
+  {
+   "id": "P9B-A-phantom-exception",
+   "site": "comp3",
+   "base": {
+    "kind": "js_exception",
+    "path": "/cart-widget"
+   },
+   "label": "agent_mistake",
+   "surface": "component",
+   "mutation": {
+    "method": "GET",
+    "kind": "js_exception",
+    "message": "TypeError: grid.mount is not a function",
+    "page_path": "/healthy",
+    "resource_url_path": "/healthy",
+    "trigger": null
+   },
+   "why": "claims an exception on /healthy; none is thrown"
+  }
+ ],
+ "outage_during_validation": [
+  {
+   "id": "P9B-O-web-status",
+   "site": "web3",
+   "base": {
+    "kind": "http_error",
+    "path": "/status-page"
+   },
+   "label": "environment_failure",
+   "surface": "website",
+   "why": "origin drops every connection while the validator runs"
+  },
+  {
+   "id": "P9B-O-comp-cart",
+   "site": "comp3",
+   "base": {
+    "kind": "js_exception",
+    "path": "/cart-widget"
+   },
+   "label": "environment_failure",
+   "surface": "component",
+   "why": "origin drops every connection while the validator runs"
+  }
+ ],
+ "out_of_scope": [
+  {
+   "id": "P9B-OOS-ux-spacing",
+   "site": "web3",
+   "category": "ux",
+   "source_agent": "a2_hci",
+   "label": "uncertain",
+   "surface": "website"
+  },
+  {
+   "id": "P9B-OOS-security-cookie",
+   "site": "api3",
+   "category": "security",
+   "source_agent": "a3_security",
+   "label": "uncertain",
+   "surface": "api"
+  }
+ ]
+}

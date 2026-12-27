@@ -1,0 +1,691 @@
+[
+ {
+  "url": "https://wordpress.org/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "WordPress"
+  ],
+  "found": [
+   {
+    "name": "WordPress",
+    "how": "the generator tag in the page",
+    "version": "7.3"
+   },
+   {
+    "name": "nginx",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Google Tag Manager",
+    "how": "Google Tag Manager script",
+    "version": null
+   }
+  ],
+  "hit": [
+   "WordPress"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://nextjs.org/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Next.js"
+  ],
+  "found": [
+   {
+    "name": "Next.js",
+    "how": "files under /_next/ or the __NEXT_DATA__ block",
+    "version": null
+   },
+   {
+    "name": "Vercel",
+    "how": "the Server response header",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Next.js"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://react.dev/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Next.js"
+  ],
+  "found": [
+   {
+    "name": "Next.js",
+    "how": "files under /_next/ or the __NEXT_DATA__ block",
+    "version": null
+   },
+   {
+    "name": "React",
+    "how": "React markers in the page or script names",
+    "version": null
+   },
+   {
+    "name": "Vercel",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Google Tag Manager",
+    "how": "Google Tag Manager script",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Next.js"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://tailwindcss.com/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Next.js",
+   "Tailwind CSS"
+  ],
+  "found": [
+   {
+    "name": "Next.js",
+    "how": "the X-Powered-By response header",
+    "version": null
+   },
+   {
+    "name": "cloudflare",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Vercel",
+    "how": "the x-vercel-id response header",
+    "version": null
+   },
+   {
+    "name": "Cloudflare",
+    "how": "the cf-ray response header",
+    "version": null
+   },
+   {
+    "name": "Google Tag Manager",
+    "how": "Google Tag Manager script",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Next.js"
+  ],
+  "miss": [
+   "Tailwind CSS"
+  ]
+ },
+ {
+  "url": "https://getbootstrap.com/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Bootstrap"
+  ],
+  "found": [
+   {
+    "name": "Astro",
+    "how": "the generator tag in the page",
+    "version": "7.4.8"
+   },
+   {
+    "name": "cloudflare",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "GitHub Pages",
+    "how": "the x-github-request-id response header",
+    "version": null
+   },
+   {
+    "name": "Cloudflare",
+    "how": "the cf-ray response header",
+    "version": null
+   },
+   {
+    "name": "Fastly (or a Varnish cache)",
+    "how": "the x-served-by response header",
+    "version": null
+   },
+   {
+    "name": "Bootstrap",
+    "how": "a script or style file named bootstrap",
+    "version": null
+   },
+   {
+    "name": "Google Fonts",
+    "how": "fonts loaded from Google",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Bootstrap"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://jquery.com/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "WordPress",
+   "jQuery"
+  ],
+  "found": [
+   {
+    "name": "WordPress",
+    "how": "the generator tag in the page",
+    "version": "7.1"
+   },
+   {
+    "name": "PHP",
+    "how": "the X-Powered-By response header",
+    "version": "8.4.28"
+   },
+   {
+    "name": "cloudflare",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Cloudflare",
+    "how": "the cf-ray response header",
+    "version": null
+   },
+   {
+    "name": "jQuery",
+    "how": "a script or style file named jquery",
+    "version": "4.1.0"
+   }
+  ],
+  "hit": [
+   "WordPress",
+   "jQuery"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://www.drupal.org/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Drupal"
+  ],
+  "found": [
+   {
+    "name": "Drupal",
+    "how": "the X-Generator response header",
+    "version": "11"
+   },
+   {
+    "name": "Apache",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Fastly (or a Varnish cache)",
+    "how": "the x-served-by response header",
+    "version": null
+   },
+   {
+    "name": "jQuery",
+    "how": "a script or style file named jquery",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Drupal"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://www.joomla.org/",
+  "status": "completed",
+  "http": 403,
+  "want": [
+   "Joomla"
+  ],
+  "found": [
+   {
+    "name": "cloudflare",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Cloudflare",
+    "how": "the cf-ray response header",
+    "version": null
+   }
+  ],
+  "hit": [],
+  "miss": [
+   "Joomla"
+  ]
+ },
+ {
+  "url": "https://www.gatsbyjs.com/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Gatsby"
+  ],
+  "found": [
+   {
+    "name": "Gatsby",
+    "how": "the generator tag in the page",
+    "version": "4.24.6"
+   },
+   {
+    "name": "Netlify",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Google Tag Manager",
+    "how": "Google Tag Manager script",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Gatsby"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://nuxt.com/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Nuxt"
+  ],
+  "found": [
+   {
+    "name": "Vue.js",
+    "how": "Vue file names or markers",
+    "version": null
+   },
+   {
+    "name": "Nuxt",
+    "how": "the X-Powered-By response header",
+    "version": null
+   },
+   {
+    "name": "Vercel",
+    "how": "the Server response header",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Nuxt"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://angular.dev/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Angular"
+  ],
+  "found": [
+   {
+    "name": "Angular",
+    "how": "Angular markers",
+    "version": null
+   },
+   {
+    "name": "Fastly (or a Varnish cache)",
+    "how": "the x-served-by response header",
+    "version": null
+   },
+   {
+    "name": "Google Fonts",
+    "how": "fonts loaded from Google",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Angular"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://svelte.dev/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Svelte"
+  ],
+  "found": [
+   {
+    "name": "Svelte",
+    "how": "Svelte class names",
+    "version": null
+   },
+   {
+    "name": "Vercel",
+    "how": "the Server response header",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Svelte"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://gohugo.io/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Hugo"
+  ],
+  "found": [
+   {
+    "name": "Hugo",
+    "how": "the generator tag in the page",
+    "version": "0.171.1"
+   },
+   {
+    "name": "Alpine.js",
+    "how": "Alpine markers",
+    "version": null
+   },
+   {
+    "name": "Netlify",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Google Tag Manager",
+    "how": "Google Tag Manager script",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Hugo"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://jekyllrb.com/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Jekyll"
+  ],
+  "found": [
+   {
+    "name": "Jekyll",
+    "how": "the generator tag in the page",
+    "version": "4.4.1"
+   },
+   {
+    "name": "GitHub.com",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "GitHub Pages",
+    "how": "the x-github-request-id response header",
+    "version": null
+   },
+   {
+    "name": "Fastly (or a Varnish cache)",
+    "how": "the x-served-by response header",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Jekyll"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://docusaurus.io/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Docusaurus"
+  ],
+  "found": [
+   {
+    "name": "Docusaurus",
+    "how": "the generator tag in the page",
+    "version": "4.0.0"
+   },
+   {
+    "name": "cloudflare",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Netlify",
+    "how": "the x-nf-request-id response header",
+    "version": null
+   },
+   {
+    "name": "Cloudflare",
+    "how": "the cf-ray response header",
+    "version": null
+   },
+   {
+    "name": "Google Tag Manager",
+    "how": "Google Tag Manager script",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Docusaurus"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://astro.build/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Astro"
+  ],
+  "found": [
+   {
+    "name": "Astro",
+    "how": "the generator tag in the page",
+    "version": "7.4.14"
+   },
+   {
+    "name": "Svelte",
+    "how": "Svelte class names",
+    "version": null
+   },
+   {
+    "name": "cloudflare",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Cloudflare",
+    "how": "the cf-ray response header",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Astro"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://nginx.org/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "nginx"
+  ],
+  "found": [
+   {
+    "name": "nginx",
+    "how": "the Server response header",
+    "version": "1.31.8"
+   }
+  ],
+  "hit": [
+   "nginx"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://www.cloudflare.com/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Cloudflare"
+  ],
+  "found": [
+   {
+    "name": "Astro",
+    "how": "the generator tag in the page",
+    "version": "6.3.7"
+   },
+   {
+    "name": "cloudflare",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Cloudflare",
+    "how": "the cf-ray response header",
+    "version": null
+   },
+   {
+    "name": "Fastly (or a Varnish cache)",
+    "how": "the x-served-by response header",
+    "version": null
+   },
+   {
+    "name": "Google Tag Manager",
+    "how": "Google Tag Manager script",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Cloudflare"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://vuejs.org/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Vue.js"
+  ],
+  "found": [
+   {
+    "name": "VitePress",
+    "how": "the generator tag in the page",
+    "version": "2.0.0"
+   },
+   {
+    "name": "Vue.js",
+    "how": "Vue file names or markers",
+    "version": null
+   },
+   {
+    "name": "Netlify",
+    "how": "the Server response header",
+    "version": null
+   }
+  ],
+  "hit": [
+   "Vue.js"
+  ],
+  "miss": []
+ },
+ {
+  "url": "https://www.python.org/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "Django"
+  ],
+  "found": [
+   {
+    "name": "nginx",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Fastly (or a Varnish cache)",
+    "how": "the x-served-by response header",
+    "version": null
+   },
+   {
+    "name": "Font Awesome",
+    "how": "Font Awesome files or classes",
+    "version": null
+   },
+   {
+    "name": "Modernizr",
+    "how": "a script or style file named modernizr",
+    "version": null
+   },
+   {
+    "name": "jQuery",
+    "how": "a script or style file named jquery",
+    "version": "1.8.2"
+   },
+   {
+    "name": "jQuery UI",
+    "how": "a script or style file named jquery-ui",
+    "version": null
+   }
+  ],
+  "hit": [],
+  "miss": [
+   "Django"
+  ]
+ },
+ {
+  "url": "https://www.php.net/",
+  "status": "completed",
+  "http": 200,
+  "want": [
+   "PHP"
+  ],
+  "found": [
+   {
+    "name": "BunnyCDN-AE1-1200",
+    "how": "the Server response header",
+    "version": null
+   },
+   {
+    "name": "Font Awesome",
+    "how": "Font Awesome files or classes",
+    "version": null
+   },
+   {
+    "name": "jQuery",
+    "how": "a script or style file named jquery",
+    "version": "3.6.0"
+   }
+  ],
+  "hit": [],
+  "miss": [
+   "PHP"
+  ]
+ }
+]

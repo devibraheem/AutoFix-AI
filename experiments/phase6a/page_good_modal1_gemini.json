@@ -1,0 +1,665 @@
+{
+  "scan_id": "be67dc26-b46f-4726-8833-3ce22bda25d4",
+  "agent": "a2_hci",
+  "started_at": "2026-12-04T17:08:18.755920+00:00",
+  "target_url": "http://127.0.0.1:60025/good?modal=1",
+  "status": "completed",
+  "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+  "limitations": [
+    "Measurable defects are deterministic measurements against cited rules (mostly WCAG 2.x). They are not usability-test results.",
+    "Heuristic recommendations are expert-style opinions from rules or a vision model. They are NOT human usability results and say nothing about measured user satisfaction or cognitive load.",
+    "A2 does not click, type or submit: error states, feedback after actions and flows behind interaction are not evaluated.",
+    "Only the first controls reached with Tab (desktop) are focus-tested; only controls in the initial viewport are hit-tested for occlusion.",
+    "Text over images/gradients cannot be contrast-measured and is reported as uncertain.",
+    "Three fixed viewports (1280x800, 820x1180, 390x844) with Chromium only; real devices/browsers can differ.",
+    "The vision assessment has not been compared against independent human review in this phase (worksheet provided)."
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "mobile": false
+    },
+    "tablet": {
+      "width": 820,
+      "height": 1180,
+      "mobile": true
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    }
+  },
+  "blocked_requests": [],
+  "requests_made": 9,
+  "finished_at": "2026-12-04T17:08:33.000568+00:00",
+  "seconds": 14.24,
+  "pages": [
+    {
+      "url": "http://127.0.0.1:60025/good?modal=1",
+      "title": "Good layout",
+      "viewports": {
+        "desktop": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "c511ee24-717d-4a24-af02-539d426143c4",
+          "screenshot_full": "14299172-df43-4807-a9a0-e75a926e2a6a",
+          "reused_screenshot": false,
+          "snapshot": "f08fdf2b-4c2f-4b4c-908a-b71275dd1b80",
+          "stable_defects": 0,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 10
+        },
+        "tablet": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "2220a54e-aee6-4a30-a3d0-0b8a6817cd57",
+          "screenshot_full": null,
+          "reused_screenshot": false,
+          "snapshot": "9ce1b38a-b53d-4393-9df1-fd0d212a4b8a",
+          "stable_defects": 0,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        },
+        "mobile": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "22eac15a-3f75-4958-bfdd-58fde547357f",
+          "screenshot_full": "25db8f14-042c-4e7d-8ad7-c91eea324827",
+          "reused_screenshot": false,
+          "snapshot": "50e4e23e-99c9-4d8d-ac2b-9109884d3183",
+          "stable_defects": 1,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 1,
+          "focus_tested": 0
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "a7c8d905-dc93-4159-8dbd-9a59d16ea737",
+      "scan_id": "be67dc26-b46f-4726-8833-3ce22bda25d4",
+      "title": "[Heuristic observation] 7 buttons use 4 different visual styles",
+      "description": "Buttons differ in font size, corner radius, colour or padding. Deliberate primary/secondary/danger variants explain up to two styles.\n\nViewports: mobile. Class: heuristic recommendation (basis: rule metric). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:60025/good?modal=1",
+      "evidence_ids": [
+        "22eac15a-3f75-4958-bfdd-58fde547357f",
+        "50e4e23e-99c9-4d8d-ac2b-9109884d3183"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/good?modal=1 in a 390x844 viewport"
+        ],
+        "expected": "four or more buttons on one page with at least four distinct style tuples (font size, radius, colors, padding)",
+        "actual": "{\"buttons\": 7, \"distinct_styles\": 4}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "consistency.component_variants",
+            "rule": "four or more buttons on one page with at least four distinct style tuples (font size, radius, colors, padding)",
+            "rule_source": "convention (consistency and standards)",
+            "heuristics": [
+              {
+                "id": "N4",
+                "name": "Consistency and standards"
+              }
+            ],
+            "viewports": [
+              "mobile"
+            ],
+            "selector": "button.menu-btn",
+            "elements": [
+              {
+                "selector": "button.menu-btn",
+                "text": "☰",
+                "x": 330,
+                "y": 10,
+                "w": 44,
+                "h": 44,
+                "variant_count": 1
+              },
+              {
+                "selector": "button.btn",
+                "text": "Create account",
+                "x": 16,
+                "y": 536,
+                "w": 149,
+                "h": 44,
+                "variant_count": 3
+              },
+              {
+                "selector": "button.btn.secondary",
+                "text": "Cancel",
+                "x": 169,
+                "y": 536,
+                "w": 90,
+                "h": 44,
+                "variant_count": 2
+              },
+              {
+                "selector": "button.btn",
+                "text": "Accept",
+                "x": 293,
+                "y": 786,
+                "w": 81,
+                "h": 44,
+                "variant_count": 1
+              }
+            ],
+            "measurement": {
+              "buttons": 7,
+              "distinct_styles": 4
+            },
+            "notes": [],
+            "basis": "rule_metric",
+            "fix": {
+              "suggestion": "Define button variants (primary/secondary/danger) once as a component or CSS class and reuse them so the same role looks the same everywhere.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/good"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:33.000306Z"
+    },
+    {
+      "finding_id": "235be0ca-07a3-454f-9c8e-548a936cd2d3",
+      "scan_id": "be67dc26-b46f-4726-8833-3ce22bda25d4",
+      "title": "[Heuristic observation] N3 User control and freedom: A modal dialog titled 'Subscribe' overlays the page, but lacks standard top-right dismiss ",
+      "description": "A modal dialog titled 'Subscribe' overlays the page, but lacks standard top-right dismiss (X) controls or backdrop click clarity.\n\nWhy it matters (N3 User control and freedom): While a 'Close' button is present inside the dialog, omitting a standard top-right exit mechanism breaks user expectations for easy modal escape.\n\nRecommendation: Add a standard exit control (e.g., an 'X' button in the upper right corner of the modal dialog) to enhance user control.\n\nViewports: desktop. Class: heuristic recommendation (basis: vision model). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:60025/good?modal=1",
+      "evidence_ids": [
+        "c511ee24-717d-4a24-af02-539d426143c4"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/good?modal=1 in a 1280x800 viewport"
+        ],
+        "expected": "Nielsen heuristic N3",
+        "actual": "{}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "vision.N3",
+            "rule": "Nielsen heuristic N3",
+            "rule_source": "Nielsen's 10 usability heuristics (expert judgement by a vision model; not a usability test)",
+            "heuristics": [
+              {
+                "id": "N3",
+                "name": "User control and freedom"
+              }
+            ],
+            "viewports": [
+              "desktop"
+            ],
+            "selector": "h2",
+            "elements": [],
+            "measurement": {},
+            "notes": [],
+            "basis": "vision_model",
+            "fix": {
+              "suggestion": "Add a standard exit control (e.g., an 'X' button in the upper right corner of the modal dialog) to enhance user control.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/good"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false,
+            "vision": {
+              "model": "gemini:gemini-3.5-flash",
+              "screenshot_ref": "S1",
+              "element_ref": "E10",
+              "justification": "While a 'Close' button is present inside the dialog, omitting a standard top-right exit mechanism breaks user expectations for easy modal escape.",
+              "observation": "A modal dialog titled 'Subscribe' overlays the page, but lacks standard top-right dismiss (X) controls or backdrop click clarity."
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:33.000395Z"
+    },
+    {
+      "finding_id": "530c1158-c531-4c36-be7c-1da91e964617",
+      "scan_id": "be67dc26-b46f-4726-8833-3ce22bda25d4",
+      "title": "[Heuristic observation] N8 Aesthetic and minimalist design: The content under 'Highlights' displays truncated text ('Annual report for the nort...').",
+      "description": "The content under 'Highlights' displays truncated text ('Annual report for the nort...').\n\nWhy it matters (N8 Aesthetic and minimalist design): Truncating short titles prematurely degrades content readability and forces users to guess missing information without clear visual necessity.\n\nRecommendation: Allow header titles under section highlights to wrap or expand fully rather than truncating them with ellipses.\n\nViewports: desktop. Class: heuristic recommendation (basis: vision model). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:60025/good?modal=1",
+      "evidence_ids": [
+        "c511ee24-717d-4a24-af02-539d426143c4"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/good?modal=1 in a 1280x800 viewport"
+        ],
+        "expected": "Nielsen heuristic N8",
+        "actual": "{}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "vision.N8",
+            "rule": "Nielsen heuristic N8",
+            "rule_source": "Nielsen's 10 usability heuristics (expert judgement by a vision model; not a usability test)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop"
+            ],
+            "selector": "div.card-title",
+            "elements": [],
+            "measurement": {},
+            "notes": [],
+            "basis": "vision_model",
+            "fix": {
+              "suggestion": "Allow header titles under section highlights to wrap or expand fully rather than truncating them with ellipses.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/good"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false,
+            "vision": {
+              "model": "gemini:gemini-3.5-flash",
+              "screenshot_ref": "S1",
+              "element_ref": "E19",
+              "justification": "Truncating short titles prematurely degrades content readability and forces users to guess missing information without clear visual necessity.",
+              "observation": "The content under 'Highlights' displays truncated text ('Annual report for the nort...')."
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:33.000474Z"
+    },
+    {
+      "finding_id": "030e3d58-8083-4506-aaae-c2b1f816f034",
+      "scan_id": "be67dc26-b46f-4726-8833-3ce22bda25d4",
+      "title": "[Heuristic observation] N8 Aesthetic and minimalist design: The helper text 'Opens the help panel' is permanently visible below the 'Hover for help' b",
+      "description": "The helper text 'Opens the help panel' is permanently visible below the 'Hover for help' button on touch devices.\n\nWhy it matters (N8 Aesthetic and minimalist design): Hover interactions do not map well to touch viewports (tablet/mobile). Presenting hover-dependent instructions clutter the UI on touch screens.\n\nRecommendation: Replace hover-dependent triggers with explicit tap controls on touch device viewports.\n\nViewports: tablet. Class: heuristic recommendation (basis: vision model). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "info",
+      "confidence": 0.3,
+      "affected_resource": "http://127.0.0.1:60025/good?modal=1",
+      "evidence_ids": [
+        "2220a54e-aee6-4a30-a3d0-0b8a6817cd57"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/good?modal=1 in a 820x1180 viewport"
+        ],
+        "expected": "Nielsen heuristic N8",
+        "actual": "{}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "vision.N8",
+            "rule": "Nielsen heuristic N8",
+            "rule_source": "Nielsen's 10 usability heuristics (expert judgement by a vision model; not a usability test)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "tablet"
+            ],
+            "selector": "span.tip",
+            "elements": [],
+            "measurement": {},
+            "notes": [],
+            "basis": "vision_model",
+            "fix": {
+              "suggestion": "Replace hover-dependent triggers with explicit tap controls on touch device viewports.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/good"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false,
+            "vision": {
+              "model": "gemini:gemini-3.5-flash",
+              "screenshot_ref": "S3",
+              "element_ref": "E45",
+              "justification": "Hover interactions do not map well to touch viewports (tablet/mobile). Presenting hover-dependent instructions clutter the UI on touch screens.",
+              "observation": "The helper text 'Opens the help panel' is permanently visible below the 'Hover for help' button on touch devices."
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:33.000546Z"
+    }
+  ],
+  "measurable_defects": [],
+  "heuristic_recommendations": [
+    "a7c8d905-dc93-4159-8dbd-9a59d16ea737",
+    "235be0ca-07a3-454f-9c8e-548a936cd2d3",
+    "530c1158-c531-4c36-be7c-1da91e964617",
+    "030e3d58-8083-4506-aaae-c2b1f816f034"
+  ],
+  "uncertain": [],
+  "vision": {
+    "requested": true,
+    "status": "ran",
+    "pages": [
+      {
+        "url": "http://127.0.0.1:60025/good?modal=1",
+        "accepted": [
+          {
+            "heuristic_id": "N3",
+            "heuristic": "User control and freedom",
+            "viewport": "desktop",
+            "screenshot_ref": "S1",
+            "screenshot_evidence_id": "c511ee24-717d-4a24-af02-539d426143c4",
+            "element_ref": "E10",
+            "selector": "h2",
+            "observation": "A modal dialog titled 'Subscribe' overlays the page, but lacks standard top-right dismiss (X) controls or backdrop click clarity.",
+            "justification": "While a 'Close' button is present inside the dialog, omitting a standard top-right exit mechanism breaks user expectations for easy modal escape.",
+            "recommendation": "Add a standard exit control (e.g., an 'X' button in the upper right corner of the modal dialog) to enhance user control.",
+            "severity": "minor",
+            "confidence": 0.4,
+            "classification": "heuristic_recommendation"
+          },
+          {
+            "heuristic_id": "N8",
+            "heuristic": "Aesthetic and minimalist design",
+            "viewport": "desktop",
+            "screenshot_ref": "S1",
+            "screenshot_evidence_id": "c511ee24-717d-4a24-af02-539d426143c4",
+            "element_ref": "E19",
+            "selector": "div.card-title",
+            "observation": "The content under 'Highlights' displays truncated text ('Annual report for the nort...').",
+            "justification": "Truncating short titles prematurely degrades content readability and forces users to guess missing information without clear visual necessity.",
+            "recommendation": "Allow header titles under section highlights to wrap or expand fully rather than truncating them with ellipses.",
+            "severity": "minor",
+            "confidence": 0.4,
+            "classification": "heuristic_recommendation"
+          },
+          {
+            "heuristic_id": "N8",
+            "heuristic": "Aesthetic and minimalist design",
+            "viewport": "tablet",
+            "screenshot_ref": "S3",
+            "screenshot_evidence_id": "2220a54e-aee6-4a30-a3d0-0b8a6817cd57",
+            "element_ref": "E45",
+            "selector": "span.tip",
+            "observation": "The helper text 'Opens the help panel' is permanently visible below the 'Hover for help' button on touch devices.",
+            "justification": "Hover interactions do not map well to touch viewports (tablet/mobile). Presenting hover-dependent instructions clutter the UI on touch screens.",
+            "recommendation": "Replace hover-dependent triggers with explicit tap controls on touch device viewports.",
+            "severity": "cosmetic",
+            "confidence": 0.3,
+            "classification": "heuristic_recommendation"
+          }
+        ],
+        "rejected": [],
+        "not_assessable": [],
+        "overall_note": "The page demonstrates clear structural layout across viewports, though modal controls, hover mechanics on mobile, and premature text truncation present mild usability friction points.",
+        "images_sent": 5,
+        "screenshot_refs": {
+          "S1": "c511ee24-717d-4a24-af02-539d426143c4",
+          "S2": "14299172-df43-4807-a9a0-e75a926e2a6a",
+          "S3": "2220a54e-aee6-4a30-a3d0-0b8a6817cd57",
+          "S4": "22eac15a-3f75-4958-bfdd-58fde547357f",
+          "S5": "25db8f14-042c-4e7d-8ad7-c91eea324827"
+        },
+        "injection_phrases_removed": 0
+      }
+    ],
+    "model": "gemini:gemini-3.5-flash",
+    "images_allowed": true
+  },
+  "coverage": {
+    "heuristics": {
+      "N1": {
+        "name": "Visibility of system status",
+        "automated_checks": [
+          "feedback.focus_not_visible"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N2": {
+        "name": "Match between system and the real world",
+        "automated_checks": [
+          "nav.ambiguous_link_text"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N3": {
+        "name": "User control and freedom",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 1,
+        "not_assessable_reported": false
+      },
+      "N4": {
+        "name": "Consistency and standards",
+        "automated_checks": [
+          "consistency.component_variants",
+          "typography.font_families"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N5": {
+        "name": "Error prevention",
+        "automated_checks": [
+          "prevention.unlabeled_input"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N6": {
+        "name": "Recognition rather than recall",
+        "automated_checks": [
+          "nav.empty_control_name"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N7": {
+        "name": "Flexibility and efficiency of use",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N8": {
+        "name": "Aesthetic and minimalist design",
+        "automated_checks": [
+          "hierarchy.heading_structure",
+          "cognitive.complexity_metrics"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 2,
+        "not_assessable_reported": false
+      },
+      "N9": {
+        "name": "Help users recognize, diagnose and recover from errors",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N10": {
+        "name": "Help and documentation",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      }
+    },
+    "parameters": {
+      "layout": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "layout.clipped_content",
+          "layout.overlap",
+          "layout.occluded_interactive"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "responsiveness": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "responsive.nav_unreachable",
+          "interaction.touch_target"
+        ],
+        "heuristics": [
+          "N4",
+          "N7"
+        ]
+      },
+      "typography": {
+        "checks": [
+          "typography.small_text",
+          "typography.font_families"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "colors": {
+        "checks": [
+          "color.contrast"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "navigation": {
+        "checks": [
+          "responsive.nav_unreachable",
+          "nav.ambiguous_link_text",
+          "nav.empty_control_name",
+          "nav.page_title"
+        ],
+        "heuristics": [
+          "N6",
+          "N2"
+        ]
+      },
+      "feedback": {
+        "checks": [
+          "feedback.focus_not_visible"
+        ],
+        "heuristics": [
+          "N1"
+        ]
+      },
+      "error_prevention": {
+        "checks": [
+          "prevention.unlabeled_input"
+        ],
+        "heuristics": [
+          "N5"
+        ]
+      },
+      "error_recovery": {
+        "checks": [],
+        "heuristics": [
+          "N9",
+          "N3"
+        ]
+      },
+      "visual_hierarchy": {
+        "checks": [
+          "hierarchy.heading_structure"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "cognitive_load": {
+        "checks": [
+          "cognitive.complexity_metrics"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "pages": 1,
+    "measurable_defects": 0,
+    "heuristic_recommendations": 4,
+    "uncertain": 0,
+    "screenshots": 3,
+    "screenshots_reused": 0
+  },
+  "llm_usage": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "requests": 1,
+    "failed_requests": 0,
+    "prompt_tokens": 8793,
+    "completion_tokens": 614,
+    "total_tokens": 9407,
+    "tokens_estimated": false,
+    "cost_usd": null,
+    "cost_note": "pricing not configured",
+    "total_latency_seconds": 5.667
+  }
+}

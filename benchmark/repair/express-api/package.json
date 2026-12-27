@@ -1,0 +1,12 @@
+{
+  "name": "bench-express-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutoFix repair benchmark: small Express API with one seeded defect (GET /api/profile without ?id= crashes).",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "build": "node scripts/check-syntax.js"
+  },
+  "dependencies": { "express": "4.21.2" }
+}

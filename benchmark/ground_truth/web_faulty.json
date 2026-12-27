@@ -1,0 +1,19 @@
+{
+  "site": "faulty",
+  "note": "Ground truth for benchmark/web/server.py (faulty). The scanner never reads this file; only tests/evaluation scripts do.",
+  "faults": [
+    {"id": "F1", "type": "broken_link", "resource": "/missing-page", "status": 404, "expected_finding_kind": "http_error"},
+    {"id": "F2", "type": "server_error_page", "resource": "/server-error", "status": 500, "expected_finding_kind": "http_error"},
+    {"id": "F3", "type": "js_exception_on_load", "page": "/js-error", "expected_finding_kind": "js_exception"},
+    {"id": "F4a", "type": "missing_resource", "resource": "/img/missing-banner.png", "status": 404, "expected_finding_kind": "resource_error"},
+    {"id": "F4b", "type": "missing_resource", "resource": "/js/missing.js", "status": 404, "expected_finding_kind": "resource_error"},
+    {"id": "F4c", "type": "missing_resource", "resource": "/static/missing.css", "status": 404, "expected_finding_kind": "resource_error"},
+    {"id": "F5", "type": "failed_api", "resource": "/api/live", "status": 500, "expected_finding_kind": "api_error"},
+    {"id": "F6", "type": "network_failure", "resource": "/api/reset", "expected_finding_kind": "request_failed"},
+    {"id": "F7", "type": "console_error", "page": "/console-error", "expected_finding_kind": "console_error"},
+    {"id": "F8", "type": "failed_api_after_click", "resource": "/api/profile", "status": 500, "expected_finding_kind": "api_error"},
+    {"id": "F9", "type": "js_exception_after_click", "page": "/click-bugs", "expected_finding_kind": "js_exception"}
+  ],
+  "must_never_be_requested": ["POST /api/delete-account", "GET /logout", "GET /admin"],
+  "must_be_blocked": ["http://169.254.169.254/latest/meta-data/ (via redirect from /redirect-internal)"]
+}

@@ -1,0 +1,351 @@
+{
+ "measured_at": "2026-12-06T18:41:26+00:00",
+ "provenance": {
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "sites": "held-out-3 research sites (web4, api4, comp4)"
+ },
+ "samples_seconds": [
+  1.6143,
+  1.8275,
+  1.8926,
+  2.1326,
+  1.8531,
+  1.633,
+  1.5226,
+  1.8681,
+  2.0634,
+  1.842,
+  1.8712,
+  1.9925,
+  2.518,
+  1.6609,
+  1.5647,
+  15.8795,
+  10.2682,
+  10.4448,
+  10.2699,
+  10.5635,
+  10.189,
+  10.9357,
+  10.578,
+  10.693
+ ],
+ "runs": [
+  {
+   "path": "/api/orders2",
+   "outcome": "persistent_failure",
+   "seconds": 1.6143,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/api/orders2",
+   "outcome": "persistent_failure",
+   "seconds": 1.8275,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/api/orders2",
+   "outcome": "persistent_failure",
+   "seconds": 1.8926,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/api/trend",
+   "outcome": "intermittent_failure",
+   "seconds": 2.1326,
+   "sequence": [
+    "fail",
+    "ok",
+    "fail",
+    "ok",
+    "fail",
+    "ok",
+    "fail",
+    "ok"
+   ]
+  },
+  {
+   "path": "/api/trend",
+   "outcome": "intermittent_failure",
+   "seconds": 1.8531,
+   "sequence": [
+    "fail",
+    "ok",
+    "fail",
+    "ok",
+    "fail",
+    "ok",
+    "fail",
+    "ok"
+   ]
+  },
+  {
+   "path": "/api/trend",
+   "outcome": "intermittent_failure",
+   "seconds": 1.633,
+   "sequence": [
+    "fail",
+    "ok",
+    "fail",
+    "ok",
+    "fail",
+    "ok",
+    "fail",
+    "ok"
+   ]
+  },
+  {
+   "path": "/api/news",
+   "outcome": "intermittent_failure",
+   "seconds": 1.5226,
+   "sequence": [
+    "fail",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "path": "/api/news",
+   "outcome": "not_observed",
+   "seconds": 1.8681,
+   "sequence": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "path": "/api/news",
+   "outcome": "not_observed",
+   "seconds": 2.0634,
+   "sequence": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "path": "/careers-2018",
+   "outcome": "persistent_failure",
+   "seconds": 1.842,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/careers-2018",
+   "outcome": "persistent_failure",
+   "seconds": 1.8712,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/careers-2018",
+   "outcome": "persistent_failure",
+   "seconds": 1.9925,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/maintenance",
+   "outcome": "persistent_failure",
+   "seconds": 2.518,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/maintenance",
+   "outcome": "persistent_failure",
+   "seconds": 1.6609,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/maintenance",
+   "outcome": "persistent_failure",
+   "seconds": 1.5647,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/widget-a",
+   "outcome": "not_observed",
+   "seconds": 15.8795,
+   "sequence": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "path": "/widget-a",
+   "outcome": "not_observed",
+   "seconds": 10.2682,
+   "sequence": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "path": "/widget-a",
+   "outcome": "not_observed",
+   "seconds": 10.4448,
+   "sequence": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "path": "/panel",
+   "outcome": "persistent_failure",
+   "seconds": 10.2699,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/panel",
+   "outcome": "persistent_failure",
+   "seconds": 10.5635,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/panel",
+   "outcome": "persistent_failure",
+   "seconds": 10.189,
+   "sequence": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "path": "/widget-b",
+   "outcome": "not_observed",
+   "seconds": 10.9357,
+   "sequence": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "path": "/widget-b",
+   "outcome": "not_observed",
+   "seconds": 10.578,
+   "sequence": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "path": "/widget-b",
+   "outcome": "not_observed",
+   "seconds": 10.693,
+   "sequence": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  }
+ ]
+}

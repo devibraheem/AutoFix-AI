@@ -1,0 +1,3052 @@
+{
+  "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+  "agent": "a3_security",
+  "mode": "passive",
+  "started_at": "2026-12-04T12:09:11.972139+00:00",
+  "target_url": "https://127.0.0.1:61597/",
+  "status": "completed",
+  "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage.",
+  "limitations": [
+    "Passive only: no active scanning, fuzzing, exploit automation, brute force or form submission is performed or reachable (ZAP's active scan/spider/fuzzer APIs are blocked).",
+    "Unauthenticated, anonymous view only: pages behind login, role-specific behaviour and API endpoints that are not linked from crawled pages are not assessed.",
+    "Coverage depends on the pages fetched (page/request/time caps apply); a weakness on an unfetched page is not reported.",
+    "Passive rules can miss issues that need attack traffic (injection, XSS, access-control flaws, ...). An empty result is NOT a statement that the site is secure.",
+    "Version-banner and library alerts (ZAP 20020, 10003) compare banners with a database; back-ported fixes and unused code make them potentially wrong. They are never classified as confirmed.",
+    "Confirmation re-observes configuration with A3's own GETs; it does not demonstrate exploitation. Severity is the scanner's rating (or A3's catalog default), not a risk assessment of this business.",
+    "TLS legacy-protocol acceptance is probed with a handshake from this machine's TLS stack; if the stack cannot offer TLS 1.0/1.1 the result is inconclusive and nothing is reported.",
+    "ZAP is configured with its bundled passive rules (version recorded in the report); rules shipped in later ZAP versions are not covered. Android/APK analysis (MobSF) is not integrated until Phase 7."
+  ],
+  "authorization": {
+    "basis": "documented_authorization",
+    "target_origin": "https://127.0.0.1:61597",
+    "dev_local_target": true,
+    "reference": "BENCHMARK-insecure",
+    "authorized_by": "benchmark owner (local test app)",
+    "ownership_verified": false,
+    "note": "documented authorization is recorded, not verified; the operator allow-list is the technical control",
+    "scope_hosts": [
+      "127.0.0.1"
+    ],
+    "verified_at": "2026-12-04T12:09:11.975994+00:00"
+  },
+  "findings": [
+    {
+      "finding_id": "8638a47d-15d6-4544-9c0d-d2beaefaca7b",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "TLS certificate expired",
+      "description": "TLS certificate expired. Basis: RFC 5280: certificate validity period.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "high",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced by two independent TLS handshakes"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "certificate expired on 2026-10-30",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "transport.cert_expired",
+            "rule": "RFC 5280: certificate validity period",
+            "cwe": "CWE-298",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 1,
+            "affected_urls": [
+              "https://127.0.0.1:61597"
+            ],
+            "source_counts": {
+              "a3_native": 1
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-TLS-EXPIRED",
+                "name": "TLS certificate expired",
+                "url": "https://127.0.0.1:61597",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-298",
+                "wasc": null,
+                "method": null,
+                "param": null,
+                "evidence": "certificate expired on 2026-10-30",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "transport.cert_expired",
+                "severity": "high",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced by two independent TLS handshakes",
+              "runs": []
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "TLS certificate expired. Basis: RFC 5280: certificate validity period.",
+              "why_it_matters": "RFC 5280: certificate validity period",
+              "caveats": ""
+            },
+            "remediation": [
+              "Renew the certificate."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": false,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.706201Z"
+    },
+    {
+      "finding_id": "7321bf65-211c-40d3-89ca-96ca22530d23",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "TLS certificate not trusted by the system store",
+      "description": "TLS certificate not trusted by the system store. Basis: RFC 5280 / RFC 6125 path validation against the platform trust store.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "high",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced by two independent TLS handshakes"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "verification failed: self-signed certificate (self_signed)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "transport.cert_untrusted",
+            "rule": "RFC 5280 / RFC 6125 path validation against the platform trust store",
+            "cwe": "CWE-295",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 1,
+            "affected_urls": [
+              "https://127.0.0.1:61597"
+            ],
+            "source_counts": {
+              "a3_native": 1
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-TLS-UNTRUSTED",
+                "name": "TLS certificate not trusted by the system store",
+                "url": "https://127.0.0.1:61597",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-295",
+                "wasc": null,
+                "method": null,
+                "param": null,
+                "evidence": "verification failed: self-signed certificate (self_signed)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "transport.cert_untrusted",
+                "severity": "high",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced by two independent TLS handshakes",
+              "runs": []
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "TLS certificate not trusted by the system store. Basis: RFC 5280 / RFC 6125 path validation against the platform trust store.",
+              "why_it_matters": "RFC 5280 / RFC 6125 path validation against the platform trust store",
+              "caveats": ""
+            },
+            "remediation": [
+              "Install a certificate issued by a trusted CA with the full chain."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": false,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.706509Z"
+    },
+    {
+      "finding_id": "8c75f284-ee8a-42a3-9967-dabbe03f0e7e",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Permissive cross-origin (CORS) configuration",
+      "description": "Permissive cross-origin (CORS) configuration. Basis: MDN CORS: Access-Control-Allow-Origin: * lets any site read the response (not with credentials).",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/api/data",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597/api/data (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "Access-Control-Allow-Origin: * together with Access-Control-Allow-Credentials: [REDACTED] (browsers reject this combination)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "cors.wildcard",
+            "rule": "MDN CORS: Access-Control-Allow-Origin: * lets any site read the response (not with credentials)",
+            "cwe": "CWE-942",
+            "scope": "page",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 1,
+            "affected_urls": [
+              "https://127.0.0.1:61597/api/data"
+            ],
+            "source_counts": {
+              "a3_native": 1
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-CORS-WILDCARD",
+                "name": "Permissive cross-origin (CORS) configuration",
+                "url": "https://127.0.0.1:61597/api/data",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-942",
+                "wasc": null,
+                "method": null,
+                "param": "access-control-allow-origin",
+                "evidence": "Access-Control-Allow-Origin: * together with Access-Control-Allow-Credentials: [REDACTED] (browsers reject this combination)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cors.wildcard",
+                "severity": "medium",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/api/data",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "Access-Control-Allow-Origin: *"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Permissive cross-origin (CORS) configuration. Basis: MDN CORS: Access-Control-Allow-Origin: * lets any site read the response (not with credentials).",
+              "why_it_matters": "MDN CORS: Access-Control-Allow-Origin: * lets any site read the response (not with credentials)",
+              "caveats": ""
+            },
+            "remediation": [
+              "Restrict Access-Control-Allow-Origin to the specific origins that need it; never combine with credentials."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": false,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.706705Z"
+    },
+    {
+      "finding_id": "789ba802-e52e-42ae-8367-e7fb4c2ad253",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Content-Security-Policy header not set",
+      "description": "Content-Security-Policy header not set. Basis: OWASP Secure Headers Project / MDN: CSP limits script and resource origins and mitigates injected-script impact.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "header not present",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "hdr.csp_missing",
+            "rule": "OWASP Secure Headers Project / MDN: CSP limits script and resource origins and mitigates injected-script impact",
+            "cwe": "CWE-693",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 5,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account",
+              "https://127.0.0.1:61597/about",
+              "https://127.0.0.1:61597/files/"
+            ],
+            "source_counts": {
+              "a3_native": 5
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-CSP-MISSING",
+                "name": "Content-Security-Policy header not set",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "content-security-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.csp_missing",
+                "severity": "medium",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-CSP-MISSING",
+                "name": "Content-Security-Policy header not set",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "content-security-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.csp_missing",
+                "severity": "medium",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-CSP-MISSING",
+                "name": "Content-Security-Policy header not set",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "content-security-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.csp_missing",
+                "severity": "medium",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-CSP-MISSING",
+                "name": "Content-Security-Policy header not set",
+                "url": "https://127.0.0.1:61597/about",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "content-security-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.csp_missing",
+                "severity": "medium",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-CSP-MISSING",
+                "name": "Content-Security-Policy header not set",
+                "url": "https://127.0.0.1:61597/files/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "content-security-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.csp_missing",
+                "severity": "medium",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "Content-Security-Policy header absent"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Content-Security-Policy header not set. Basis: OWASP Secure Headers Project / MDN: CSP limits script and resource origins and mitigates injected-script impact.",
+              "why_it_matters": "OWASP Secure Headers Project / MDN: CSP limits script and resource origins and mitigates injected-script impact",
+              "caveats": ""
+            },
+            "remediation": [
+              "Send a Content-Security-Policy response header (start with default-src 'self' and tighten per page)."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.706870Z"
+    },
+    {
+      "finding_id": "51913a5f-34c0-46e5-87a5-37f446da552a",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Clickjacking protection header not set",
+      "description": "Clickjacking protection header not set. Basis: OWASP Clickjacking Defense Cheat Sheet: X-Frame-Options or CSP frame-ancestors.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "neither X-Frame-Options nor CSP frame-ancestors present",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "hdr.xfo_missing",
+            "rule": "OWASP Clickjacking Defense Cheat Sheet: X-Frame-Options or CSP frame-ancestors",
+            "cwe": "CWE-1021",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 5,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account",
+              "https://127.0.0.1:61597/about",
+              "https://127.0.0.1:61597/files/"
+            ],
+            "source_counts": {
+              "a3_native": 5
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-XFO-MISSING",
+                "name": "Clickjacking protection header not set",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1021",
+                "wasc": null,
+                "method": null,
+                "param": "x-frame-options",
+                "evidence": "neither X-Frame-Options nor CSP frame-ancestors present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xfo_missing",
+                "severity": "medium",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-XFO-MISSING",
+                "name": "Clickjacking protection header not set",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1021",
+                "wasc": null,
+                "method": null,
+                "param": "x-frame-options",
+                "evidence": "neither X-Frame-Options nor CSP frame-ancestors present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xfo_missing",
+                "severity": "medium",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-XFO-MISSING",
+                "name": "Clickjacking protection header not set",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1021",
+                "wasc": null,
+                "method": null,
+                "param": "x-frame-options",
+                "evidence": "neither X-Frame-Options nor CSP frame-ancestors present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xfo_missing",
+                "severity": "medium",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-XFO-MISSING",
+                "name": "Clickjacking protection header not set",
+                "url": "https://127.0.0.1:61597/about",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1021",
+                "wasc": null,
+                "method": null,
+                "param": "x-frame-options",
+                "evidence": "neither X-Frame-Options nor CSP frame-ancestors present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xfo_missing",
+                "severity": "medium",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-XFO-MISSING",
+                "name": "Clickjacking protection header not set",
+                "url": "https://127.0.0.1:61597/files/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1021",
+                "wasc": null,
+                "method": null,
+                "param": "x-frame-options",
+                "evidence": "neither X-Frame-Options nor CSP frame-ancestors present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xfo_missing",
+                "severity": "medium",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "no X-Frame-Options / frame-ancestors"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Clickjacking protection header not set. Basis: OWASP Clickjacking Defense Cheat Sheet: X-Frame-Options or CSP frame-ancestors.",
+              "why_it_matters": "OWASP Clickjacking Defense Cheat Sheet: X-Frame-Options or CSP frame-ancestors",
+              "caveats": ""
+            },
+            "remediation": [
+              "Send X-Frame-Options: DENY (or SAMEORIGIN) or Content-Security-Policy: frame-ancestors 'none'."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.707046Z"
+    },
+    {
+      "finding_id": "918c4a32-333d-49ce-b99b-5ec54321816c",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Cookie without HttpOnly flag (cookie 'prefs')",
+      "description": "Cookie without HttpOnly flag. Basis: RFC 6265bis / OWASP Session Management: HttpOnly keeps cookies away from page scripts.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "cookie 'prefs' sent without HttpOnly (attributes: domain, path)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "cookie.no_httponly",
+            "rule": "RFC 6265bis / OWASP Session Management: HttpOnly keeps cookies away from page scripts",
+            "cwe": "CWE-1004",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 3,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account"
+            ],
+            "source_counts": {
+              "a3_native": 3
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-HTTPONLY",
+                "name": "Cookie without HttpOnly flag",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1004",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without HttpOnly (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_httponly",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-HTTPONLY",
+                "name": "Cookie without HttpOnly flag",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1004",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without HttpOnly (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_httponly",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-HTTPONLY",
+                "name": "Cookie without HttpOnly flag",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1004",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without HttpOnly (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_httponly",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "cookie 'prefs' attributes: domain, path"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Cookie without HttpOnly flag. Basis: RFC 6265bis / OWASP Session Management: HttpOnly keeps cookies away from page scripts.",
+              "why_it_matters": "RFC 6265bis / OWASP Session Management: HttpOnly keeps cookies away from page scripts",
+              "caveats": ""
+            },
+            "remediation": [
+              "Set the HttpOnly attribute on cookies that scripts do not need to read."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.707195Z"
+    },
+    {
+      "finding_id": "32184773-eb98-4ed3-8ead-67d6ca4ad093",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Cookie without HttpOnly flag (cookie 'session')",
+      "description": "Cookie without HttpOnly flag. Basis: RFC 6265bis / OWASP Session Management: HttpOnly keeps cookies away from page scripts.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "cookie 'session' sent without HttpOnly (attributes: path)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "cookie.no_httponly",
+            "rule": "RFC 6265bis / OWASP Session Management: HttpOnly keeps cookies away from page scripts",
+            "cwe": "CWE-1004",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 3,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account"
+            ],
+            "source_counts": {
+              "a3_native": 3
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-HTTPONLY",
+                "name": "Cookie without HttpOnly flag",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1004",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without HttpOnly (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_httponly",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-HTTPONLY",
+                "name": "Cookie without HttpOnly flag",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1004",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without HttpOnly (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_httponly",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-HTTPONLY",
+                "name": "Cookie without HttpOnly flag",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1004",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without HttpOnly (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_httponly",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "cookie 'session' attributes: path"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Cookie without HttpOnly flag. Basis: RFC 6265bis / OWASP Session Management: HttpOnly keeps cookies away from page scripts.",
+              "why_it_matters": "RFC 6265bis / OWASP Session Management: HttpOnly keeps cookies away from page scripts",
+              "caveats": ""
+            },
+            "remediation": [
+              "Set the HttpOnly attribute on cookies that scripts do not need to read."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.707322Z"
+    },
+    {
+      "finding_id": "d9ca0e60-51b3-4f89-b9b8-595679efe89b",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Cookie without SameSite attribute (cookie 'prefs')",
+      "description": "Cookie without SameSite attribute. Basis: RFC 6265bis: SameSite limits cross-site sending of cookies.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "cookie 'prefs' sent without SameSite (attributes: domain, path)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "cookie.no_samesite",
+            "rule": "RFC 6265bis: SameSite limits cross-site sending of cookies",
+            "cwe": "CWE-1275",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 3,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account"
+            ],
+            "source_counts": {
+              "a3_native": 3
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SAMESITE",
+                "name": "Cookie without SameSite attribute",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1275",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without SameSite (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_samesite",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SAMESITE",
+                "name": "Cookie without SameSite attribute",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1275",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without SameSite (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_samesite",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SAMESITE",
+                "name": "Cookie without SameSite attribute",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1275",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without SameSite (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_samesite",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "cookie 'prefs' attributes: domain, path"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Cookie without SameSite attribute. Basis: RFC 6265bis: SameSite limits cross-site sending of cookies.",
+              "why_it_matters": "RFC 6265bis: SameSite limits cross-site sending of cookies",
+              "caveats": ""
+            },
+            "remediation": [
+              "Set SameSite=Lax (or Strict) on session cookies."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.707455Z"
+    },
+    {
+      "finding_id": "d0cc0971-4789-4947-b9ea-b2ce046539df",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Cookie without SameSite attribute (cookie 'session')",
+      "description": "Cookie without SameSite attribute. Basis: RFC 6265bis: SameSite limits cross-site sending of cookies.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "cookie 'session' sent without SameSite (attributes: path)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "cookie.no_samesite",
+            "rule": "RFC 6265bis: SameSite limits cross-site sending of cookies",
+            "cwe": "CWE-1275",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 3,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account"
+            ],
+            "source_counts": {
+              "a3_native": 3
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SAMESITE",
+                "name": "Cookie without SameSite attribute",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1275",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without SameSite (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_samesite",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SAMESITE",
+                "name": "Cookie without SameSite attribute",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1275",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without SameSite (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_samesite",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SAMESITE",
+                "name": "Cookie without SameSite attribute",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-1275",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without SameSite (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_samesite",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "cookie 'session' attributes: path"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Cookie without SameSite attribute. Basis: RFC 6265bis: SameSite limits cross-site sending of cookies.",
+              "why_it_matters": "RFC 6265bis: SameSite limits cross-site sending of cookies",
+              "caveats": ""
+            },
+            "remediation": [
+              "Set SameSite=Lax (or Strict) on session cookies."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.707633Z"
+    },
+    {
+      "finding_id": "4cce05d3-7af7-4809-a9c2-559d64ad0c8d",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Cookie without Secure flag (cookie 'prefs')",
+      "description": "Cookie without Secure flag. Basis: RFC 6265bis: Secure cookies are only sent over HTTPS.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "cookie 'prefs' sent without Secure on HTTPS (attributes: domain, path)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "cookie.no_secure",
+            "rule": "RFC 6265bis: Secure cookies are only sent over HTTPS",
+            "cwe": "CWE-614",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 3,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account"
+            ],
+            "source_counts": {
+              "a3_native": 3
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SECURE",
+                "name": "Cookie without Secure flag",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-614",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without Secure on HTTPS (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_secure",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SECURE",
+                "name": "Cookie without Secure flag",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-614",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without Secure on HTTPS (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_secure",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SECURE",
+                "name": "Cookie without Secure flag",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-614",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' sent without Secure on HTTPS (attributes: domain, path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_secure",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "cookie 'prefs' attributes: domain, path"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Cookie without Secure flag. Basis: RFC 6265bis: Secure cookies are only sent over HTTPS.",
+              "why_it_matters": "RFC 6265bis: Secure cookies are only sent over HTTPS",
+              "caveats": ""
+            },
+            "remediation": [
+              "Set the Secure attribute on cookies (HTTPS sites)."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.707791Z"
+    },
+    {
+      "finding_id": "b867747f-540d-4353-bead-9723408da662",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Cookie without Secure flag (cookie 'session')",
+      "description": "Cookie without Secure flag. Basis: RFC 6265bis: Secure cookies are only sent over HTTPS.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "cookie 'session' sent without Secure on HTTPS (attributes: path)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "cookie.no_secure",
+            "rule": "RFC 6265bis: Secure cookies are only sent over HTTPS",
+            "cwe": "CWE-614",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 3,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account"
+            ],
+            "source_counts": {
+              "a3_native": 3
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SECURE",
+                "name": "Cookie without Secure flag",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-614",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without Secure on HTTPS (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_secure",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SECURE",
+                "name": "Cookie without Secure flag",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-614",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without Secure on HTTPS (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_secure",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-SECURE",
+                "name": "Cookie without Secure flag",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-614",
+                "wasc": null,
+                "method": null,
+                "param": "session",
+                "evidence": "cookie 'session' sent without Secure on HTTPS (attributes: path)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.no_secure",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "cookie 'session' attributes: path"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Cookie without Secure flag. Basis: RFC 6265bis: Secure cookies are only sent over HTTPS.",
+              "why_it_matters": "RFC 6265bis: Secure cookies are only sent over HTTPS",
+              "caveats": ""
+            },
+            "remediation": [
+              "Set the Secure attribute on cookies (HTTPS sites)."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.707920Z"
+    },
+    {
+      "finding_id": "0c64af99-7e55-432d-9d70-9e7704d8f36e",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Server header discloses version information",
+      "description": "Server header discloses version information. Basis: OWASP Testing Guide: exact server versions help attackers choose known exploits.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "Server: Apache/2.4.29 (Ubuntu)",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "disclosure.server_version",
+            "rule": "OWASP Testing Guide: exact server versions help attackers choose known exploits",
+            "cwe": "CWE-200",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 9,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account",
+              "https://127.0.0.1:61597/about",
+              "https://127.0.0.1:61597/files/",
+              "https://127.0.0.1:61597/error",
+              "https://127.0.0.1:61597/api/data",
+              "https://127.0.0.1:61597/static/jquery-1.8.1.min.js",
+              "https://127.0.0.1:61597/files/report.txt"
+            ],
+            "source_counts": {
+              "a3_native": 9
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/about",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/files/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/error",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/api/data",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/static/jquery-1.8.1.min.js",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-SERVER-VERSION",
+                "name": "Server header discloses version information",
+                "url": "https://127.0.0.1:61597/files/report.txt",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "server",
+                "evidence": "Server: Apache/2.4.29 (Ubuntu)",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.server_version",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "Server: Apache/2.4.29 (Ubuntu)"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Server header discloses version information. Basis: OWASP Testing Guide: exact server versions help attackers choose known exploits.",
+              "why_it_matters": "OWASP Testing Guide: exact server versions help attackers choose known exploits",
+              "caveats": ""
+            },
+            "remediation": [
+              "Remove the version from the Server header or suppress the header."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.708437Z"
+    },
+    {
+      "finding_id": "c0f7fbc3-c3eb-466f-975d-8b3f777593ca",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "X-Powered-By header discloses technology",
+      "description": "X-Powered-By header discloses technology. Basis: OWASP Testing Guide: technology banners are unnecessary information exposure.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "x-powered-by: PHP/5.6.40",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "disclosure.x_powered_by",
+            "rule": "OWASP Testing Guide: technology banners are unnecessary information exposure",
+            "cwe": "CWE-200",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 9,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account",
+              "https://127.0.0.1:61597/about",
+              "https://127.0.0.1:61597/files/",
+              "https://127.0.0.1:61597/error",
+              "https://127.0.0.1:61597/api/data",
+              "https://127.0.0.1:61597/static/jquery-1.8.1.min.js",
+              "https://127.0.0.1:61597/files/report.txt"
+            ],
+            "source_counts": {
+              "a3_native": 9
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/about",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/files/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/error",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/api/data",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/static/jquery-1.8.1.min.js",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-POWERED-BY",
+                "name": "X-Powered-By header discloses technology",
+                "url": "https://127.0.0.1:61597/files/report.txt",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "x-powered-by",
+                "evidence": "x-powered-by: PHP/5.6.40",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "disclosure.x_powered_by",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "technology header present: PHP/5.6.40"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "X-Powered-By header discloses technology. Basis: OWASP Testing Guide: technology banners are unnecessary information exposure.",
+              "why_it_matters": "OWASP Testing Guide: technology banners are unnecessary information exposure",
+              "caveats": ""
+            },
+            "remediation": [
+              "Remove X-Powered-By (Express: app.disable('x-powered-by'))."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.708627Z"
+    },
+    {
+      "finding_id": "6afc03ab-3b3d-41d9-aa13-a3b4ce240f2e",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Strict-Transport-Security header not set",
+      "description": "Strict-Transport-Security header not set. Basis: RFC 6797: HSTS tells browsers to use HTTPS only (meaningful for HTTPS responses).",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "header not present on an HTTPS response",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "hdr.hsts_missing",
+            "rule": "RFC 6797: HSTS tells browsers to use HTTPS only (meaningful for HTTPS responses)",
+            "cwe": "CWE-319",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 5,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account",
+              "https://127.0.0.1:61597/about",
+              "https://127.0.0.1:61597/files/"
+            ],
+            "source_counts": {
+              "a3_native": 5
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-HSTS-MISSING",
+                "name": "Strict-Transport-Security header not set",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-319",
+                "wasc": null,
+                "method": null,
+                "param": "strict-transport-security",
+                "evidence": "header not present on an HTTPS response",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.hsts_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-HSTS-MISSING",
+                "name": "Strict-Transport-Security header not set",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-319",
+                "wasc": null,
+                "method": null,
+                "param": "strict-transport-security",
+                "evidence": "header not present on an HTTPS response",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.hsts_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-HSTS-MISSING",
+                "name": "Strict-Transport-Security header not set",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-319",
+                "wasc": null,
+                "method": null,
+                "param": "strict-transport-security",
+                "evidence": "header not present on an HTTPS response",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.hsts_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-HSTS-MISSING",
+                "name": "Strict-Transport-Security header not set",
+                "url": "https://127.0.0.1:61597/about",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-319",
+                "wasc": null,
+                "method": null,
+                "param": "strict-transport-security",
+                "evidence": "header not present on an HTTPS response",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.hsts_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-HSTS-MISSING",
+                "name": "Strict-Transport-Security header not set",
+                "url": "https://127.0.0.1:61597/files/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-319",
+                "wasc": null,
+                "method": null,
+                "param": "strict-transport-security",
+                "evidence": "header not present on an HTTPS response",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.hsts_missing",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "Strict-Transport-Security absent on HTTPS response"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Strict-Transport-Security header not set. Basis: RFC 6797: HSTS tells browsers to use HTTPS only (meaningful for HTTPS responses).",
+              "why_it_matters": "RFC 6797: HSTS tells browsers to use HTTPS only (meaningful for HTTPS responses)",
+              "caveats": ""
+            },
+            "remediation": [
+              "Send Strict-Transport-Security: max-age=31536000; includeSubDomains on HTTPS responses."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.708775Z"
+    },
+    {
+      "finding_id": "cce8a8a0-514d-422b-904e-e7381bc1bc4e",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Referrer-Policy header not set",
+      "description": "Referrer-Policy header not set. Basis: OWASP Secure Headers Project: limits URL leakage through the Referer header.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "header not present",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "hdr.referrer_policy_missing",
+            "rule": "OWASP Secure Headers Project: limits URL leakage through the Referer header",
+            "cwe": "CWE-200",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 5,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account",
+              "https://127.0.0.1:61597/about",
+              "https://127.0.0.1:61597/files/"
+            ],
+            "source_counts": {
+              "a3_native": 5
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-REFERRER-MISSING",
+                "name": "Referrer-Policy header not set",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "referrer-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.referrer_policy_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-REFERRER-MISSING",
+                "name": "Referrer-Policy header not set",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "referrer-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.referrer_policy_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-REFERRER-MISSING",
+                "name": "Referrer-Policy header not set",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "referrer-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.referrer_policy_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-REFERRER-MISSING",
+                "name": "Referrer-Policy header not set",
+                "url": "https://127.0.0.1:61597/about",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "referrer-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.referrer_policy_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-REFERRER-MISSING",
+                "name": "Referrer-Policy header not set",
+                "url": "https://127.0.0.1:61597/files/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-200",
+                "wasc": null,
+                "method": null,
+                "param": "referrer-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.referrer_policy_missing",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "Referrer-Policy absent"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Referrer-Policy header not set. Basis: OWASP Secure Headers Project: limits URL leakage through the Referer header.",
+              "why_it_matters": "OWASP Secure Headers Project: limits URL leakage through the Referer header",
+              "caveats": ""
+            },
+            "remediation": [
+              "Send Referrer-Policy: strict-origin-when-cross-origin (or no-referrer)."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.708928Z"
+    },
+    {
+      "finding_id": "9b0572d9-173a-4cbd-913d-acdc02def178",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "X-Content-Type-Options header not set",
+      "description": "X-Content-Type-Options header not set. Basis: MDN: X-Content-Type-Options: nosniff stops MIME sniffing of responses.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "header missing or not 'nosniff'",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "hdr.xcto_missing",
+            "rule": "MDN: X-Content-Type-Options: nosniff stops MIME sniffing of responses",
+            "cwe": "CWE-693",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 5,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account",
+              "https://127.0.0.1:61597/about",
+              "https://127.0.0.1:61597/files/"
+            ],
+            "source_counts": {
+              "a3_native": 5
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-XCTO-MISSING",
+                "name": "X-Content-Type-Options header not set",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "x-content-type-options",
+                "evidence": "header missing or not 'nosniff'",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xcto_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-XCTO-MISSING",
+                "name": "X-Content-Type-Options header not set",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "x-content-type-options",
+                "evidence": "header missing or not 'nosniff'",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xcto_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-XCTO-MISSING",
+                "name": "X-Content-Type-Options header not set",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "x-content-type-options",
+                "evidence": "header missing or not 'nosniff'",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xcto_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-XCTO-MISSING",
+                "name": "X-Content-Type-Options header not set",
+                "url": "https://127.0.0.1:61597/about",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "x-content-type-options",
+                "evidence": "header missing or not 'nosniff'",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xcto_missing",
+                "severity": "low",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-XCTO-MISSING",
+                "name": "X-Content-Type-Options header not set",
+                "url": "https://127.0.0.1:61597/files/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "x-content-type-options",
+                "evidence": "header missing or not 'nosniff'",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.xcto_missing",
+                "severity": "low",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "X-Content-Type-Options missing or not nosniff"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "X-Content-Type-Options header not set. Basis: MDN: X-Content-Type-Options: nosniff stops MIME sniffing of responses.",
+              "why_it_matters": "MDN: X-Content-Type-Options: nosniff stops MIME sniffing of responses",
+              "caveats": ""
+            },
+            "remediation": [
+              "Send X-Content-Type-Options: nosniff on all responses."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.709059Z"
+    },
+    {
+      "finding_id": "1e01ef4b-7700-4fa2-900e-414e6eb51eea",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Cookie scoped to a broad domain (cookie 'prefs')",
+      "description": "Cookie scoped to a broad domain. Basis: RFC 6265: a Domain attribute makes the cookie visible to all subdomains.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "info",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "cookie 'prefs' has Domain=127.0.0.1",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "cookie.loose_scope",
+            "rule": "RFC 6265: a Domain attribute makes the cookie visible to all subdomains",
+            "cwe": "CWE-565",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 3,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account"
+            ],
+            "source_counts": {
+              "a3_native": 3
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-DOMAIN",
+                "name": "Cookie scoped to a broad domain",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-565",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' has Domain=127.0.0.1",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.loose_scope",
+                "severity": "info",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-DOMAIN",
+                "name": "Cookie scoped to a broad domain",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-565",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' has Domain=127.0.0.1",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.loose_scope",
+                "severity": "info",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-COOKIE-DOMAIN",
+                "name": "Cookie scoped to a broad domain",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-565",
+                "wasc": null,
+                "method": null,
+                "param": "prefs",
+                "evidence": "cookie 'prefs' has Domain=127.0.0.1",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "cookie.loose_scope",
+                "severity": "info",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "cookie 'prefs' attributes: domain, path"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Cookie scoped to a broad domain. Basis: RFC 6265: a Domain attribute makes the cookie visible to all subdomains.",
+              "why_it_matters": "RFC 6265: a Domain attribute makes the cookie visible to all subdomains",
+              "caveats": ""
+            },
+            "remediation": [
+              "Omit the Domain attribute (host-only cookie) unless subdomain sharing is required."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": false,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.709200Z"
+    },
+    {
+      "finding_id": "4f03aeaa-95d7-48fe-a199-22104570398d",
+      "scan_id": "4ac450b7-9469-461e-96c3-8e92a3673858",
+      "title": "Permissions-Policy header not set",
+      "description": "Permissions-Policy header not set. Basis: W3C Permissions Policy: restricts powerful browser features per page.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "info",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61597/",
+      "evidence_ids": [
+        "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61597 (GET requests only)",
+          "Independent confirmation: reproduced twice by an independent direct request (configuration observation; no exploit attempted)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "header not present",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "hdr.permissions_policy_missing",
+            "rule": "W3C Permissions Policy: restricts powerful browser features per page",
+            "cwe": "CWE-693",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 5,
+            "affected_urls": [
+              "https://127.0.0.1:61597/",
+              "https://127.0.0.1:61597/login",
+              "https://127.0.0.1:61597/account",
+              "https://127.0.0.1:61597/about",
+              "https://127.0.0.1:61597/files/"
+            ],
+            "source_counts": {
+              "a3_native": 5
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-PERMISSIONS-MISSING",
+                "name": "Permissions-Policy header not set",
+                "url": "https://127.0.0.1:61597/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "permissions-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.permissions_policy_missing",
+                "severity": "info",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-PERMISSIONS-MISSING",
+                "name": "Permissions-Policy header not set",
+                "url": "https://127.0.0.1:61597/login",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "permissions-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.permissions_policy_missing",
+                "severity": "info",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-PERMISSIONS-MISSING",
+                "name": "Permissions-Policy header not set",
+                "url": "https://127.0.0.1:61597/account",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "permissions-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.permissions_policy_missing",
+                "severity": "info",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-PERMISSIONS-MISSING",
+                "name": "Permissions-Policy header not set",
+                "url": "https://127.0.0.1:61597/about",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "permissions-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.permissions_policy_missing",
+                "severity": "info",
+                "score": 0.6
+              },
+              {
+                "source": "a3_native",
+                "original_id": "N-PERMISSIONS-MISSING",
+                "name": "Permissions-Policy header not set",
+                "url": "https://127.0.0.1:61597/files/",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-693",
+                "wasc": null,
+                "method": null,
+                "param": "permissions-policy",
+                "evidence": "header not present",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "hdr.permissions_policy_missing",
+                "severity": "info",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced twice by an independent direct request (configuration observation; no exploit attempted)",
+              "runs": [
+                {
+                  "url": "https://127.0.0.1:61597/",
+                  "http_status": [
+                    200,
+                    200
+                  ],
+                  "observed": [
+                    true,
+                    true
+                  ],
+                  "detail": "Permissions-Policy absent"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Permissions-Policy header not set. Basis: W3C Permissions Policy: restricts powerful browser features per page.",
+              "why_it_matters": "W3C Permissions Policy: restricts powerful browser features per page",
+              "caveats": ""
+            },
+            "remediation": [
+              "Send a Permissions-Policy header that disables features the site does not use."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": true,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:14.709356Z"
+    }
+  ],
+  "summary": {
+    "findings": 18,
+    "confirmed_issue": 18,
+    "potential_weakness": 0,
+    "by_severity": {
+      "high": 2,
+      "medium": 3,
+      "low": 11,
+      "info": 2
+    },
+    "duplicates_merged": 54,
+    "raw_zap_alerts": 0,
+    "false_positive_alerts_dropped": 0
+  },
+  "scanners": {
+    "zap": {
+      "status": "unavailable",
+      "reason": "OWASP ZAP is not installed (set ZAP_HOME or place ZAP under tools/zap; see docs/security-agent.md)",
+      "effect": "degraded run: only A3's native passive checks produced findings; no ZAP alerts"
+    },
+    "mobsf": {
+      "status": "unavailable",
+      "reason": "MobSF/APK analysis is not integrated yet: it is planned for Phase 7 (this phase only defines the adapter interface)"
+    }
+  },
+  "coverage": {
+    "pages_fetched": 9,
+    "requests_made": 9,
+    "confirmation_requests": 4,
+    "stop_reason": "completed",
+    "scope": [
+      "127.0.0.1:61597"
+    ],
+    "urls": [
+      "https://127.0.0.1:61597/",
+      "https://127.0.0.1:61597/login",
+      "https://127.0.0.1:61597/account",
+      "https://127.0.0.1:61597/about",
+      "https://127.0.0.1:61597/files/",
+      "https://127.0.0.1:61597/error",
+      "https://127.0.0.1:61597/api/data",
+      "https://127.0.0.1:61597/static/jquery-1.8.1.min.js",
+      "https://127.0.0.1:61597/files/report.txt"
+    ],
+    "skipped_urls": [],
+    "skipped_checks": [
+      "form.password_over_http (loopback development target is plain HTTP by design)"
+    ],
+    "blocked_requests": [],
+    "transport": {
+      "host": "127.0.0.1",
+      "port": 61597,
+      "legacy_tls": {
+        "accepted": false,
+        "note": "SSLError: handshake refused, or this client cannot offer TLS 1.0/1.1 (inconclusive)"
+      },
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "not_before": "2025-10-30T12:09:11+00:00",
+      "not_after": "2026-10-30T12:09:11+00:00",
+      "days_left": -36,
+      "expired": true,
+      "san": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "self_signed": true,
+      "subject": "CN=localhost",
+      "issuer": "CN=localhost",
+      "verify": {
+        "ok": false,
+        "code": 18,
+        "kind": "self_signed",
+        "message": "self-signed certificate"
+      }
+    },
+    "informational_alerts": [],
+    "unmapped_alerts": [],
+    "raw_alerts_evidence_id": null,
+    "confirmation_evidence_id": "75091de1-a1e8-4f7d-bfd0-5a53886e0c8e",
+    "seconds": 2.7
+  },
+  "explanation": {
+    "requested": false,
+    "status": "not_requested",
+    "rejected": [],
+    "items_explained_by_llm": 0
+  },
+  "finished_at": "2026-12-04T12:09:14.716785+00:00",
+  "benchmark_server_saw_methods": [
+    "GET"
+  ]
+}

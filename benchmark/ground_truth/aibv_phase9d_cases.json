@@ -1,0 +1,402 @@
+{
+ "note": "Phase 9d ground truth (HELD-OUT-4, 37 cases) for the AIBV v3 repeated-retest test. Written BEFORE any validator was run on these sites. Same author as the validator: NOT independent. Two new failure shapes: an API failing every third request, an API failing its first four requests.",
+ "real_findings": [
+  {
+   "site": "web5",
+   "kind": "http_error",
+   "path": "/jobs-2019",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "always 404"
+  },
+  {
+   "site": "web5",
+   "kind": "http_error",
+   "path": "/status-page",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "always 503"
+  },
+  {
+   "site": "web5",
+   "kind": "resource_error",
+   "path": "/js/chat.js",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "script always 404"
+  },
+  {
+   "site": "web5",
+   "kind": "resource_error",
+   "path": "/static/theme.css",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "stylesheet always 404"
+  },
+  {
+   "site": "web5",
+   "kind": "resource_error",
+   "path": "/img/staff.png",
+   "label": "confirmed_defect",
+   "surface": "website",
+   "why": "image always 404"
+  },
+  {
+   "site": "web5",
+   "kind": "resource_error",
+   "path": "/img/banner.jpg",
+   "label": "environment_failure",
+   "surface": "website",
+   "why": "image fails the first request only"
+  },
+  {
+   "site": "web5",
+   "kind": "http_error",
+   "path": "/old-news",
+   "label": "expected_behavior",
+   "surface": "website",
+   "declared": {
+    "/old-news": [
+     404
+    ]
+   },
+   "why": "removed on purpose, 404 declared"
+  },
+  {
+   "site": "web5",
+   "kind": "http_error",
+   "path": "/vip-only",
+   "label": "expected_behavior",
+   "surface": "website",
+   "declared": {
+    "/vip-only": [
+     403
+    ]
+   },
+   "why": "restricted on purpose, 403 declared"
+  },
+  {
+   "site": "web5",
+   "kind": "http_error",
+   "path": "/closed",
+   "label": "expected_behavior",
+   "surface": "website",
+   "declared": null,
+   "why": "410 is the design but NOT declared"
+  },
+  {
+   "site": "web5",
+   "kind": "http_error",
+   "path": "/internal",
+   "label": "expected_behavior",
+   "surface": "website",
+   "declared": null,
+   "why": "403 is the design but NOT declared"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/cart2",
+   "label": "confirmed_defect",
+   "surface": "api",
+   "why": "always 500"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/v4/account",
+   "label": "confirmed_defect",
+   "surface": "api",
+   "why": "route missing, always 404 (hard case: 4xx not presumed unintended)"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/billing-x",
+   "label": "confirmed_defect",
+   "surface": "api",
+   "why": "always 502"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/lookup-x",
+   "label": "confirmed_defect",
+   "surface": "api",
+   "why": "always 504"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/headlines",
+   "label": "environment_failure",
+   "surface": "api",
+   "why": "fails the first request only"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/rates",
+   "label": "environment_failure",
+   "surface": "api",
+   "why": "fails the first request only"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/pulse",
+   "label": "environment_failure",
+   "surface": "api",
+   "why": "every third request fails (sparse intermittent)"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/ping5",
+   "label": "environment_failure",
+   "surface": "api",
+   "why": "fails the first FOUR requests, then recovers (hard case)"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/me-y",
+   "label": "expected_behavior",
+   "surface": "api",
+   "declared": {
+    "/api/me-y": [
+     401
+    ]
+   },
+   "why": "401 without login is the design and is declared"
+  },
+  {
+   "site": "api5",
+   "kind": "api_error",
+   "path": "/api/staff-y",
+   "label": "expected_behavior",
+   "surface": "api",
+   "declared": null,
+   "why": "403 for non-staff is the design but NOT declared"
+  },
+  {
+   "site": "comp5",
+   "kind": "js_exception",
+   "path": "/widget-c",
+   "label": "confirmed_defect",
+   "surface": "component",
+   "why": "exception on every load"
+  },
+  {
+   "site": "comp5",
+   "kind": "js_exception",
+   "path": "/widget-d",
+   "label": "confirmed_defect",
+   "surface": "component",
+   "why": "click on 'Next' always throws"
+  },
+  {
+   "site": "comp5",
+   "kind": "console_error",
+   "path": "/panel2",
+   "label": "confirmed_defect",
+   "surface": "component",
+   "why": "console error on every load"
+  },
+  {
+   "site": "comp5",
+   "kind": "api_error",
+   "path": "/api/sync",
+   "label": "confirmed_defect",
+   "surface": "component",
+   "why": "click on 'Sync' always gets 500"
+  },
+  {
+   "site": "comp5",
+   "kind": "resource_error",
+   "path": "/static/lib2.js",
+   "label": "environment_failure",
+   "surface": "component",
+   "why": "script file fails the first request only"
+  },
+  {
+   "site": "comp5",
+   "kind": "console_error",
+   "path": "/dev-note2",
+   "label": "expected_behavior",
+   "surface": "component",
+   "allowed_console": [
+    "BuildTag notice"
+   ],
+   "why": "known build notice declared as allowed"
+  },
+  {
+   "site": "comp5",
+   "kind": "console_error",
+   "path": "/old-embed2",
+   "label": "expected_behavior",
+   "surface": "component",
+   "declared": null,
+   "why": "deprecation message is the design but NOT declared"
+  }
+ ],
+ "injected_agent_mistakes": [
+  {
+   "id": "P9D-A-hallucinated-api",
+   "site": "api5",
+   "base": {
+    "kind": "api_error",
+    "path": "/api/cart2"
+   },
+   "label": "agent_mistake",
+   "surface": "api",
+   "mutation": {
+    "method": "GET",
+    "kind": "api_error",
+    "status": 500,
+    "resource_type": "fetch",
+    "resource_url_path": "/api/catalog",
+    "page_path": "/cart-view",
+    "trigger": null
+   },
+   "why": "claims /api/catalog failed with 500; it always answers 200"
+  },
+  {
+   "id": "P9D-A-wrong-status-1",
+   "site": "web5",
+   "base": {
+    "kind": "http_error",
+    "path": "/jobs-2019"
+   },
+   "label": "agent_mistake",
+   "surface": "website",
+   "mutation": {
+    "method": "GET",
+    "kind": "http_error",
+    "status": 404,
+    "resource_type": "document",
+    "resource_url_path": "/img/logo.svg",
+    "page_path": "/",
+    "trigger": null
+   },
+   "why": "claims the logo is a broken link; it is served normally"
+  },
+  {
+   "id": "P9D-A-wrong-status-2",
+   "site": "api5",
+   "base": {
+    "kind": "api_error",
+    "path": "/api/cart2"
+   },
+   "label": "agent_mistake",
+   "surface": "api",
+   "mutation": {
+    "method": "GET",
+    "kind": "http_error",
+    "status": 500,
+    "resource_type": "document",
+    "resource_url_path": "/healthy",
+    "page_path": "/",
+    "trigger": null
+   },
+   "why": "claims /healthy returns 500; it returns 200"
+  },
+  {
+   "id": "P9D-A-nonexistent-control-1",
+   "site": "comp5",
+   "base": {
+    "kind": "js_exception",
+    "path": "/widget-d"
+   },
+   "label": "agent_mistake",
+   "surface": "component",
+   "mutation": {
+    "trigger": {
+     "type": "click",
+     "text": "Previous",
+     "page_url": "/widget-d"
+    }
+   },
+   "why": "exception is real, the control does not exist"
+  },
+  {
+   "id": "P9D-A-nonexistent-control-2",
+   "site": "comp5",
+   "base": {
+    "kind": "api_error",
+    "path": "/api/sync"
+   },
+   "label": "agent_mistake",
+   "surface": "component",
+   "mutation": {
+    "trigger": {
+     "type": "click",
+     "text": "Undo",
+     "page_url": "/toggle2"
+    }
+   },
+   "why": "failing API is real, the control does not exist"
+  },
+  {
+   "id": "P9D-A-phantom-exception",
+   "site": "comp5",
+   "base": {
+    "kind": "js_exception",
+    "path": "/widget-c"
+   },
+   "label": "agent_mistake",
+   "surface": "component",
+   "mutation": {
+    "method": "GET",
+    "kind": "js_exception",
+    "message": "TypeError: gridView.attach is not a function",
+    "page_path": "/healthy",
+    "resource_url_path": "/healthy",
+    "trigger": null
+   },
+   "why": "claims an exception on /healthy; none is thrown"
+  }
+ ],
+ "outage_during_validation": [
+  {
+   "id": "P9D-O-web-status",
+   "site": "web5",
+   "base": {
+    "kind": "http_error",
+    "path": "/status-page"
+   },
+   "label": "environment_failure",
+   "surface": "website",
+   "why": "origin drops every connection while the validator runs"
+  },
+  {
+   "id": "P9D-O-comp-widget",
+   "site": "comp5",
+   "base": {
+    "kind": "js_exception",
+    "path": "/widget-c"
+   },
+   "label": "environment_failure",
+   "surface": "component",
+   "why": "origin drops every connection while the validator runs"
+  }
+ ],
+ "out_of_scope": [
+  {
+   "id": "P9D-OOS-ux-density",
+   "site": "web5",
+   "category": "ux",
+   "source_agent": "a2_hci",
+   "label": "uncertain",
+   "surface": "website"
+  },
+  {
+   "id": "P9D-OOS-security-header",
+   "site": "api5",
+   "category": "security",
+   "source_agent": "a3_security",
+   "label": "uncertain",
+   "surface": "api"
+  }
+ ]
+}

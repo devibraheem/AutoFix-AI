@@ -1,0 +1,1836 @@
+{
+  "case": "A-phantom-exception",
+  "group": "injected_agent_mistake",
+  "finding": {
+    "finding_id": "injected-A-phantom-exception",
+    "scan_id": "dfa510c7-d3a0-4f17-a7a3-a00e422a76fd",
+    "title": "[injected claim] A-phantom-exception",
+    "description": "Cannot read properties of undefined (reading 'render')\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+    "category": "runtime_error",
+    "source_agent": "a1_functional",
+    "severity": "high",
+    "confidence": 0.7,
+    "affected_resource": "http://127.0.0.1:53358/about",
+    "evidence_ids": [
+      "f7339874-bf42-4a7a-bf8a-e796b2039abe",
+      "424e4fc8-967e-481b-a0aa-7b5f9eba51d8",
+      "7a037259-f3b9-437f-8231-2455fb53534e",
+      "d662be14-1d84-440a-9f3a-12b3b349c190",
+      "cbfff575-2ca0-4e1e-9fb6-83d534c46cb2"
+    ],
+    "reproduction": {
+      "steps": [
+        "Injected claim"
+      ],
+      "expected": "n/a",
+      "actual": "n/a",
+      "environment": {
+        "browser": "chromium",
+        "browser_version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "headless": true,
+        "occurrences": 1,
+        "pages": [
+          "http://127.0.0.1:53358/about"
+        ],
+        "first_seen": "2026-12-05T14:08:57.877127+00:00",
+        "kind": "js_exception",
+        "signature": {
+          "kind": "js_exception",
+          "status": null,
+          "method": null,
+          "resource_type": null,
+          "failure": null,
+          "resource_url": "http://127.0.0.1:53358/about",
+          "page_url": "http://127.0.0.1:53358/about",
+          "message": "TypeError: widget.render is not a function",
+          "trigger": null
+        }
+      }
+    },
+    "validation_status": "unvalidated",
+    "repair_eligible": false,
+    "created_at": "2026-12-05T14:09:08.252605Z"
+  },
+  "results": {
+    "exhaustive": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "exhaustive",
+      "decision": "agent_mistake",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is agent_mistake",
+        "remaining hypothesis is not exactly {defect}: agent_mistake"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "all_tests_executed (common cause(s): agent_mistake)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "console_inspection",
+          "gain": 0,
+          "cost": 1.182,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "unsupported",
+          "aggregated_outcome": "unsupported",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "claimed": "TypeError: widget.render is not a function"
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.182,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.182,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 0,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "not_reproduced",
+          "aggregated_outcome": "not_reproduced",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 3.303,
+          "details": {
+            "replay_url": "http://127.0.0.1:53358/about",
+            "match": "exceptions seen: []",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.182,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 0,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "absent",
+          "aggregated_outcome": "absent",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 5.143,
+          "details": {
+            "match": "exceptions seen: []",
+            "nav_error": null
+          },
+          "contradiction": false
+        },
+        {
+          "index": 5,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.182,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 1.016,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.008,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 5,
+      "total_cost": 161.212,
+      "total_seconds": 9.464,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 20,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "exhaustive"
+      }
+    },
+    "aibv": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "aibv",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake",
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is uncertain",
+        "remaining hypothesis is not exactly {defect}: agent_mistake | environment_failure",
+        "sufficiency (replay + retest + health) not established"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "no_informative_test (remaining hypotheses disagree: agent_mistake | environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "absent",
+          "aggregated_outcome": "absent",
+          "hypotheses_after": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 5.143,
+          "details": {
+            "match": "exceptions seen: []",
+            "nav_error": null
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 35.028,
+      "total_seconds": 5.143,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": true,
+        "strategy": "aibv"
+      }
+    },
+    "aibv_no_confirmation": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "aibv",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake",
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is uncertain",
+        "remaining hypothesis is not exactly {defect}: agent_mistake | environment_failure"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "no_informative_test (remaining hypotheses disagree: agent_mistake | environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "absent",
+          "aggregated_outcome": "absent",
+          "hypotheses_after": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 5.143,
+          "details": {
+            "match": "exceptions seen: []",
+            "nav_error": null
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 35.028,
+      "total_seconds": 5.143,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "aibv"
+      }
+    },
+    "aibv_possible_gain": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "aibv_possible_gain",
+      "decision": "agent_mistake",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is agent_mistake",
+        "remaining hypothesis is not exactly {defect}: agent_mistake",
+        "sufficiency (replay + retest + health) not established"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): agent_mistake)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.085646
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 1.692047
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.05004
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 2.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 1.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.085646
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 1.692047
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.05004
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            }
+          ],
+          "selected": "console_inspection",
+          "gain": 0,
+          "cost": 1.182,
+          "attempts_before": 0,
+          "priority": 1.692047,
+          "outcome": "unsupported",
+          "aggregated_outcome": "unsupported",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "claimed": "TypeError: widget.render is not a function"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 2,
+      "total_cost": 2.182,
+      "total_seconds": 0.003,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "possible",
+        "require_confirmation": true,
+        "strategy": "aibv_possible_gain"
+      }
+    },
+    "fixed_order": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "fixed_order",
+      "decision": "agent_mistake",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is agent_mistake",
+        "remaining hypothesis is not exactly {defect}: agent_mistake"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): agent_mistake)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "console_inspection",
+          "gain": 0,
+          "cost": 1.182,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "unsupported",
+          "aggregated_outcome": "unsupported",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "claimed": "TypeError: widget.render is not a function"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 1.182,
+      "total_seconds": 0.003,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "fixed_order"
+      }
+    },
+    "random(seed=0)": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "random",
+      "decision": "agent_mistake",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is agent_mistake",
+        "remaining hypothesis is not exactly {defect}: agent_mistake"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): agent_mistake)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 1.016,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.008,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "not_reproduced",
+          "aggregated_outcome": "not_reproduced",
+          "hypotheses_after": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 3.303,
+          "details": {
+            "replay_url": "http://127.0.0.1:53358/about",
+            "match": "exceptions seen: []",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "console_inspection",
+          "gain": 0,
+          "cost": 1.182,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "unsupported",
+          "aggregated_outcome": "unsupported",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "claimed": "TypeError: widget.render is not a function"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 4,
+      "total_cost": 126.184,
+      "total_seconds": 4.322,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "random(seed=1)": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "random",
+      "decision": "agent_mistake",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is agent_mistake",
+        "remaining hypothesis is not exactly {defect}: agent_mistake"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): agent_mistake)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "absent",
+          "aggregated_outcome": "absent",
+          "hypotheses_after": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 5.143,
+          "details": {
+            "match": "exceptions seen: []",
+            "nav_error": null
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 1.016,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.008,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "console_inspection",
+          "gain": 0,
+          "cost": 1.182,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "unsupported",
+          "aggregated_outcome": "unsupported",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "claimed": "TypeError: widget.render is not a function"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 4,
+      "total_cost": 77.178,
+      "total_seconds": 6.162,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "random(seed=2)": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "random",
+      "decision": "agent_mistake",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is agent_mistake",
+        "remaining hypothesis is not exactly {defect}: agent_mistake"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): agent_mistake)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'js_exception' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "absent",
+          "aggregated_outcome": "absent",
+          "hypotheses_after": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 5.143,
+          "details": {
+            "match": "exceptions seen: []",
+            "nav_error": null
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "console_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.182,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "console_inspection",
+          "gain": 0,
+          "cost": 1.182,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "unsupported",
+          "aggregated_outcome": "unsupported",
+          "hypotheses_after": [
+            "agent_mistake"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "claimed": "TypeError: widget.render is not a function"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 3,
+      "total_cost": 37.21,
+      "total_seconds": 5.146,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "replay_only": {
+      "finding_id": "injected-A-phantom-exception",
+      "strategy": "replay_only",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "replay did not reproduce / not a repairable kind"
+      ],
+      "evidence_level": "single_replay",
+      "stop_reason": "single_replay",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [],
+          "candidates": [],
+          "selected": "independent_replay",
+          "gain": 0,
+          "cost": 84.03399999999999,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "not_reproduced",
+          "aggregated_outcome": "not_reproduced",
+          "hypotheses_after": [],
+          "duration_seconds": 3.303,
+          "details": {
+            "replay_url": "http://127.0.0.1:53358/about",
+            "match": "exceptions seen: []",
+            "page_status": 200,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 84.03399999999999,
+      "total_seconds": 3.303,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "n/a",
+      "config": {
+        "strategy": "replay_only"
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-05T03:52:42.027Z",
+  "node": "v24.16.0",
+  "results": [
+    {
+      "app": "login",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 46.3,
+      "total": 11,
+      "passed": 11,
+      "failed": []
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 50.7,
+      "total": 11,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "login [LOGIN-F01] rejects malformed emails",
+          "tag": "LOGIN-F01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:29:38)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "test": "login [LOGIN-F01] shows the email error in the UI for a malformed address",
+          "tag": "LOGIN-F01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:38:59)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 73.6,
+      "total": 11,
+      "passed": 10,
+      "failed": [
+        {
+          "test": "login [LOGIN-F02] rejects a wrong password that only shares a prefix with the real one",
+          "tag": "LOGIN-F02",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:45:53)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 27.4,
+      "total": 11,
+      "passed": 10,
+      "failed": [
+        {
+          "test": "login [LOGIN-F03] locks sign-in after three failed attempts, even for the correct password",
+          "tag": "LOGIN-F03",
+          "message": "Error: expect(received).toMatch(expected)\n\nExpected pattern: /locked/i\nReceived string:  \"Invalid email or password\"\n    at Object.toMatch (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:85:62)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-H01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 30.9,
+      "total": 11,
+      "passed": 10,
+      "failed": [
+        {
+          "test": "login [LOGIN-H01] primary action meets the 48dp minimum touch-target height",
+          "tag": "LOGIN-H01",
+          "message": "Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 48\nReceived:    24\n    at Object.toBeGreaterThanOrEqual (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:102:27)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-H02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 13.5,
+      "total": 11,
+      "passed": 10,
+      "failed": [
+        {
+          "test": "login [LOGIN-H02] error text has at least 4.5:1 contrast on the white background",
+          "tag": "LOGIN-H02",
+          "message": "Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 4.5\nReceived:    1.974339534740612\n    at Object.toBeGreaterThanOrEqual (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:109:42)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-N01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 13.6,
+      "total": 11,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "login [LOGIN-N01] accepts the demo credentials and shows Home with the email",
+          "tag": "LOGIN-N01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:53:52)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "test": "login [LOGIN-N01] navigates to Home after a successful sign-in",
+          "tag": "LOGIN-N01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:61:52)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    }
+  ]
+}

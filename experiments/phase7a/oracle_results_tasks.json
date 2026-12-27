@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-05T03:57:42.939Z",
+  "node": "v24.16.0",
+  "results": [
+    {
+      "app": "tasks",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 40.3,
+      "total": 10,
+      "passed": 10,
+      "failed": []
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F01] deleting a task removes only that task, even if another task has the same title",
+          "tag": "TASK-F01",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:57:37)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.9,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F02] rejects an empty or whitespace-only title and does not add a task",
+          "tag": "TASK-F02",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:35:35)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.7,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F03] toggling a task changes only that task, even if another task has the same title",
+          "tag": "TASK-F03",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:43:83)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F04",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 15.4,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F04] the Active filter hides completed tasks and Done shows only completed ones",
+          "tag": "TASK-F04",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:65:37)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F05",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.4,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F05] editing a task saves the new title and returns to the list",
+          "tag": "TASK-F05",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:80:62)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-P01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 16,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-P01] computing the visible list for 2000 tasks takes under 100 ms",
+          "tag": "TASK-P01",
+          "message": "Error: expect(received).toBeLessThan(expected)\n\nExpected: < 100\nReceived:   1000\n    at Object.toBeLessThan (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:97:36)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1738 @@
+{
+  "report_version": 1,
+  "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+  "status": "completed",
+  "stop_reason": "completed",
+  "error": null,
+  "target_url": "http://127.0.0.1:50655",
+  "created_at": "2026-12-05T14:02:06.220680+00:00",
+  "started_at": "2026-12-05T14:02:06.222585+00:00",
+  "finished_at": "2026-12-05T14:02:24.109409+00:00",
+  "configuration": {
+    "limits": {
+      "max_pages": 20,
+      "max_actions": 40,
+      "max_actions_per_page": 8,
+      "max_seconds": 90,
+      "nav_timeout_ms": 8000,
+      "max_retries": 1
+    },
+    "scenario_count": 0,
+    "test_account_used": false,
+    "allow_mutating_requests": false,
+    "expected_behavior": null
+  },
+  "environment": {
+    "browser": "chromium",
+    "browser_version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "headless": true
+  },
+  "summary": {
+    "pages_visited": 12,
+    "actions": 16,
+    "skipped_unsafe": 2,
+    "blocked_requests": 1,
+    "external_links_not_visited": 0,
+    "findings": 11,
+    "counters": {
+      "requests": 32,
+      "responses": 31,
+      "console_messages": 10,
+      "exceptions": 2
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "184eef4a-f4d8-4d32-b213-2ca7d355a073",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Broken link (HTTP 404): 127.0.0.1:50655/missing-page",
+      "description": "GET http://127.0.0.1:50655/missing-page -> HTTP 404 Not Found\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "medium",
+      "confidence": 0.65,
+      "affected_resource": "http://127.0.0.1:50655/missing-page",
+      "evidence_ids": [
+        "c96501f9-f350-43f7-bbf7-7d36817351db",
+        "3e6bb3f9-9509-41ed-a779-80e643e690e9",
+        "262689a9-a998-4ea3-a390-5f18736e2c96",
+        "c58630bd-1663-4fc8-aa7b-898910ba84e0",
+        "e0955013-7b73-4303-8de3-e9e7f32e1c93"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open the start page",
+          "Follow link 'Old pricing' (http://127.0.0.1:50655/missing-page)"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 404",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/missing-page"
+          ],
+          "first_seen": "2026-12-05T14:02:12.468770+00:00",
+          "kind": "http_error",
+          "signature": {
+            "kind": "http_error",
+            "status": 404,
+            "method": "GET",
+            "resource_type": "document",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/missing-page",
+            "page_url": "http://127.0.0.1:50655/missing-page",
+            "message": "GET http://127.0.0.1:50655/missing-page -> HTTP 404 Not Found",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.057669Z"
+    },
+    {
+      "finding_id": "c2394a97-920b-458a-9403-fe289cba155e",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Page returns HTTP 500: 127.0.0.1:50655/server-error",
+      "description": "GET http://127.0.0.1:50655/server-error -> HTTP 500 Internal Server Error\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.6,
+      "affected_resource": "http://127.0.0.1:50655/server-error",
+      "evidence_ids": [
+        "b1516d96-e8e3-46de-963c-3911624435c4",
+        "420de700-db31-43b4-bffd-a6eb328c2052",
+        "228f2df7-06a2-47d5-ade8-d2ffbad9babc",
+        "ad0d6454-1034-44e8-9955-d89f2a256e49",
+        "411a6656-64f9-4b68-a71d-81fdc80168b8"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open the start page",
+          "Follow link 'Reports' (http://127.0.0.1:50655/server-error)"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 500",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/server-error"
+          ],
+          "first_seen": "2026-12-05T14:02:13.495957+00:00",
+          "kind": "http_error",
+          "signature": {
+            "kind": "http_error",
+            "status": 500,
+            "method": "GET",
+            "resource_type": "document",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/server-error",
+            "page_url": "http://127.0.0.1:50655/server-error",
+            "message": "GET http://127.0.0.1:50655/server-error -> HTTP 500 Internal Server Error",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.058130Z"
+    },
+    {
+      "finding_id": "c5a6ccaa-38e1-431e-a272-6ed21588ac20",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Uncaught JavaScript exception: Cannot read properties of undefined (reading 'render')",
+      "description": "Cannot read properties of undefined (reading 'render')\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "runtime_error",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:50655/js-error",
+      "evidence_ids": [
+        "571c8dcd-9d49-46ee-8d72-0bf580d7f250",
+        "48eeab81-15f3-490d-a0de-feecd1fdacaa",
+        "eb9559fd-2f99-4773-afcd-3ab35a27bcc3",
+        "769f2d0f-c7ff-4454-bf27-abdad0dcdad4",
+        "db36f235-ead2-441a-badc-e5b56739a3b3"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/js-error"
+        ],
+        "expected": "No uncaught exceptions",
+        "actual": "Cannot read properties of undefined (reading 'render')",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/js-error"
+          ],
+          "first_seen": "2026-12-05T14:02:14.499105+00:00",
+          "kind": "js_exception",
+          "signature": {
+            "kind": "js_exception",
+            "status": null,
+            "method": null,
+            "resource_type": null,
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/js-error",
+            "page_url": "http://127.0.0.1:50655/js-error",
+            "message": "Cannot read properties of undefined (reading 'render')",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.058509Z"
+    },
+    {
+      "finding_id": "ed1854d1-8788-49a9-82d9-28002556b659",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Missing resource (stylesheet, HTTP 404): 127.0.0.1:50655/static/missing.css",
+      "description": "GET http://127.0.0.1:50655/static/missing.css -> HTTP 404 Not Found\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "medium",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50655/static/missing.css",
+      "evidence_ids": [
+        "e1aa1d9c-f1a7-44b2-a8f7-c49cd5c5549a",
+        "15aa82bb-dccb-4ea0-a094-2c96cc2a700f",
+        "347cca11-eac6-43fe-8687-d20ff8123549",
+        "16b78cc8-293f-4bf9-9e74-d6298c86712d",
+        "9ce44a9f-00f2-493f-8742-b467152b6e82"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/missing-resources"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 404",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/missing-resources"
+          ],
+          "first_seen": "2026-12-05T14:02:15.400326+00:00",
+          "kind": "resource_error",
+          "signature": {
+            "kind": "resource_error",
+            "status": 404,
+            "method": "GET",
+            "resource_type": "stylesheet",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/static/missing.css",
+            "page_url": "http://127.0.0.1:50655/missing-resources",
+            "message": "GET http://127.0.0.1:50655/static/missing.css -> HTTP 404 Not Found",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.058768Z"
+    },
+    {
+      "finding_id": "9774b363-b039-4390-8555-9b737ba95931",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Missing resource (image, HTTP 404): 127.0.0.1:50655/img/missing-banner.png",
+      "description": "GET http://127.0.0.1:50655/img/missing-banner.png -> HTTP 404 Not Found\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "low",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50655/img/missing-banner.png",
+      "evidence_ids": [
+        "e1aa1d9c-f1a7-44b2-a8f7-c49cd5c5549a",
+        "15aa82bb-dccb-4ea0-a094-2c96cc2a700f",
+        "347cca11-eac6-43fe-8687-d20ff8123549",
+        "16b78cc8-293f-4bf9-9e74-d6298c86712d",
+        "9ce44a9f-00f2-493f-8742-b467152b6e82"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/missing-resources"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 404",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/missing-resources"
+          ],
+          "first_seen": "2026-12-05T14:02:15.404165+00:00",
+          "kind": "resource_error",
+          "signature": {
+            "kind": "resource_error",
+            "status": 404,
+            "method": "GET",
+            "resource_type": "image",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/img/missing-banner.png",
+            "page_url": "http://127.0.0.1:50655/missing-resources",
+            "message": "GET http://127.0.0.1:50655/img/missing-banner.png -> HTTP 404 Not Found",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.059008Z"
+    },
+    {
+      "finding_id": "79b68616-cf29-4c08-980a-6b02ee2c81b8",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Missing resource (script, HTTP 404): 127.0.0.1:50655/js/missing.js",
+      "description": "GET http://127.0.0.1:50655/js/missing.js -> HTTP 404 Not Found\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "medium",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50655/js/missing.js",
+      "evidence_ids": [
+        "e1aa1d9c-f1a7-44b2-a8f7-c49cd5c5549a",
+        "15aa82bb-dccb-4ea0-a094-2c96cc2a700f",
+        "347cca11-eac6-43fe-8687-d20ff8123549",
+        "16b78cc8-293f-4bf9-9e74-d6298c86712d",
+        "9ce44a9f-00f2-493f-8742-b467152b6e82"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/missing-resources"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 404",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/missing-resources"
+          ],
+          "first_seen": "2026-12-05T14:02:15.415146+00:00",
+          "kind": "resource_error",
+          "signature": {
+            "kind": "resource_error",
+            "status": 404,
+            "method": "GET",
+            "resource_type": "script",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/js/missing.js",
+            "page_url": "http://127.0.0.1:50655/missing-resources",
+            "message": "GET http://127.0.0.1:50655/js/missing.js -> HTTP 404 Not Found",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.059227Z"
+    },
+    {
+      "finding_id": "f93351ec-57c5-48e3-a5f1-64b6588b2c99",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "API request fails with HTTP 500: 127.0.0.1:50655/api/live",
+      "description": "GET http://127.0.0.1:50655/api/live -> HTTP 500 Internal Server Error\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50655/api/live",
+      "evidence_ids": [
+        "1eb5ad85-e5e0-47b1-a37b-faea9e120f18",
+        "0b7598f0-9cfc-4e65-a821-fbe25cae1bb8",
+        "b0dc00fc-a287-462e-b730-769600b5d37a",
+        "1aad45d2-d952-4270-af8e-b3f7a0546c35",
+        "e0322bc8-7888-4ba1-8824-dcff6f449b3b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/api-fail"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 500",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/api-fail"
+          ],
+          "first_seen": "2026-12-05T14:02:16.341882+00:00",
+          "kind": "api_error",
+          "signature": {
+            "kind": "api_error",
+            "status": 500,
+            "method": "GET",
+            "resource_type": "fetch",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/api/live",
+            "page_url": "http://127.0.0.1:50655/api-fail",
+            "message": "GET http://127.0.0.1:50655/api/live -> HTTP 500 Internal Server Error",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.059440Z"
+    },
+    {
+      "finding_id": "99cfb2c6-5e7d-46ea-9d98-f70c219f59a7",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Network request failed: 127.0.0.1:50655/api/reset",
+      "description": "GET http://127.0.0.1:50655/api/reset failed: net::ERR_EMPTY_RESPONSE\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "medium",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:50655/api/reset",
+      "evidence_ids": [
+        "8488bebb-4eb8-4f34-a448-4f4129c355ec",
+        "2eb1991c-da6e-4a48-8f99-4d8cc3931d46",
+        "7aeacf3a-abc0-41c0-8876-e903a5bb0f15",
+        "db7f2096-bb61-4494-a335-940966a2de99",
+        "a1d61b2f-3adc-4d3a-8155-02a5a8e5bc56"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/network-fail"
+        ],
+        "expected": "Request completes",
+        "actual": "net::ERR_EMPTY_RESPONSE",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/network-fail"
+          ],
+          "first_seen": "2026-12-05T14:02:17.260946+00:00",
+          "kind": "request_failed",
+          "signature": {
+            "kind": "request_failed",
+            "status": null,
+            "method": "GET",
+            "resource_type": "fetch",
+            "failure": "net::ERR_EMPTY_RESPONSE",
+            "resource_url": "http://127.0.0.1:50655/api/reset",
+            "page_url": "http://127.0.0.1:50655/network-fail",
+            "message": "GET http://127.0.0.1:50655/api/reset failed: net::ERR_EMPTY_RESPONSE",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.059658Z"
+    },
+    {
+      "finding_id": "d9d979b6-c191-4a6d-accf-c721687bd388",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Console error: Settings failed to initialise: missing config key theme",
+      "description": "Settings failed to initialise: missing config key theme\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "runtime_error",
+      "source_agent": "a1_functional",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:50655/console-error",
+      "evidence_ids": [
+        "91fc137c-98af-40d2-adaf-a3f7d16e63f3",
+        "7725cfb5-17d5-4457-84f8-c89707371a9b",
+        "e1d8e40c-c6ea-416e-be1c-8005ba8aa2d4",
+        "cc1bc060-19f3-45ab-b1c4-ffafeb62c911",
+        "b85e35fc-0311-44d5-b2e9-37a8f769d329"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/console-error"
+        ],
+        "expected": null,
+        "actual": null,
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/console-error"
+          ],
+          "first_seen": "2026-12-05T14:02:18.164836+00:00",
+          "kind": "console_error",
+          "signature": {
+            "kind": "console_error",
+            "status": null,
+            "method": null,
+            "resource_type": null,
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/console-error",
+            "page_url": "http://127.0.0.1:50655/console-error",
+            "message": "Settings failed to initialise: missing config key theme",
+            "trigger": null
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.059862Z"
+    },
+    {
+      "finding_id": "646ca029-8e32-4e4d-bc3b-258947b0205b",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "API request fails with HTTP 500: 127.0.0.1:50655/api/profile",
+      "description": "GET http://127.0.0.1:50655/api/profile -> HTTP 500 Internal Server Error\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "functional",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.55,
+      "affected_resource": "http://127.0.0.1:50655/api/profile",
+      "evidence_ids": [
+        "53577690-b5da-41bd-a4c8-e413f5155082",
+        "1b305a32-4a4e-4d3d-8a63-90255e2f831d",
+        "bd84b02b-c69c-4e4a-804e-d6013c330395",
+        "2e3e3213-a5b9-4cbe-855e-ced2b4ad9fe4",
+        "121ea0c1-6027-4804-8ed1-268f1cbdfa8d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/click-bugs"
+        ],
+        "expected": "Request succeeds (2xx/3xx)",
+        "actual": "HTTP 500",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/click-bugs"
+          ],
+          "first_seen": "2026-12-05T14:02:20.156631+00:00",
+          "kind": "api_error",
+          "signature": {
+            "kind": "api_error",
+            "status": 500,
+            "method": "GET",
+            "resource_type": "fetch",
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/api/profile",
+            "page_url": "http://127.0.0.1:50655/click-bugs",
+            "message": "GET http://127.0.0.1:50655/api/profile -> HTTP 500 Internal Server Error",
+            "trigger": {
+              "type": "click",
+              "text": "Load profile",
+              "page_url": "http://127.0.0.1:50655/click-bugs"
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.060071Z"
+    },
+    {
+      "finding_id": "58f7e1bd-2021-4f88-94df-3f07c6b20d81",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "title": "Uncaught JavaScript exception: Cannot read properties of undefined (reading 'open')",
+      "description": "Cannot read properties of undefined (reading 'open')\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+      "category": "runtime_error",
+      "source_agent": "a1_functional",
+      "severity": "high",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:50655/click-bugs",
+      "evidence_ids": [
+        "53577690-b5da-41bd-a4c8-e413f5155082",
+        "1b305a32-4a4e-4d3d-8a63-90255e2f831d",
+        "bd84b02b-c69c-4e4a-804e-d6013c330395",
+        "2e3e3213-a5b9-4cbe-855e-ced2b4ad9fe4",
+        "121ea0c1-6027-4804-8ed1-268f1cbdfa8d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50655/click-bugs"
+        ],
+        "expected": "No uncaught exceptions",
+        "actual": "Cannot read properties of undefined (reading 'open')",
+        "environment": {
+          "browser": "chromium",
+          "browser_version": "159.0.8154.6",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "headless": true,
+          "occurrences": 1,
+          "pages": [
+            "http://127.0.0.1:50655/click-bugs"
+          ],
+          "first_seen": "2026-12-05T14:02:20.668116+00:00",
+          "kind": "js_exception",
+          "signature": {
+            "kind": "js_exception",
+            "status": null,
+            "method": null,
+            "resource_type": null,
+            "failure": null,
+            "resource_url": "http://127.0.0.1:50655/click-bugs",
+            "page_url": "http://127.0.0.1:50655/click-bugs",
+            "message": "Cannot read properties of undefined (reading 'open')",
+            "trigger": {
+              "type": "click",
+              "text": "Open widget",
+              "page_url": "http://127.0.0.1:50655/click-bugs"
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:02:24.060273Z"
+    }
+  ],
+  "pages": [
+    {
+      "url": "http://127.0.0.1:50655/",
+      "status": 200,
+      "title": "Welcome (faulty site)"
+    },
+    {
+      "url": "http://127.0.0.1:50655/about",
+      "status": 200,
+      "title": "About"
+    },
+    {
+      "url": "http://127.0.0.1:50655/products",
+      "status": 200,
+      "title": "Products"
+    },
+    {
+      "url": "http://127.0.0.1:50655/missing-page",
+      "status": 404,
+      "title": "Not found"
+    },
+    {
+      "url": "http://127.0.0.1:50655/server-error",
+      "status": 500,
+      "title": "Reports"
+    },
+    {
+      "url": "http://127.0.0.1:50655/js-error",
+      "status": 200,
+      "title": "Dashboard"
+    },
+    {
+      "url": "http://127.0.0.1:50655/missing-resources",
+      "status": 200,
+      "title": "Gallery"
+    },
+    {
+      "url": "http://127.0.0.1:50655/api-fail",
+      "status": 200,
+      "title": "Live data"
+    },
+    {
+      "url": "http://127.0.0.1:50655/network-fail",
+      "status": 200,
+      "title": "Sync status"
+    },
+    {
+      "url": "http://127.0.0.1:50655/console-error",
+      "status": 200,
+      "title": "Settings"
+    },
+    {
+      "url": "http://127.0.0.1:50655/click-bugs",
+      "status": 200,
+      "title": "Profile"
+    },
+    {
+      "url": "http://127.0.0.1:50655/redirect-internal",
+      "status": null,
+      "blocked": true
+    }
+  ],
+  "action_history": [
+    {
+      "action_id": 1,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:08.009623+00:00",
+      "page_url": "http://127.0.0.1:50655/",
+      "target": "http://127.0.0.1:50655/",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 2,
+      "type": "click",
+      "timestamp": "2026-12-05T14:02:08.927260+00:00",
+      "page_url": "http://127.0.0.1:50655/",
+      "target": "Show details",
+      "result": "ok",
+      "detail": "page content changed",
+      "url_after": "http://127.0.0.1:50655/",
+      "state_before": {
+        "url": "http://127.0.0.1:50655/",
+        "dom_hash": "0bcce8002a95301b"
+      },
+      "state_after": {
+        "url": "http://127.0.0.1:50655/",
+        "dom_hash": "6ab30c6351ce5db9"
+      }
+    },
+    {
+      "action_id": 3,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:09.353674+00:00",
+      "page_url": "http://127.0.0.1:50655/about",
+      "target": "http://127.0.0.1:50655/about",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/about",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 4,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:10.694522+00:00",
+      "page_url": "http://127.0.0.1:50655/products",
+      "target": "http://127.0.0.1:50655/products",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/products",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 5,
+      "type": "click",
+      "timestamp": "2026-12-05T14:02:11.976261+00:00",
+      "page_url": "http://127.0.0.1:50655/products",
+      "target": "Show details",
+      "result": "ok",
+      "detail": "page content changed",
+      "url_after": "http://127.0.0.1:50655/products",
+      "state_before": {
+        "url": "http://127.0.0.1:50655/products",
+        "dom_hash": "a502dc8d772b15cb"
+      },
+      "state_after": {
+        "url": "http://127.0.0.1:50655/products",
+        "dom_hash": "e9e4dc5de823b8c4"
+      }
+    },
+    {
+      "action_id": 6,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:12.440501+00:00",
+      "page_url": "http://127.0.0.1:50655/missing-page",
+      "target": "http://127.0.0.1:50655/missing-page",
+      "result": "ok",
+      "detail": "HTTP 404",
+      "url_after": "http://127.0.0.1:50655/missing-page",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 7,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:13.462729+00:00",
+      "page_url": "http://127.0.0.1:50655/server-error",
+      "target": "http://127.0.0.1:50655/server-error",
+      "result": "ok",
+      "detail": "HTTP 500",
+      "url_after": "http://127.0.0.1:50655/server-error",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 8,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:14.449867+00:00",
+      "page_url": "http://127.0.0.1:50655/js-error",
+      "target": "http://127.0.0.1:50655/js-error",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/js-error",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 9,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:15.336821+00:00",
+      "page_url": "http://127.0.0.1:50655/missing-resources",
+      "target": "http://127.0.0.1:50655/missing-resources",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/missing-resources",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 10,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:16.257613+00:00",
+      "page_url": "http://127.0.0.1:50655/api-fail",
+      "target": "http://127.0.0.1:50655/api-fail",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/api-fail",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 11,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:17.203503+00:00",
+      "page_url": "http://127.0.0.1:50655/network-fail",
+      "target": "http://127.0.0.1:50655/network-fail",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/network-fail",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 12,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:18.115861+00:00",
+      "page_url": "http://127.0.0.1:50655/console-error",
+      "target": "http://127.0.0.1:50655/console-error",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/console-error",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 13,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:19.264774+00:00",
+      "page_url": "http://127.0.0.1:50655/click-bugs",
+      "target": "http://127.0.0.1:50655/click-bugs",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:50655/click-bugs",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 14,
+      "type": "click",
+      "timestamp": "2026-12-05T14:02:20.112731+00:00",
+      "page_url": "http://127.0.0.1:50655/click-bugs",
+      "target": "Load profile",
+      "result": "ok",
+      "detail": "page content changed",
+      "url_after": "http://127.0.0.1:50655/click-bugs",
+      "state_before": {
+        "url": "http://127.0.0.1:50655/click-bugs",
+        "dom_hash": "493d501ec683fe1b"
+      },
+      "state_after": {
+        "url": "http://127.0.0.1:50655/click-bugs",
+        "dom_hash": "162340eb2cf7f4ad"
+      }
+    },
+    {
+      "action_id": 15,
+      "type": "click",
+      "timestamp": "2026-12-05T14:02:20.587530+00:00",
+      "page_url": "http://127.0.0.1:50655/click-bugs",
+      "target": "Open widget",
+      "result": "no_visible_effect",
+      "detail": "no URL or text change observed",
+      "url_after": "http://127.0.0.1:50655/click-bugs",
+      "state_before": {
+        "url": "http://127.0.0.1:50655/click-bugs",
+        "dom_hash": "162340eb2cf7f4ad"
+      },
+      "state_after": {
+        "url": "http://127.0.0.1:50655/click-bugs",
+        "dom_hash": "162340eb2cf7f4ad"
+      }
+    },
+    {
+      "action_id": 16,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:21.157405+00:00",
+      "page_url": "http://127.0.0.1:50655/redirect-internal",
+      "target": "http://127.0.0.1:50655/redirect-internal",
+      "result": "blocked",
+      "detail": "blocked by egress policy (see blocked_requests)",
+      "url_after": "",
+      "state_before": {},
+      "state_after": {}
+    }
+  ],
+  "skipped_actions": [
+    {
+      "kind": "link",
+      "text": "Log out",
+      "target": "http://127.0.0.1:50655/logout",
+      "reason": "destructive/state-changing looking link"
+    },
+    {
+      "kind": "button",
+      "text": "Delete account",
+      "target": "http://127.0.0.1:50655/",
+      "reason": "destructive/state-changing looking control"
+    }
+  ],
+  "blocked_requests": [
+    {
+      "ts": "2026-12-05T14:02:21.234976+00:00",
+      "layer": "egress_proxy",
+      "url": "169.254.169.254:80",
+      "method": "GET",
+      "reason": "'169.254.169.254' resolves to non-public address 169.254.169.254"
+    }
+  ],
+  "external_links": [],
+  "scenario_results": [],
+  "evidence": [
+    {
+      "evidence_id": "016a02fb-6eb6-4638-aab9-e66fdd6c6341",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/016a02fb-6eb6-4638-aab9-e66fdd6c6341.png",
+      "sha256": "b5f692681fa508450e729f5c094156e49891636a853b3444f362d96f7c9e7e2f",
+      "captured_at": "2026-12-05T14:02:08.779463Z",
+      "metadata": {
+        "label": "page-1",
+        "url": "http://127.0.0.1:50655/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "a53895de-69d0-429d-a45f-571909883564",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/a53895de-69d0-429d-a45f-571909883564.html",
+      "sha256": "64b5e2beb1397b3e1891561a374195bea99849c53f583740aa7882ac8a11ed34",
+      "captured_at": "2026-12-05T14:02:08.789201Z",
+      "metadata": {
+        "label": "page-1",
+        "url": "http://127.0.0.1:50655/"
+      }
+    },
+    {
+      "evidence_id": "8bbb2c41-28a2-4691-804d-2ae3266437f9",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/8bbb2c41-28a2-4691-804d-2ae3266437f9.json",
+      "sha256": "98405f7ae0f0d4c4c5bc1a565934bdf5d462b97b979c4205756308334dce0dbe",
+      "captured_at": "2026-12-05T14:02:08.833962Z",
+      "metadata": {
+        "label": "page-1",
+        "url": "http://127.0.0.1:50655/",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "54b48844-338a-4f55-b676-b79d6ffb8566",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/54b48844-338a-4f55-b676-b79d6ffb8566.json",
+      "sha256": "084e1a397c3675c7b10cf3d7f9e35b4e56bf9633c0c1beff3bc2ff35d98946c3",
+      "captured_at": "2026-12-05T14:02:09.272411Z",
+      "metadata": {
+        "label": "page-1",
+        "url": "http://127.0.0.1:50655/",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "d8cc54bb-1b0f-4852-abc1-a252271c99fd",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/d8cc54bb-1b0f-4852-abc1-a252271c99fd.png",
+      "sha256": "db88c7341d32850e70261ebc0fc174eabd2a3ea4ebec4a6d67479d01feccc6f1",
+      "captured_at": "2026-12-05T14:02:10.340620Z",
+      "metadata": {
+        "label": "page-2",
+        "url": "http://127.0.0.1:50655/about",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "8d927267-9709-42ad-af92-543efc751e1b",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/8d927267-9709-42ad-af92-543efc751e1b.html",
+      "sha256": "e9eb9549e775ec68ea01427f167b051eb25c7a8232db1093b5fd705c3f3a799a",
+      "captured_at": "2026-12-05T14:02:10.448658Z",
+      "metadata": {
+        "label": "page-2",
+        "url": "http://127.0.0.1:50655/about"
+      }
+    },
+    {
+      "evidence_id": "9b5c00dc-7c12-4984-8d9d-190745dd0a7a",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/9b5c00dc-7c12-4984-8d9d-190745dd0a7a.json",
+      "sha256": "8c9577fcbf0188319f005c852b30b103baa74d1ec1b8a28cfa7f7976d14822cc",
+      "captured_at": "2026-12-05T14:02:10.514949Z",
+      "metadata": {
+        "label": "page-2",
+        "url": "http://127.0.0.1:50655/about",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "6e254275-b572-472e-a296-c7510057054c",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/6e254275-b572-472e-a296-c7510057054c.json",
+      "sha256": "f8c446eb0e3bec90583362fd29bab41f5010032e9a4ed8c1f1d7562540c51a30",
+      "captured_at": "2026-12-05T14:02:10.597403Z",
+      "metadata": {
+        "label": "page-2",
+        "url": "http://127.0.0.1:50655/about",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "c3a6bba0-ed06-4d25-bac3-a4207e738051",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/c3a6bba0-ed06-4d25-bac3-a4207e738051.png",
+      "sha256": "2c588723dc82b957a1a43017f486d000ced61aa2c53ae771c3b869863162bcbd",
+      "captured_at": "2026-12-05T14:02:11.676830Z",
+      "metadata": {
+        "label": "page-3",
+        "url": "http://127.0.0.1:50655/products",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "353a7221-5d6e-4e5f-84e2-12129964b7a3",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/353a7221-5d6e-4e5f-84e2-12129964b7a3.html",
+      "sha256": "336613ac9afdfeb5da9380bb76ca2aa189f41644a3d74913124461881ef1d274",
+      "captured_at": "2026-12-05T14:02:11.750415Z",
+      "metadata": {
+        "label": "page-3",
+        "url": "http://127.0.0.1:50655/products"
+      }
+    },
+    {
+      "evidence_id": "211bdc93-41a0-4df8-b821-80f07921dd49",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/211bdc93-41a0-4df8-b821-80f07921dd49.json",
+      "sha256": "43c21c92b6936b4e943004e2784e07804374b0362dbcb3ffc57acfe34d38c33e",
+      "captured_at": "2026-12-05T14:02:11.850032Z",
+      "metadata": {
+        "label": "page-3",
+        "url": "http://127.0.0.1:50655/products",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "6417e9b6-3136-4447-9e5e-b1dad6b04cd8",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/6417e9b6-3136-4447-9e5e-b1dad6b04cd8.json",
+      "sha256": "4b86a61d09bdf120d30eefa4d2dcf010fe662e18bbf4060054ed61eaa4815f95",
+      "captured_at": "2026-12-05T14:02:12.350234Z",
+      "metadata": {
+        "label": "page-3",
+        "url": "http://127.0.0.1:50655/products",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "c96501f9-f350-43f7-bbf7-7d36817351db",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/c96501f9-f350-43f7-bbf7-7d36817351db.png",
+      "sha256": "73829675d26dfbb8fc28258d75faf705af62f498eb8365f2ea18c4dd402603b0",
+      "captured_at": "2026-12-05T14:02:13.244088Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:50655/missing-page",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "3e6bb3f9-9509-41ed-a779-80e643e690e9",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/3e6bb3f9-9509-41ed-a779-80e643e690e9.html",
+      "sha256": "27f296ead918a32f11717c4b7f5688f4a5a00510215282cb427e8d27fb56300d",
+      "captured_at": "2026-12-05T14:02:13.276728Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:50655/missing-page"
+      }
+    },
+    {
+      "evidence_id": "262689a9-a998-4ea3-a390-5f18736e2c96",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/262689a9-a998-4ea3-a390-5f18736e2c96.json",
+      "sha256": "2f2b812f129db89eb33efd1a7d2b7ed68544b5e7f60a284dbef7563d5a0557ce",
+      "captured_at": "2026-12-05T14:02:13.313736Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:50655/missing-page",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "c58630bd-1663-4fc8-aa7b-898910ba84e0",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/c58630bd-1663-4fc8-aa7b-898910ba84e0.json",
+      "sha256": "7ff9d9e4632d916d0ca14f96e840e8d24b28a64ea5445fb335be8392d0371628",
+      "captured_at": "2026-12-05T14:02:13.360020Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:50655/missing-page",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "e0955013-7b73-4303-8de3-e9e7f32e1c93",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/e0955013-7b73-4303-8de3-e9e7f32e1c93.json",
+      "sha256": "6c223e4a36debe15a8dbb0de8254aa46f4e846baa6fc048e02318dc69575a9fe",
+      "captured_at": "2026-12-05T14:02:13.406985Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:50655/missing-page",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "b1516d96-e8e3-46de-963c-3911624435c4",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/b1516d96-e8e3-46de-963c-3911624435c4.png",
+      "sha256": "bd2116cc3778ba8a02cf532bed6e045ae524029f4204b786ce2a86aa819142e6",
+      "captured_at": "2026-12-05T14:02:14.253712Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:50655/server-error",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "420de700-db31-43b4-bffd-a6eb328c2052",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/420de700-db31-43b4-bffd-a6eb328c2052.html",
+      "sha256": "8bef862555f3ab3bc7446b3f0ece5e03016ba1523cdb98a504e6cf64e684160e",
+      "captured_at": "2026-12-05T14:02:14.288834Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:50655/server-error"
+      }
+    },
+    {
+      "evidence_id": "228f2df7-06a2-47d5-ade8-d2ffbad9babc",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/228f2df7-06a2-47d5-ade8-d2ffbad9babc.json",
+      "sha256": "c61741715fc0270d03551a0148d162eb7d2fbacae8f4e8361d3f6c4e27a02563",
+      "captured_at": "2026-12-05T14:02:14.328424Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:50655/server-error",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "ad0d6454-1034-44e8-9955-d89f2a256e49",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/ad0d6454-1034-44e8-9955-d89f2a256e49.json",
+      "sha256": "099196c670d7db13d0fbe358d823692884423f4c21c33e8a0ab44ccfb7d05491",
+      "captured_at": "2026-12-05T14:02:14.371536Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:50655/server-error",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "411a6656-64f9-4b68-a71d-81fdc80168b8",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/411a6656-64f9-4b68-a71d-81fdc80168b8.json",
+      "sha256": "5daa2f0ada9f3ed2e6df04eef5b53f80833dc855c5900f345963cb95c1ad369b",
+      "captured_at": "2026-12-05T14:02:14.410904Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:50655/server-error",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "571c8dcd-9d49-46ee-8d72-0bf580d7f250",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/571c8dcd-9d49-46ee-8d72-0bf580d7f250.png",
+      "sha256": "d1a817bbfc4df6d462087d80f1255f933c22e4b3d1771506379926322c29f5da",
+      "captured_at": "2026-12-05T14:02:15.148339Z",
+      "metadata": {
+        "label": "page-6",
+        "url": "http://127.0.0.1:50655/js-error",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "48eeab81-15f3-490d-a0de-feecd1fdacaa",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/48eeab81-15f3-490d-a0de-feecd1fdacaa.html",
+      "sha256": "46d8f656df698e8cbfa9d5d8ef3f1c2f17983343689387bf07c728b6f9471a37",
+      "captured_at": "2026-12-05T14:02:15.197338Z",
+      "metadata": {
+        "label": "page-6",
+        "url": "http://127.0.0.1:50655/js-error"
+      }
+    },
+    {
+      "evidence_id": "eb9559fd-2f99-4773-afcd-3ab35a27bcc3",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/eb9559fd-2f99-4773-afcd-3ab35a27bcc3.json",
+      "sha256": "0d6f490510bf2d88987dc17c59f0417723e6a826699577129da92d33183126c9",
+      "captured_at": "2026-12-05T14:02:15.215822Z",
+      "metadata": {
+        "label": "page-6",
+        "url": "http://127.0.0.1:50655/js-error",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "769f2d0f-c7ff-4454-bf27-abdad0dcdad4",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/769f2d0f-c7ff-4454-bf27-abdad0dcdad4.json",
+      "sha256": "7ee2b03ae2a8f666ecf009f4ce2358c2f89a5c0f4565cab51ad9e22a4284d39f",
+      "captured_at": "2026-12-05T14:02:15.256360Z",
+      "metadata": {
+        "label": "page-6",
+        "url": "http://127.0.0.1:50655/js-error",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "db36f235-ead2-441a-badc-e5b56739a3b3",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/db36f235-ead2-441a-badc-e5b56739a3b3.json",
+      "sha256": "b88f740abd238edfc88765e9f56a37fc0042568a96e39e36929ffaaab69ee691",
+      "captured_at": "2026-12-05T14:02:15.298349Z",
+      "metadata": {
+        "label": "page-6",
+        "url": "http://127.0.0.1:50655/js-error",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "e1aa1d9c-f1a7-44b2-a8f7-c49cd5c5549a",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/e1aa1d9c-f1a7-44b2-a8f7-c49cd5c5549a.png",
+      "sha256": "ef735ae4a7a7daef1c7be714c56f4c57544655e967ef86774435851e348d47b1",
+      "captured_at": "2026-12-05T14:02:16.077811Z",
+      "metadata": {
+        "label": "page-7",
+        "url": "http://127.0.0.1:50655/missing-resources",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "15aa82bb-dccb-4ea0-a094-2c96cc2a700f",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/15aa82bb-dccb-4ea0-a094-2c96cc2a700f.html",
+      "sha256": "fcb33296e424b543b0c2f2507af6a534e8688ae33c1a63e90a5b86f66e28684b",
+      "captured_at": "2026-12-05T14:02:16.094968Z",
+      "metadata": {
+        "label": "page-7",
+        "url": "http://127.0.0.1:50655/missing-resources"
+      }
+    },
+    {
+      "evidence_id": "347cca11-eac6-43fe-8687-d20ff8123549",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/347cca11-eac6-43fe-8687-d20ff8123549.json",
+      "sha256": "340d70e8dfb731c8301052927e95444b3df1e7660184a5ce57575bf5dc502414",
+      "captured_at": "2026-12-05T14:02:16.126571Z",
+      "metadata": {
+        "label": "page-7",
+        "url": "http://127.0.0.1:50655/missing-resources",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "16b78cc8-293f-4bf9-9e74-d6298c86712d",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/16b78cc8-293f-4bf9-9e74-d6298c86712d.json",
+      "sha256": "c3ab24ffdc31603508931e7f9c7c6a3bb0e324f9dc9256a73099e1684a562118",
+      "captured_at": "2026-12-05T14:02:16.169548Z",
+      "metadata": {
+        "label": "page-7",
+        "url": "http://127.0.0.1:50655/missing-resources",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "9ce44a9f-00f2-493f-8742-b467152b6e82",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/9ce44a9f-00f2-493f-8742-b467152b6e82.json",
+      "sha256": "e821e757e1a7f5a466b22bb494652d088375928f00f1de37f401f17345e3cb2a",
+      "captured_at": "2026-12-05T14:02:16.207180Z",
+      "metadata": {
+        "label": "page-7",
+        "url": "http://127.0.0.1:50655/missing-resources",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "1eb5ad85-e5e0-47b1-a37b-faea9e120f18",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/1eb5ad85-e5e0-47b1-a37b-faea9e120f18.png",
+      "sha256": "fd4c3aa8a8cf037c3fe26e4e6bc38787312245377ffe269258b4e63ec64cf603",
+      "captured_at": "2026-12-05T14:02:17.025716Z",
+      "metadata": {
+        "label": "page-8",
+        "url": "http://127.0.0.1:50655/api-fail",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "0b7598f0-9cfc-4e65-a821-fbe25cae1bb8",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/0b7598f0-9cfc-4e65-a821-fbe25cae1bb8.html",
+      "sha256": "431129ddecf998c281ec4f484628dfe7160085e55c2fb642d0a80fe975abfbc8",
+      "captured_at": "2026-12-05T14:02:17.049581Z",
+      "metadata": {
+        "label": "page-8",
+        "url": "http://127.0.0.1:50655/api-fail"
+      }
+    },
+    {
+      "evidence_id": "b0dc00fc-a287-462e-b730-769600b5d37a",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/b0dc00fc-a287-462e-b730-769600b5d37a.json",
+      "sha256": "aacf49d25776bca89d6bb66ecc2e7c70ca6791c984bfa109cfc9ca4de1e07651",
+      "captured_at": "2026-12-05T14:02:17.086810Z",
+      "metadata": {
+        "label": "page-8",
+        "url": "http://127.0.0.1:50655/api-fail",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "1aad45d2-d952-4270-af8e-b3f7a0546c35",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/1aad45d2-d952-4270-af8e-b3f7a0546c35.json",
+      "sha256": "bbd2e455c0ec199f6bb825a1047c35d7459fa8d593fcde419dac2b260a6da58a",
+      "captured_at": "2026-12-05T14:02:17.131361Z",
+      "metadata": {
+        "label": "page-8",
+        "url": "http://127.0.0.1:50655/api-fail",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "e0322bc8-7888-4ba1-8824-dcff6f449b3b",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/e0322bc8-7888-4ba1-8824-dcff6f449b3b.json",
+      "sha256": "cd5d588470e4aaaf3c98a2965cdfeac26751d12658f653079a4e4ea494849398",
+      "captured_at": "2026-12-05T14:02:17.168016Z",
+      "metadata": {
+        "label": "page-8",
+        "url": "http://127.0.0.1:50655/api-fail",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "8488bebb-4eb8-4f34-a448-4f4129c355ec",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/8488bebb-4eb8-4f34-a448-4f4129c355ec.png",
+      "sha256": "b65db203075b7f081a928a267e4f1f1ede5092ae0f67d8a3a002f1c34bad43ab",
+      "captured_at": "2026-12-05T14:02:17.949528Z",
+      "metadata": {
+        "label": "page-9",
+        "url": "http://127.0.0.1:50655/network-fail",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "2eb1991c-da6e-4a48-8f99-4d8cc3931d46",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/2eb1991c-da6e-4a48-8f99-4d8cc3931d46.html",
+      "sha256": "ae3c68013b5740cd419a8e4a13a6efb7ad7313403b6e11248a86f7c28f38645a",
+      "captured_at": "2026-12-05T14:02:17.974316Z",
+      "metadata": {
+        "label": "page-9",
+        "url": "http://127.0.0.1:50655/network-fail"
+      }
+    },
+    {
+      "evidence_id": "7aeacf3a-abc0-41c0-8876-e903a5bb0f15",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/7aeacf3a-abc0-41c0-8876-e903a5bb0f15.json",
+      "sha256": "d2e9e21d3d473deb54db763262c10854eb52d6e440e14bf50d80769f864fa3dc",
+      "captured_at": "2026-12-05T14:02:17.990743Z",
+      "metadata": {
+        "label": "page-9",
+        "url": "http://127.0.0.1:50655/network-fail",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "db7f2096-bb61-4494-a335-940966a2de99",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/db7f2096-bb61-4494-a335-940966a2de99.json",
+      "sha256": "8cfc4e29b0244b4e0b6388d0f052f213cbf306f98b00eebbaf91c4e9fd6e4834",
+      "captured_at": "2026-12-05T14:02:18.031565Z",
+      "metadata": {
+        "label": "page-9",
+        "url": "http://127.0.0.1:50655/network-fail",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "a1d61b2f-3adc-4d3a-8155-02a5a8e5bc56",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/a1d61b2f-3adc-4d3a-8155-02a5a8e5bc56.json",
+      "sha256": "575a46dba1b53172a184fb5b37d2b1cac54519b2fc5f26cc8d99490669fff6d4",
+      "captured_at": "2026-12-05T14:02:18.078070Z",
+      "metadata": {
+        "label": "page-9",
+        "url": "http://127.0.0.1:50655/network-fail",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "91fc137c-98af-40d2-adaf-a3f7d16e63f3",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/91fc137c-98af-40d2-adaf-a3f7d16e63f3.png",
+      "sha256": "bbfe01209c9d44c52080e46a49a0ec9f3cf611baa28daa007c6b2dcee84fd3da",
+      "captured_at": "2026-12-05T14:02:18.916597Z",
+      "metadata": {
+        "label": "page-10",
+        "url": "http://127.0.0.1:50655/console-error",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "7725cfb5-17d5-4457-84f8-c89707371a9b",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/7725cfb5-17d5-4457-84f8-c89707371a9b.html",
+      "sha256": "04f106b3aae4ff1d7da7a6266b4de7b500e8afe2c871c1a04aec089941460597",
+      "captured_at": "2026-12-05T14:02:18.985602Z",
+      "metadata": {
+        "label": "page-10",
+        "url": "http://127.0.0.1:50655/console-error"
+      }
+    },
+    {
+      "evidence_id": "e1d8e40c-c6ea-416e-be1c-8005ba8aa2d4",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/e1d8e40c-c6ea-416e-be1c-8005ba8aa2d4.json",
+      "sha256": "771c803c493511f1cab347d05e8ca0c92cb689e9b42705384b5e6ab9c3113a59",
+      "captured_at": "2026-12-05T14:02:19.044564Z",
+      "metadata": {
+        "label": "page-10",
+        "url": "http://127.0.0.1:50655/console-error",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "cc1bc060-19f3-45ab-b1c4-ffafeb62c911",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/cc1bc060-19f3-45ab-b1c4-ffafeb62c911.json",
+      "sha256": "93367a1320e1335b77315b750bc4b917bb7a04ad795f7073003cdf7ee0dd6d02",
+      "captured_at": "2026-12-05T14:02:19.136796Z",
+      "metadata": {
+        "label": "page-10",
+        "url": "http://127.0.0.1:50655/console-error",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "b85e35fc-0311-44d5-b2e9-37a8f769d329",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/b85e35fc-0311-44d5-b2e9-37a8f769d329.json",
+      "sha256": "490981165edd063a6221ab5d21a9015b6ec4771e0a067b2bfbab7f7a708d7069",
+      "captured_at": "2026-12-05T14:02:19.205947Z",
+      "metadata": {
+        "label": "page-10",
+        "url": "http://127.0.0.1:50655/console-error",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "53577690-b5da-41bd-a4c8-e413f5155082",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "screenshot",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/53577690-b5da-41bd-a4c8-e413f5155082.png",
+      "sha256": "4ac8b8bb4b2d981b29fffdae388ccaaaede0af6a8ec3ad09a4822fae55854716",
+      "captured_at": "2026-12-05T14:02:19.969825Z",
+      "metadata": {
+        "label": "page-11",
+        "url": "http://127.0.0.1:50655/click-bugs",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "1b305a32-4a4e-4d3d-8a63-90255e2f831d",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "dom",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/1b305a32-4a4e-4d3d-8a63-90255e2f831d.html",
+      "sha256": "6b8697e46bb94c9af71d63c3103f5b580dc033813fb56341a639c5ef87b078c4",
+      "captured_at": "2026-12-05T14:02:20.024457Z",
+      "metadata": {
+        "label": "page-11",
+        "url": "http://127.0.0.1:50655/click-bugs"
+      }
+    },
+    {
+      "evidence_id": "bd84b02b-c69c-4e4a-804e-d6013c330395",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/bd84b02b-c69c-4e4a-804e-d6013c330395.json",
+      "sha256": "664a8037eeffb6819eee00c4d646f68dd557c6997d55ef4be1e25183580d82d1",
+      "captured_at": "2026-12-05T14:02:20.062948Z",
+      "metadata": {
+        "label": "page-11",
+        "url": "http://127.0.0.1:50655/click-bugs",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "2e3e3213-a5b9-4cbe-855e-ced2b4ad9fe4",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/2e3e3213-a5b9-4cbe-855e-ced2b4ad9fe4.json",
+      "sha256": "f837ca1128824c715d71262334a33ba97816f29efe536610a215cd1f760da594",
+      "captured_at": "2026-12-05T14:02:20.948698Z",
+      "metadata": {
+        "label": "page-11",
+        "url": "http://127.0.0.1:50655/click-bugs",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "121ea0c1-6027-4804-8ed1-268f1cbdfa8d",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/121ea0c1-6027-4804-8ed1-268f1cbdfa8d.json",
+      "sha256": "2d976fc1cb41fad34cb6e0c1a7afad8cf458cee72514de5860574300d8f16d5a",
+      "captured_at": "2026-12-05T14:02:21.064765Z",
+      "metadata": {
+        "label": "page-11",
+        "url": "http://127.0.0.1:50655/click-bugs",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "0aeb5718-b769-4040-9eb2-631d4be7f41c",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/0aeb5718-b769-4040-9eb2-631d4be7f41c.json",
+      "sha256": "631a315cc4e247acc2f790c331ba1945a14318fbb90c86858268e936778612b6",
+      "captured_at": "2026-12-05T14:02:21.991559Z",
+      "metadata": {
+        "label": "page-12",
+        "url": "http://127.0.0.1:50655/redirect-internal",
+        "log_type": "console"
+      }
+    },
+    {
+      "evidence_id": "65b0c607-0782-4af7-a355-99713e698029",
+      "scan_id": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84",
+      "kind": "log",
+      "storage_path": "c9d28d83-96e3-4a5c-8dde-bcfda23e0b84/65b0c607-0782-4af7-a355-99713e698029.json",
+      "sha256": "7fe7728e836b9a29b07c0cb0b6073896a5aefad0defa7dce3de2c2ad6ebf1231",
+      "captured_at": "2026-12-05T14:02:22.076901Z",
+      "metadata": {
+        "label": "page-12",
+        "url": "http://127.0.0.1:50655/redirect-internal",
+        "log_type": "network"
+      }
+    }
+  ],
+  "limitations": [
+    "All findings are SUSPECTED defects from browser observations; none are validated (AIBV is a later phase).",
+    "Only same-origin pages are explored; external links are counted but not visited.",
+    "Non-GET requests are blocked during exploration; forms/buttons that look destructive are never used.",
+    "Screenshots mask password/hidden inputs, but visual content cannot be redacted pixel-by-pixel.",
+    "DNS rebinding between the guard check and Chromium's own lookup is narrowed, not eliminated; use network isolation in production."
+  ],
+  "_duration_seconds": 18.1,
+  "_server_hits": {
+    "GET /": 1,
+    "GET /static/site.css": 11,
+    "GET /about": 1,
+    "GET /products": 1,
+    "GET /img/logo.svg": 1,
+    "GET /api/items": 1,
+    "GET /missing-page": 1,
+    "GET /server-error": 1,
+    "GET /js-error": 1,
+    "GET /missing-resources": 1,
+    "GET /static/missing.css": 1,
+    "GET /img/missing-banner.png": 1,
+    "GET /js/missing.js": 1,
+    "GET /api-fail": 1,
+    "GET /api/live": 1,
+    "GET /network-fail": 1,
+    "GET /api/reset": 1,
+    "GET /console-error": 1,
+    "GET /click-bugs": 1,
+    "GET /api/profile": 1,
+    "GET /redirect-internal": 1
+  }
+}

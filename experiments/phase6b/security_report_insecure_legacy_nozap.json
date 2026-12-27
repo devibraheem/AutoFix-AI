@@ -1,0 +1,198 @@
+{
+  "scan_id": "004dc7a6-a98e-413f-8017-e8403d9564dd",
+  "agent": "a3_security",
+  "mode": "passive",
+  "started_at": "2026-12-04T12:09:18.763385+00:00",
+  "target_url": "https://127.0.0.1:61634/",
+  "status": "completed",
+  "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage.",
+  "limitations": [
+    "Passive only: no active scanning, fuzzing, exploit automation, brute force or form submission is performed or reachable (ZAP's active scan/spider/fuzzer APIs are blocked).",
+    "Unauthenticated, anonymous view only: pages behind login, role-specific behaviour and API endpoints that are not linked from crawled pages are not assessed.",
+    "Coverage depends on the pages fetched (page/request/time caps apply); a weakness on an unfetched page is not reported.",
+    "Passive rules can miss issues that need attack traffic (injection, XSS, access-control flaws, ...). An empty result is NOT a statement that the site is secure.",
+    "Version-banner and library alerts (ZAP 20020, 10003) compare banners with a database; back-ported fixes and unused code make them potentially wrong. They are never classified as confirmed.",
+    "Confirmation re-observes configuration with A3's own GETs; it does not demonstrate exploitation. Severity is the scanner's rating (or A3's catalog default), not a risk assessment of this business.",
+    "TLS legacy-protocol acceptance is probed with a handshake from this machine's TLS stack; if the stack cannot offer TLS 1.0/1.1 the result is inconclusive and nothing is reported.",
+    "ZAP is configured with its bundled passive rules (version recorded in the report); rules shipped in later ZAP versions are not covered. Android/APK analysis (MobSF) is not integrated until Phase 7."
+  ],
+  "authorization": {
+    "basis": "documented_authorization",
+    "target_origin": "https://127.0.0.1:61634",
+    "dev_local_target": true,
+    "reference": "BENCHMARK-insecure",
+    "authorized_by": "benchmark owner (local test app)",
+    "ownership_verified": false,
+    "note": "documented authorization is recorded, not verified; the operator allow-list is the technical control",
+    "scope_hosts": [
+      "127.0.0.1"
+    ],
+    "verified_at": "2026-12-04T12:09:18.767451+00:00"
+  },
+  "findings": [
+    {
+      "finding_id": "3dbe0320-a59b-4625-8118-14b1e820e5f1",
+      "scan_id": "004dc7a6-a98e-413f-8017-e8403d9564dd",
+      "title": "Deprecated TLS protocol version accepted",
+      "description": "Deprecated TLS protocol version accepted. Basis: RFC 8996: TLS 1.0 and 1.1 are deprecated.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "https://127.0.0.1:61634",
+      "evidence_ids": [
+        "11c86121-de65-46f7-85b8-004036b675e1"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of https://127.0.0.1:61634 (GET requests only)",
+          "Independent confirmation: reproduced by two independent TLS handshakes"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "handshake succeeded with TLSv1.1",
+        "environment": {
+          "security": {
+            "classification": "confirmed_issue",
+            "wtype": "transport.legacy_tls",
+            "rule": "RFC 8996: TLS 1.0 and 1.1 are deprecated",
+            "cwe": "CWE-327",
+            "scope": "site",
+            "severity_basis": "A3 catalog default",
+            "occurrences": 1,
+            "affected_urls": [
+              "https://127.0.0.1:61634"
+            ],
+            "source_counts": {
+              "a3_native": 1
+            },
+            "sources": [
+              {
+                "source": "a3_native",
+                "original_id": "N-TLS-LEGACY",
+                "name": "Deprecated TLS protocol version accepted",
+                "url": "https://127.0.0.1:61634",
+                "alert_ref": null,
+                "message_id": null,
+                "risk": null,
+                "confidence": null,
+                "cwe": "CWE-327",
+                "wasc": null,
+                "method": null,
+                "param": null,
+                "evidence": "handshake succeeded with TLSv1.1",
+                "other": "",
+                "solution": "",
+                "reference": "",
+                "wtype": "transport.legacy_tls",
+                "severity": "medium",
+                "score": 0.6
+              }
+            ],
+            "zap_original_alerts": [],
+            "confirmation": {
+              "status": "confirmed",
+              "note": "reproduced by two independent TLS handshakes",
+              "runs": []
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Deprecated TLS protocol version accepted. Basis: RFC 8996: TLS 1.0 and 1.1 are deprecated.",
+              "why_it_matters": "RFC 8996: TLS 1.0 and 1.1 are deprecated",
+              "caveats": ""
+            },
+            "remediation": [
+              "Disable TLS 1.0/1.1; support TLS 1.2 and 1.3."
+            ],
+            "scanner_solution": "",
+            "repair_candidate": false,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T12:09:19.144097Z"
+    }
+  ],
+  "summary": {
+    "findings": 1,
+    "confirmed_issue": 1,
+    "potential_weakness": 0,
+    "by_severity": {
+      "medium": 1
+    },
+    "duplicates_merged": 0,
+    "raw_zap_alerts": 0,
+    "false_positive_alerts_dropped": 0
+  },
+  "scanners": {
+    "zap": {
+      "status": "unavailable",
+      "reason": "OWASP ZAP is not installed (set ZAP_HOME or place ZAP under tools/zap; see docs/security-agent.md)",
+      "effect": "degraded run: only A3's native passive checks produced findings; no ZAP alerts"
+    },
+    "mobsf": {
+      "status": "unavailable",
+      "reason": "MobSF/APK analysis is not integrated yet: it is planned for Phase 7 (this phase only defines the adapter interface)"
+    }
+  },
+  "coverage": {
+    "pages_fetched": 0,
+    "requests_made": 1,
+    "confirmation_requests": 0,
+    "stop_reason": "completed",
+    "scope": [
+      "127.0.0.1:61634"
+    ],
+    "urls": [],
+    "skipped_urls": [
+      {
+        "url": "https://127.0.0.1:61634/",
+        "reason": "request failed: ConnectError"
+      }
+    ],
+    "skipped_checks": [],
+    "blocked_requests": [],
+    "transport": {
+      "host": "127.0.0.1",
+      "port": 61634,
+      "modern_handshake": "failed: SSLError",
+      "legacy_tls": {
+        "accepted": true,
+        "version": "TLSv1.1"
+      },
+      "version": "TLSv1.1",
+      "cipher": "ECDHE-RSA-AES256-SHA",
+      "not_before": "2026-12-03T12:09:18+00:00",
+      "not_after": "2027-03-04T12:09:18+00:00",
+      "days_left": 89,
+      "expired": false,
+      "san": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "self_signed": true,
+      "subject": "CN=localhost",
+      "issuer": "CN=localhost",
+      "verify": {
+        "ok": null,
+        "note": "no modern-protocol handshake: trust verification not performed"
+      }
+    },
+    "informational_alerts": [],
+    "unmapped_alerts": [],
+    "raw_alerts_evidence_id": null,
+    "confirmation_evidence_id": "11c86121-de65-46f7-85b8-004036b675e1",
+    "seconds": 0.4
+  },
+  "explanation": {
+    "requested": false,
+    "status": "not_requested",
+    "rejected": [],
+    "items_explained_by_llm": 0
+  },
+  "finished_at": "2026-12-04T12:09:19.145005+00:00",
+  "benchmark_server_saw_methods": []
+}

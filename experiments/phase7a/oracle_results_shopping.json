@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-05T03:55:32.499Z",
+  "node": "v24.16.0",
+  "results": [
+    {
+      "app": "shopping",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 14.3,
+      "total": 13,
+      "passed": 13,
+      "failed": []
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F01] a line total is price x quantity and the cart total follows",
+          "tag": "SHOP-F01",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"$90.00\"\nReceived: \"$45.00\"\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:29:40)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.6,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F02] removing an item removes exactly that item",
+          "tag": "SHOP-F02",
+          "message": "Error: Couldn't find a navigation context. Have you wrapped your app with 'NavigationContainer'? See https://reactnavigation.org/docs/getting-started for setup instructions.\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:53:50)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (D:\\AutoFix\\AutoFix-AI\\ben"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.3,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F03] checkout is disabled and unreachable with an empty cart",
+          "tag": "SHOP-F03",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:61:83)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F04",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F04] the same discount code cannot be stacked",
+          "tag": "SHOP-F04",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Total: $40.50\"\nReceived: \"Total: $31.50\"\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:94:32)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F05",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 13.7,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F05] the cart is empty after an order has been placed",
+          "tag": "SHOP-F05",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:136:48)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-N01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.6,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-N01] \"Go to cart\" on the product screen opens the cart",
+          "tag": "SHOP-N01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:102:55)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-P01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 70.7,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-P01] the catalogue screen mounts quickly (< 400 ms after a warm-up render)",
+          "tag": "SHOP-P01",
+          "message": "Error: expect(received).toBeLessThan(expected)\n\nExpected: < 400\nReceived:   7692\n    at Object.toBeLessThan (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:144:16)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    }
+  ]
+}

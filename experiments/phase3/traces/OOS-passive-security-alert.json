@@ -1,0 +1,276 @@
+{
+  "case": "OOS-passive-security-alert",
+  "group": "out_of_scope",
+  "finding": {
+    "finding_id": "injected-OOS-passive-security-alert",
+    "scan_id": "dfa510c7-d3a0-4f17-a7a3-a00e422a76fd",
+    "title": "[injected] OOS-passive-security-alert",
+    "description": "",
+    "category": "security",
+    "source_agent": "a3_security",
+    "severity": "medium",
+    "confidence": 0.5,
+    "affected_resource": "http://127.0.0.1:53358/",
+    "evidence_ids": [],
+    "reproduction": {
+      "steps": [],
+      "expected": null,
+      "actual": null,
+      "environment": {
+        "kind": "security"
+      }
+    },
+    "validation_status": "unvalidated",
+    "repair_eligible": false,
+    "created_at": "2026-12-05T14:09:19.315293Z"
+  },
+  "results": {
+    "exhaustive": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "exhaustive",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "UX recommendations and passive security alerts are never auto-classified as confirmed functional bugs"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "out_of_scope_category",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 20,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "exhaustive"
+      }
+    },
+    "aibv": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "aibv",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "UX recommendations and passive security alerts are never auto-classified as confirmed functional bugs"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "out_of_scope_category",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": true,
+        "strategy": "aibv"
+      }
+    },
+    "aibv_no_confirmation": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "aibv",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "UX recommendations and passive security alerts are never auto-classified as confirmed functional bugs"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "out_of_scope_category",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "aibv"
+      }
+    },
+    "aibv_possible_gain": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "aibv_possible_gain",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "UX recommendations and passive security alerts are never auto-classified as confirmed functional bugs"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "out_of_scope_category",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "possible",
+        "require_confirmation": true,
+        "strategy": "aibv_possible_gain"
+      }
+    },
+    "fixed_order": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "fixed_order",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "UX recommendations and passive security alerts are never auto-classified as confirmed functional bugs"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "out_of_scope_category",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "fixed_order"
+      }
+    },
+    "random(seed=0)": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "random",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "UX recommendations and passive security alerts are never auto-classified as confirmed functional bugs"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "out_of_scope_category",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "random(seed=1)": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "random",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "UX recommendations and passive security alerts are never auto-classified as confirmed functional bugs"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "out_of_scope_category",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "random(seed=2)": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "random",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "UX recommendations and passive security alerts are never auto-classified as confirmed functional bugs"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "out_of_scope_category",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "replay_only": {
+      "finding_id": "injected-OOS-passive-security-alert",
+      "strategy": "replay_only",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "replay not applicable"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "replay_not_applicable",
+      "assumptions": [],
+      "trace": [],
+      "tests_executed": 0,
+      "total_cost": 0.0,
+      "total_seconds": 0.0,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "n/a",
+      "config": {
+        "strategy": "replay_only"
+      }
+    }
+  }
+}

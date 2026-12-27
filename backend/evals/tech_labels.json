@@ -1,0 +1,26 @@
+{
+  "_how_labels_were_chosen": "Only sites whose own public documentation or footer states what they are built with. Labels are written BEFORE running the detector and use the detector's names. A site is left out when I am not sure of its stack. Third-party extras (fonts, analytics) are not labelled, so extra detections are reviewed by hand, not counted as errors automatically.",
+  "sites": {
+    "https://wordpress.org/": ["WordPress"],
+    "https://nextjs.org/": ["Next.js"],
+    "https://react.dev/": ["Next.js"],
+    "https://tailwindcss.com/": ["Next.js", "Tailwind CSS"],
+    "https://getbootstrap.com/": ["Bootstrap"],
+    "https://jquery.com/": ["WordPress", "jQuery"],
+    "https://www.drupal.org/": ["Drupal"],
+    "https://www.joomla.org/": ["Joomla"],
+    "https://www.gatsbyjs.com/": ["Gatsby"],
+    "https://nuxt.com/": ["Nuxt"],
+    "https://angular.dev/": ["Angular"],
+    "https://svelte.dev/": ["Svelte"],
+    "https://gohugo.io/": ["Hugo"],
+    "https://jekyllrb.com/": ["Jekyll"],
+    "https://docusaurus.io/": ["Docusaurus"],
+    "https://astro.build/": ["Astro"],
+    "https://nginx.org/": ["nginx"],
+    "https://www.cloudflare.com/": ["Cloudflare"],
+    "https://vuejs.org/": ["Vue.js"],
+    "https://www.python.org/": ["Django"],
+    "https://www.php.net/": ["PHP"]
+  }
+}

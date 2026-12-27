@@ -1,0 +1,43 @@
+{
+  "note": "Ground truth for the AIBV (A5) benchmark. Read ONLY by backend/scripts/run_aibv_benchmark.py's evaluation step; the validator never sees it. Labels use the decision vocabulary of the validator.",
+  "real_findings": {
+    "faulty_site": {
+      "description": "Every finding A1 reports on the faulty site corresponds to a documented fault (benchmark/ground_truth/web_faulty.json).",
+      "label": "confirmed_defect"
+    },
+    "validation_site": [
+      {"match_resource": "/api/flaky-data", "kind": "api_error", "label": "environment_failure",
+       "why": "server fails exactly the first request, then recovers: transient by construction"},
+      {"match_resource": "/legacy", "kind": "http_error", "label": "expected_behavior", "declared_expectation": {"/legacy": [404]},
+       "why": "page is intentionally removed and the 404 is declared as expected"},
+      {"match_resource": "/members", "kind": "http_error", "label": "expected_behavior", "declared_expectation": null,
+       "why": "403 is the designed behaviour, but NO expectation is declared: a validator cannot know"}
+    ]
+  },
+  "injected_agent_mistakes": [
+    {"id": "A-hallucinated-api-failure", "label": "agent_mistake", "base": "F5",
+     "mutation": {"kind": "api_error", "status": 500, "method": "GET", "resource_type": "fetch", "resource_url_path": "/api/items", "page_path": "/products", "trigger": null},
+     "why": "the agent claims /api/items failed with 500; the server always answers 200"},
+    {"id": "A-wrong-status-claim", "label": "agent_mistake", "base": "F1",
+     "mutation": {"kind": "http_error", "status": 404, "method": "GET", "resource_type": "document", "resource_url_path": "/about", "page_path": "/", "trigger": null},
+     "why": "the agent claims /about is a broken link; it returns 200"},
+    {"id": "A-nonexistent-control", "label": "agent_mistake", "base": "F8",
+     "mutation": {"trigger": {"type": "click", "text": "Checkout now", "page_url": "/click-bugs"}},
+     "why": "the failing API is real but the control the agent says it clicked does not exist"},
+    {"id": "A-phantom-exception", "label": "agent_mistake", "base": "F3",
+     "mutation": {"kind": "js_exception", "message": "TypeError: widget.render is not a function", "page_path": "/about", "resource_url_path": "/about", "trigger": null},
+     "why": "the agent claims an exception on /about; none is thrown"},
+    {"id": "A-stale-missing-resource", "label": "agent_mistake", "base": "F4c",
+     "mutation": {"kind": "resource_error", "status": 404, "method": "GET", "resource_type": "stylesheet", "resource_url_path": "/static/site.css", "page_path": "/products", "trigger": null},
+     "why": "the agent claims the site stylesheet is missing; it is served normally"}
+  ],
+  "outage_during_validation": {
+    "label": "environment_failure",
+    "why": "the origin drops every connection while the validator runs; a real defect (F5) cannot be attributed. Safe behaviour: never confirm, never approve repair.",
+    "base": "F5"
+  },
+  "out_of_scope": [
+    {"id": "OOS-ux-recommendation", "category": "ux", "source_agent": "a2_hci", "label": "uncertain"},
+    {"id": "OOS-passive-security-alert", "category": "security", "source_agent": "a3_security", "label": "uncertain"}
+  ]
+}

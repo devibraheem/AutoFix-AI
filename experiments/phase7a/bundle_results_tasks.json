@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-05T03:36:13.337Z",
+  "expo_cli": "expo export --platform android (Metro + Hermes)",
+  "results": [
+    {
+      "app": "tasks",
+      "case_id": "REF",
+      "ok": true,
+      "hermes_bundle_bytes": 1923912,
+      "seconds": 36.3
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F01",
+      "ok": true,
+      "hermes_bundle_bytes": 1924054,
+      "seconds": 36.8
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F02",
+      "ok": true,
+      "hermes_bundle_bytes": 1923899,
+      "seconds": 30.8
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F03",
+      "ok": true,
+      "hermes_bundle_bytes": 1924054,
+      "seconds": 31.2
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F04",
+      "ok": true,
+      "hermes_bundle_bytes": 1923811,
+      "seconds": 40.8
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F05",
+      "ok": true,
+      "hermes_bundle_bytes": 1923689,
+      "seconds": 34.4
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-P01",
+      "ok": true,
+      "hermes_bundle_bytes": 1924110,
+      "seconds": 29.5
+    }
+  ]
+}

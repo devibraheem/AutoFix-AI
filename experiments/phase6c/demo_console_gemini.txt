@@ -1,0 +1,27 @@
+
+=== slow_mobile: status=completed runs_ok=2 failed=0 unavailable=[]
+  LCP   median=30491.4741 runs=[30503.2275, 30479.7208] cv=0.0005 stable
+  CLS   median=0.1993     runs=[0.1993, 0.1993] cv=0.0 stable
+  TBT   median=1755.5     runs=[1749.0, 1762.0] cv=0.0052 stable
+  FCP   median=3648.0896  runs=[3621.291, 3674.8883] cv=0.0104 stable
+  TTFB  median=704.5      runs=[706.0, 703.0] cv=0.003 stable
+  transfer: 8843545.0 requests: 19.0 cpu benchmark: [2131.5, 2120.0]
+  measured_defect          high    conf=0.7  LCP 30.49 s is in the 'poor' band (good <= 2.50 s, poor > 4.00 s)
+  measured_defect          high    conf=0.7  TBT 1.76 s is in the 'poor' band (good <= 200 ms, poor > 600 ms)
+  measured_defect          high    conf=0.7  TTI 32.14 s is in the 'poor' band (good <= 3.80 s, poor > 7.30 s)
+  measured_defect          medium  conf=0.7  FCP 3.65 s is in the 'poor' band (good <= 1.80 s, poor > 3.00 s)
+  optimization_opportunity medium  conf=0.7  Images are larger than needed (est. 10.05 s / 1996 KiB)
+  optimization_opportunity medium  conf=0.7  Long main-thread tasks block interaction (est. 1.75 s)
+  measured_defect          medium  conf=0.6  Page transfers 8.8 MB over 19 requests (A4 convention: > 1.6 MB is heavy)
+  optimization_opportunity medium  conf=0.7  Render-blocking resources delay the first paint (est. 2.62 s)
+  optimization_opportunity medium  conf=0.7  Static resources are not cached efficiently (est. 12.45 s / 8585 KiB)
+  optimization_opportunity medium  conf=0.7  Unused JavaScript is downloaded (est. 1.36 s / 249 KiB)
+  measured_defect          low     conf=0.7  CLS 0.199 is in the 'needs improvement' band (good <= 0.100, poor > 0.250)
+  optimization_opportunity low     conf=0.7  JavaScript is not minified (est. 750 ms / 107 KiB)
+  optimization_opportunity low     conf=0.7  Main document is slow or uncompressed (est. 600 ms / 34 KiB)
+  optimization_opportunity low     conf=0.7  Slow server response for the main document (est. 604 ms)
+  optimization_opportunity low     conf=0.7  Unused CSS is downloaded (est. 610 ms / 121 KiB)
+  optimization_opportunity info    conf=0.7  CSS is not minified (est. 150 ms / 27 KiB)
+  optimization_opportunity info    conf=0.7  Images without width and height cause layout shifts
+  optimization_opportunity info    conf=0.7  The LCP resource is discovered late
+evaluation: {"profile": "slow", "status": "completed", "successful_runs": 2, "note": "same-author benchmark: not a measure of general accuracy", "expected": 17, "expected_found_with_class": ["perf.metric.cls", "perf.metric.fcp", "perf.metric.lcp", "perf.metric.tbt", "perf.metric.tti", "perf.opp.caching", "perf.opp.document_latency", "perf.opp.image_delivery", "perf.opp.long_tasks", "perf.opp.render_blocking", "perf.opp.server_response", "perf.opp.unminified_css", "perf.opp.unminified_js", "perf.opp.unsized_images", "perf.opp.unused_css", "perf.opp.unused_js", "perf.resource.heavy_payload"], "expected_missing_or_other_class": [], "unexpected_reported": [], "tolerated_reported": ["perf.opp.lcp_discovery"]}

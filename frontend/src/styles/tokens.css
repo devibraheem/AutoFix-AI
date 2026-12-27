@@ -1,0 +1,49 @@
+:root {
+  --navy-900: #0f2a44;
+  --navy-800: #12304d;
+  --navy-700: #1b4469;
+  --navy-100: #e3ebf3;
+  --navy-50: #eef3f8;
+
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --border: #d9dee6;
+  --border-strong: #b9c2cf;
+  --text: #16202c;
+  --text-muted: #545f6d;
+
+  --ok-bg: #e4f4ea;
+  --ok-fg: #14612f;
+  --warn-bg: #fdf1d8;
+  --warn-fg: #7a4b00;
+  --bad-bg: #fde6e6;
+  --bad-fg: #9b1c1c;
+  --info-bg: #e3ebf3;
+  --info-fg: #12304d;
+  --neutral-bg: #e9ecf1;
+  --neutral-fg: #3c4654;
+
+  --focus: #1a6fd1;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 2px rgba(15, 42, 68, 0.06), 0 4px 12px rgba(15, 42, 68, 0.05);
+
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 40px;
+
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --sidebar-w: 248px;
+}
+
+/* Soft orange: used for primary action buttons only (dark navy text on it keeps contrast above 7:1). */
+:root {
+  --orange-300: #f7c79d;
+  --orange-400: #f0a868;
+  --orange-500: #e99a56;
+  --orange-600: #dd8b45;
+  --orange-50: #fdf3ea;
+}

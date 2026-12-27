@@ -1,0 +1,8 @@
+{
+  "name": "bench-express-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutoFix repair benchmark: Express app serving a static page with two seeded UI defects (mobile overflow, low contrast).",
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "dependencies": { "express": "4.21.2" }
+}

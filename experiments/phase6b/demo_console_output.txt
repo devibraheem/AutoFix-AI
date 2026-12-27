@@ -1,0 +1,101 @@
+
+=== insecure: status=completed zap=ok 2.17.1
+summary: {"findings": 24, "confirmed_issue": 18, "potential_weakness": 6, "by_severity": {"high": 2, "medium": 8, "low": 11, "info": 3}, "duplicates_merged": 96, "raw_zap_alerts": 64, "false_positive_alerts_dropped": 0}
+  potential_weakness  high    conf=0.3  Software version banner matches known-vulnerable versions [Apache HTTP occ=1
+  potential_weakness  high    conf=0.3  Software version banner matches known-vulnerable versions [PHP Version occ=1
+  confirmed_issue     medium  conf=0.9  Permissive cross-origin (CORS) configuration                           occ=2
+  confirmed_issue     medium  conf=0.9  Content-Security-Policy header not set                                 occ=12
+  confirmed_issue     medium  conf=0.9  Clickjacking protection header not set                                 occ=10
+  potential_weakness  medium  conf=0.3  Form without a visible anti-CSRF token                                 occ=1
+  confirmed_issue     medium  conf=0.9  External script/style without Subresource Integrity                    occ=1
+  confirmed_issue     medium  conf=0.9  Directory listing enabled                                              occ=1
+  potential_weakness  medium  conf=0.3  Application error / stack trace disclosed                              occ=1
+  potential_weakness  medium  conf=0.5  JavaScript library with known vulnerabilities                          occ=1
+  confirmed_issue     low     conf=0.9  Cookie without HttpOnly flag (cookie 'prefs')                          occ=6
+  confirmed_issue     low     conf=0.9  Cookie without HttpOnly flag (cookie 'session')                        occ=6
+  confirmed_issue     low     conf=0.9  Cookie without SameSite attribute (cookie 'prefs')                     occ=6
+  confirmed_issue     low     conf=0.9  Cookie without SameSite attribute (cookie 'session')                   occ=6
+  confirmed_issue     low     conf=0.9  Server header discloses version information                            occ=18
+  confirmed_issue     low     conf=0.9  X-Powered-By header discloses technology                               occ=18
+  confirmed_issue     low     conf=0.9  Referrer-Policy header not set                                         occ=5
+  confirmed_issue     low     conf=0.9  X-Content-Type-Options header not set                                  occ=12
+  confirmed_issue     low     conf=0.9  Script loaded from another domain                                      occ=1
+  confirmed_issue     low     conf=0.9  Application error / stack trace disclosed                              occ=1
+  confirmed_issue     low     conf=0.9  Private IP address disclosed                                           occ=1
+  confirmed_issue     info    conf=0.9  Cookie scoped to a broad domain (cookie 'prefs')                       occ=3
+  confirmed_issue     info    conf=0.9  Permissions-Policy header not set                                      occ=5
+  potential_weakness  info    conf=0.5  Suspicious comment in page source                                      occ=1
+evaluation: {"profile": "insecure", "tls": null, "status": "completed", "scanner": "ok", "note": "same-author benchmark: not a measure of general accuracy", "expected_confirmed": 18, "expected_confirmed_found": 18, "expected_confirmed_missing": [], "unexpected_confirmed": [], "expected_potential": 4, "expected_potential_found": 4, "expected_potential_missing": [], "extra_potential_leads": []}
+
+=== secure: status=completed zap=ok 2.17.1
+summary: {"findings": 2, "confirmed_issue": 0, "potential_weakness": 2, "by_severity": {"medium": 1, "low": 1}, "duplicates_merged": 0, "raw_zap_alerts": 5, "false_positive_alerts_dropped": 0}
+  potential_weakness  medium  conf=0.3  Form without a visible anti-CSRF token                                 occ=1
+  potential_weakness  low     conf=0.3  Application error / stack trace disclosed                              occ=1
+evaluation: {"profile": "secure", "tls": null, "status": "completed", "scanner": "ok", "note": "same-author benchmark: not a measure of general accuracy", "confirmed_issues_reported": [], "potential_leads": [["html.csrf_token_absent", ""], ["info.error_disclosure", ""]], "potential_leads_not_tolerated": []}
+
+=== insecure_selfsigned: status=completed zap=ok 2.17.1
+summary: {"findings": 29, "confirmed_issue": 23, "potential_weakness": 6, "by_severity": {"high": 3, "medium": 9, "low": 14, "info": 3}, "duplicates_merged": 119, "raw_zap_alerts": 86, "false_positive_alerts_dropped": 0}
+  potential_weakness  high    conf=0.3  Software version banner matches known-vulnerable versions [PHP Version occ=1
+  potential_weakness  high    conf=0.3  Software version banner matches known-vulnerable versions [Apache HTTP occ=1
+  confirmed_issue     high    conf=0.9  TLS certificate not trusted by the system store                        occ=1
+  confirmed_issue     medium  conf=0.9  Permissive cross-origin (CORS) configuration                           occ=2
+  confirmed_issue     medium  conf=0.9  Content-Security-Policy header not set                                 occ=12
+  confirmed_issue     medium  conf=0.9  Clickjacking protection header not set                                 occ=10
+  potential_weakness  medium  conf=0.3  Form without a visible anti-CSRF token                                 occ=1
+  confirmed_issue     medium  conf=0.9  HTTPS page loads HTTP resources                                        occ=1
+  confirmed_issue     medium  conf=0.9  External script/style without Subresource Integrity                    occ=1
+  confirmed_issue     medium  conf=0.9  Directory listing enabled                                              occ=1
+  potential_weakness  medium  conf=0.3  Application error / stack trace disclosed                              occ=1
+  potential_weakness  medium  conf=0.5  JavaScript library with known vulnerabilities                          occ=1
+  confirmed_issue     low     conf=0.9  Cookie without HttpOnly flag (cookie 'prefs')                          occ=6
+  confirmed_issue     low     conf=0.9  Cookie without HttpOnly flag (cookie 'session')                        occ=6
+  confirmed_issue     low     conf=0.9  Cookie without SameSite attribute (cookie 'prefs')                     occ=6
+  confirmed_issue     low     conf=0.9  Cookie without SameSite attribute (cookie 'session')                   occ=6
+  confirmed_issue     low     conf=0.9  Cookie without Secure flag (cookie 'prefs')                            occ=6
+  confirmed_issue     low     conf=0.9  Cookie without Secure flag (cookie 'session')                          occ=6
+  confirmed_issue     low     conf=0.9  Server header discloses version information                            occ=18
+  confirmed_issue     low     conf=0.9  X-Powered-By header discloses technology                               occ=18
+  confirmed_issue     low     conf=0.9  Strict-Transport-Security header not set                               occ=14
+  confirmed_issue     low     conf=0.9  Referrer-Policy header not set                                         occ=5
+  confirmed_issue     low     conf=0.9  X-Content-Type-Options header not set                                  occ=12
+  confirmed_issue     low     conf=0.9  Script loaded from another domain                                      occ=1
+  confirmed_issue     low     conf=0.9  Application error / stack trace disclosed                              occ=1
+  confirmed_issue     low     conf=0.9  Private IP address disclosed                                           occ=1
+  confirmed_issue     info    conf=0.9  Cookie scoped to a broad domain (cookie 'prefs')                       occ=3
+  confirmed_issue     info    conf=0.9  Permissions-Policy header not set                                      occ=5
+  potential_weakness  info    conf=0.5  Suspicious comment in page source                                      occ=1
+evaluation: {"profile": "insecure", "tls": "selfsigned", "status": "completed", "scanner": "ok", "note": "same-author benchmark: not a measure of general accuracy", "expected_confirmed_found": ["transport.cert_untrusted"], "expected_confirmed_missing": [], "expected_absent_but_reported": []}
+
+=== insecure_expired_nozap: status=completed zap=unavailable 
+summary: {"findings": 18, "confirmed_issue": 18, "potential_weakness": 0, "by_severity": {"high": 2, "medium": 3, "low": 11, "info": 2}, "duplicates_merged": 54, "raw_zap_alerts": 0, "false_positive_alerts_dropped": 0}
+  confirmed_issue     high    conf=0.9  TLS certificate expired                                                occ=1
+  confirmed_issue     high    conf=0.9  TLS certificate not trusted by the system store                        occ=1
+  confirmed_issue     medium  conf=0.9  Permissive cross-origin (CORS) configuration                           occ=1
+  confirmed_issue     medium  conf=0.9  Content-Security-Policy header not set                                 occ=5
+  confirmed_issue     medium  conf=0.9  Clickjacking protection header not set                                 occ=5
+  confirmed_issue     low     conf=0.9  Cookie without HttpOnly flag (cookie 'prefs')                          occ=3
+  confirmed_issue     low     conf=0.9  Cookie without HttpOnly flag (cookie 'session')                        occ=3
+  confirmed_issue     low     conf=0.9  Cookie without SameSite attribute (cookie 'prefs')                     occ=3
+  confirmed_issue     low     conf=0.9  Cookie without SameSite attribute (cookie 'session')                   occ=3
+  confirmed_issue     low     conf=0.9  Cookie without Secure flag (cookie 'prefs')                            occ=3
+  confirmed_issue     low     conf=0.9  Cookie without Secure flag (cookie 'session')                          occ=3
+  confirmed_issue     low     conf=0.9  Server header discloses version information                            occ=9
+  confirmed_issue     low     conf=0.9  X-Powered-By header discloses technology                               occ=9
+  confirmed_issue     low     conf=0.9  Strict-Transport-Security header not set                               occ=5
+  confirmed_issue     low     conf=0.9  Referrer-Policy header not set                                         occ=5
+  confirmed_issue     low     conf=0.9  X-Content-Type-Options header not set                                  occ=5
+  confirmed_issue     info    conf=0.9  Cookie scoped to a broad domain (cookie 'prefs')                       occ=3
+  confirmed_issue     info    conf=0.9  Permissions-Policy header not set                                      occ=5
+evaluation: {"profile": "insecure", "tls": "expired", "status": "completed", "scanner": "unavailable", "note": "same-author benchmark: not a measure of general accuracy", "expected_confirmed_found": ["transport.cert_expired"], "expected_confirmed_missing": [], "expected_absent_but_reported": []}
+
+=== insecure_legacy_nozap: status=completed zap=unavailable 
+summary: {"findings": 1, "confirmed_issue": 1, "potential_weakness": 0, "by_severity": {"medium": 1}, "duplicates_merged": 0, "raw_zap_alerts": 0, "false_positive_alerts_dropped": 0}
+  confirmed_issue     medium  conf=0.9  Deprecated TLS protocol version accepted                               occ=1
+evaluation: {"profile": "insecure", "tls": "legacy", "status": "completed", "scanner": "unavailable", "note": "same-author benchmark: not a measure of general accuracy", "expected_confirmed_found": ["transport.legacy_tls"], "expected_confirmed_missing": [], "expected_absent_but_reported": []}
+Gemini explanation: BLOCKED - GEMINI_API_KEY / LLM_PROVIDER=gemini not configured; running without it.
+
+=== secure: status=completed zap=ok 2.17.1
+summary: {"findings": 2, "confirmed_issue": 0, "potential_weakness": 2, "by_severity": {"medium": 1, "low": 1}, "duplicates_merged": 0, "raw_zap_alerts": 5, "false_positive_alerts_dropped": 0}
+  potential_weakness  medium  conf=0.3  Form without a visible anti-CSRF token                                 occ=1
+  potential_weakness  low     conf=0.3  Application error / stack trace disclosed                              occ=1
+evaluation: {"profile": "secure", "tls": null, "status": "completed", "scanner": "ok", "note": "same-author benchmark: not a measure of general accuracy", "confirmed_issues_reported": [], "potential_leads": [["html.csrf_token_absent", ""], ["info.error_disclosure", ""]], "potential_leads_not_tolerated": []}

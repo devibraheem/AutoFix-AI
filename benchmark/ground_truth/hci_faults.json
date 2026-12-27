@@ -1,0 +1,42 @@
+{
+  "note": "Ground truth for benchmark/hci/server.py. Seeded by construction (the page source defines each fault). The agent never reads this file; only tests/evaluation scripts do.",
+  "pages": {
+    "/good": {
+      "expected_measurable_defects": [],
+      "legitimate_constructs_present": [
+        "role=tooltip overlapping text", "notification badge (child of button)", "fixed cookie banner over footer", "sticky header",
+        "text-overflow: ellipsis title", "-webkit-line-clamp paragraph", "overflow-x:auto table container", "text over hero image/solid background",
+        "hamburger menu with aria-expanded at <=700px", "44px touch targets", "visible :focus-visible outlines"
+      ]
+    },
+    "/good?modal=1": {"expected_measurable_defects": [], "legitimate_constructs_present": ["open role=dialog aria-modal overlay covering the page"]},
+    "/faulty": {
+      "expected_measurable_defects": [
+        {"id": "H1", "check_id": "layout.horizontal_scroll", "viewports": ["tablet", "mobile"], "not_in": ["desktop"], "cause": "no viewport meta + 1100px fixed wrapper"},
+        {"id": "C1", "check_id": "layout.clipped_content", "selector_contains": "clipbox"},
+        {"id": "O1", "check_id": "layout.overlap", "selector_contains": "promo", "also": "b1/b2 negative margin buttons"},
+        {"id": "X1", "check_id": "layout.occluded_interactive", "selector_contains": "ghost"},
+        {"id": "K1", "check_id": "color.contrast", "selector_contains": "muted", "ratio": 2.32},
+        {"id": "K2", "check_id": "color.contrast", "selector_contains": "warn", "ratio": 2.14},
+        {"id": "T1", "check_id": "interaction.touch_target", "viewports": ["mobile"], "selector_any": ["x1", "nf-link", "iconlink"]},
+        {"id": "F1", "check_id": "feedback.focus_not_visible", "viewports": ["desktop"], "selector_contains": "nofocus"},
+        {"id": "L1", "check_id": "prevention.unlabeled_input", "selector_contains": "email"},
+        {"id": "N1", "check_id": "nav.empty_control_name", "selector_contains": "iconlink"}
+      ],
+      "expected_uncertain": [{"check_id": "color.contrast", "why": "text over a gradient is not measurable"}],
+      "expected_heuristic": [{"check_id": "typography.small_text", "selector_contains": "tiny"}]
+    },
+    "/responsive": {
+      "expected_measurable_defects": [
+        {"id": "R1", "check_id": "layout.horizontal_scroll", "viewports": ["mobile"], "not_in": ["desktop", "tablet"]},
+        {"id": "R2", "check_id": "responsive.nav_unreachable", "viewports": ["mobile"], "not_in": ["desktop", "tablet"]}
+      ]
+    },
+    "/inconsistent": {
+      "expected_measurable_defects": [],
+      "expected_heuristic": [{"check_id": "consistency.component_variants"}, {"check_id": "typography.font_families"}, {"check_id": "hierarchy.heading_structure"}]
+    },
+    "/forms": {"expected_measurable_defects": [{"id": "FM1", "check_id": "prevention.unlabeled_input", "count": 3}]}
+  },
+  "must_only_issue_safe_requests": true
+}

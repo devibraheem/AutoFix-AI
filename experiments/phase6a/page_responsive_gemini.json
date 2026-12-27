@@ -1,0 +1,677 @@
+{
+  "scan_id": "57b2ff5a-97c7-4573-9bbc-a740c5e367b9",
+  "agent": "a2_hci",
+  "started_at": "2026-12-04T17:08:46.908257+00:00",
+  "target_url": "http://127.0.0.1:60025/responsive",
+  "status": "completed",
+  "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+  "limitations": [
+    "Measurable defects are deterministic measurements against cited rules (mostly WCAG 2.x). They are not usability-test results.",
+    "Heuristic recommendations are expert-style opinions from rules or a vision model. They are NOT human usability results and say nothing about measured user satisfaction or cognitive load.",
+    "A2 does not click, type or submit: error states, feedback after actions and flows behind interaction are not evaluated.",
+    "Only the first controls reached with Tab (desktop) are focus-tested; only controls in the initial viewport are hit-tested for occlusion.",
+    "Text over images/gradients cannot be contrast-measured and is reported as uncertain.",
+    "Three fixed viewports (1280x800, 820x1180, 390x844) with Chromium only; real devices/browsers can differ.",
+    "The vision assessment has not been compared against independent human review in this phase (worksheet provided)."
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "mobile": false
+    },
+    "tablet": {
+      "width": 820,
+      "height": 1180,
+      "mobile": true
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    }
+  },
+  "blocked_requests": [],
+  "requests_made": 3,
+  "finished_at": "2026-12-04T17:09:00.265860+00:00",
+  "seconds": 13.36,
+  "pages": [
+    {
+      "url": "http://127.0.0.1:60025/responsive",
+      "title": "Responsive fault",
+      "viewports": {
+        "desktop": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "0f789b30-c06c-4cbb-b8b7-16306301e859",
+          "screenshot_full": "7f4f39a0-2416-40aa-839d-848105be49e6",
+          "reused_screenshot": false,
+          "snapshot": "f310a82f-eb19-4e0f-acd0-9e6cc51753f5",
+          "stable_defects": 0,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 4
+        },
+        "tablet": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "5068a213-7649-408f-ac7d-c41aa2ce793a",
+          "screenshot_full": null,
+          "reused_screenshot": false,
+          "snapshot": "60073742-a259-471f-a413-875431a93648",
+          "stable_defects": 0,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        },
+        "mobile": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "4ee882f4-98ad-4dd5-84b6-40a3bed1c3a7",
+          "screenshot_full": "8cbc1e83-1a41-4f7c-b4d2-1c570d9be66a",
+          "reused_screenshot": false,
+          "snapshot": "ba8efd49-12ff-4b27-9c5f-d23b40b305d9",
+          "stable_defects": 2,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "897cd1a8-f622-4a77-b0ba-f13baab235a3",
+      "scan_id": "57b2ff5a-97c7-4573-9bbc-a740c5e367b9",
+      "title": "[UI defect] Horizontal scrolling at mobile width",
+      "description": "The page is 716px wide in a 390px viewport, so users must scroll sideways. the layout viewport is 716px on a 390px device (viewport meta: 'width=device-width,initial-scale=1') Responsive layout failure: the page fits at desktop width but not at the listed smaller widths.\n\nViewports: mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/responsive",
+      "evidence_ids": [
+        "4ee882f4-98ad-4dd5-84b6-40a3bed1c3a7",
+        "ba8efd49-12ff-4b27-9c5f-d23b40b305d9"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/responsive in a 390x844 viewport"
+        ],
+        "expected": "document scrollWidth exceeds the viewport width by more than 2 px at a viewport where the page is meant to fit",
+        "actual": "{\"page_width\": 716, \"viewport_width\": 390, \"overflow_px\": 326, \"viewport_meta\": \"width=device-width,initial-scale=1\", \"layout_viewport_width\": 716}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "layout.horizontal_scroll",
+            "rule": "document scrollWidth exceeds the viewport width by more than 2 px at a viewport where the page is meant to fit",
+            "rule_source": "WCAG 1.4.10 Reflow (no 2-D scrolling at 320 CSS px for vertically scrolling content)",
+            "heuristics": [
+              {
+                "id": "N4",
+                "name": "Consistency and standards"
+              }
+            ],
+            "viewports": [
+              "mobile"
+            ],
+            "selector": "table#fixedtable.fixed",
+            "elements": [
+              {
+                "selector": "table#fixedtable.fixed",
+                "text": "",
+                "x": 16,
+                "y": 187,
+                "w": 700,
+                "h": 83,
+                "overflow_px": 326
+              },
+              {
+                "selector": "tbody",
+                "text": "",
+                "x": 16,
+                "y": 187,
+                "w": 699,
+                "h": 82,
+                "overflow_px": 326
+              },
+              {
+                "selector": "tr",
+                "text": "",
+                "x": 16,
+                "y": 187,
+                "w": 699,
+                "h": 41,
+                "overflow_px": 326
+              },
+              {
+                "selector": "tr",
+                "text": "",
+                "x": 16,
+                "y": 228,
+                "w": 699,
+                "h": 41,
+                "overflow_px": 326
+              },
+              {
+                "selector": "th",
+                "text": "Total",
+                "x": 580,
+                "y": 187,
+                "w": 136,
+                "h": 41,
+                "overflow_px": 326
+              },
+              {
+                "selector": "td",
+                "text": "45",
+                "x": 580,
+                "y": 228,
+                "w": 136,
+                "h": 41,
+                "overflow_px": 326
+              }
+            ],
+            "measurement": {
+              "page_width": 716,
+              "viewport_width": 390,
+              "overflow_px": 326,
+              "viewport_meta": "width=device-width,initial-scale=1",
+              "layout_viewport_width": 716
+            },
+            "notes": [
+              "the layout viewport is 716px on a 390px device (viewport meta: 'width=device-width,initial-scale=1')",
+              "Responsive layout failure: the page fits at desktop width but not at the listed smaller widths."
+            ],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> if it is missing; replace fixed pixel widths (start with 'table#fixedtable.fixed') by max-width:100% / relative units / flex-grid wrapping; wrap genuinely wide tables in a container with overflow-x:auto.",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/responsive"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:09:00.265584Z"
+    },
+    {
+      "finding_id": "d858b938-f052-4b72-bb02-e50655942489",
+      "scan_id": "57b2ff5a-97c7-4573-9bbc-a740c5e367b9",
+      "title": "[UI defect] Navigation 'header.site' disappears at mobile with no menu button",
+      "description": "4 links are visible on desktop but none are visible at mobile, and no visible menu toggle was found.\n\nViewports: mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/responsive",
+      "evidence_ids": [
+        "4ee882f4-98ad-4dd5-84b6-40a3bed1c3a7",
+        "ba8efd49-12ff-4b27-9c5f-d23b40b305d9"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/responsive in a 390x844 viewport"
+        ],
+        "expected": "a <nav>/header with several links on desktop has no visible link and no visible menu toggle on mobile",
+        "actual": "{\"desktop_links\": 4, \"links_here\": 0, \"toggle_visible\": false}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "responsive.nav_unreachable",
+            "rule": "a <nav>/header with several links on desktop has no visible link and no visible menu toggle on mobile",
+            "rule_source": "responsive comparison across viewports",
+            "heuristics": [
+              {
+                "id": "N6",
+                "name": "Recognition rather than recall"
+              },
+              {
+                "id": "N7",
+                "name": "Flexibility and efficiency of use"
+              }
+            ],
+            "viewports": [
+              "mobile"
+            ],
+            "selector": "header.site",
+            "elements": [],
+            "measurement": {
+              "desktop_links": 4,
+              "links_here": 0,
+              "toggle_visible": false
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Provide a visible menu button on small viewports (aria-expanded, aria-controls, accessible name) that reveals the navigation links, instead of hiding 'header.site' without alternative.",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/responsive"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:09:00.265685Z"
+    },
+    {
+      "finding_id": "644cab4e-d5fc-4e1a-8ed4-48f1689f57d8",
+      "scan_id": "57b2ff5a-97c7-4573-9bbc-a740c5e367b9",
+      "title": "[Heuristic observation] N1 Visibility of system status: Navigation links ('Home', 'Good', 'Faulty', 'Forms') lack an explicit visual active state ",
+      "description": "Navigation links ('Home', 'Good', 'Faulty', 'Forms') lack an explicit visual active state indicator to show current page position.\n\nWhy it matters (N1 Visibility of system status): Without a clear active status indicator (such as an underline, bold weight, or background highlight), users lack feedback on where they currently are within the navigation hierarchy.\n\nRecommendation: Add a distinct active state style (e.g., active underline or contrast highlight) to the current page link in the header.\n\nViewports: desktop. Class: heuristic recommendation (basis: vision model). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:60025/responsive",
+      "evidence_ids": [
+        "0f789b30-c06c-4cbb-b8b7-16306301e859"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/responsive in a 1280x800 viewport"
+        ],
+        "expected": "Nielsen heuristic N1",
+        "actual": "{}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "vision.N1",
+            "rule": "Nielsen heuristic N1",
+            "rule_source": "Nielsen's 10 usability heuristics (expert judgement by a vision model; not a usability test)",
+            "heuristics": [
+              {
+                "id": "N1",
+                "name": "Visibility of system status"
+              }
+            ],
+            "viewports": [
+              "desktop"
+            ],
+            "selector": "a",
+            "elements": [],
+            "measurement": {},
+            "notes": [],
+            "basis": "vision_model",
+            "fix": {
+              "suggestion": "Add a distinct active state style (e.g., active underline or contrast highlight) to the current page link in the header.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/responsive"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false,
+            "vision": {
+              "model": "gemini:gemini-3.5-flash",
+              "screenshot_ref": "S1",
+              "element_ref": "E1",
+              "justification": "Without a clear active status indicator (such as an underline, bold weight, or background highlight), users lack feedback on where they currently are within the navigation hierarchy.",
+              "observation": "Navigation links ('Home', 'Good', 'Faulty', 'Forms') lack an explicit visual active state indicator to show current page position."
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:09:00.265766Z"
+    },
+    {
+      "finding_id": "162bddc5-ea22-46e4-b08f-a1ed20754d5d",
+      "scan_id": "57b2ff5a-97c7-4573-9bbc-a740c5e367b9",
+      "title": "[Heuristic observation] N8 Aesthetic and minimalist design: Extensive empty whitespace below the usage table on larger desktop viewports.",
+      "description": "Extensive empty whitespace below the usage table on larger desktop viewports.\n\nWhy it matters (N8 Aesthetic and minimalist design): The layout leaves a large amount of unutilized area, making the page feel incomplete and disproportionate on high-resolution screens.\n\nRecommendation: Center or constrain the container max-width while giving main content blocks balanced vertical padding.\n\nViewports: desktop. Class: heuristic recommendation (basis: vision model). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "info",
+      "confidence": 0.3,
+      "affected_resource": "http://127.0.0.1:60025/responsive",
+      "evidence_ids": [
+        "0f789b30-c06c-4cbb-b8b7-16306301e859"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/responsive in a 1280x800 viewport"
+        ],
+        "expected": "Nielsen heuristic N8",
+        "actual": "{}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "vision.N8",
+            "rule": "Nielsen heuristic N8",
+            "rule_source": "Nielsen's 10 usability heuristics (expert judgement by a vision model; not a usability test)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop"
+            ],
+            "selector": "page",
+            "elements": [],
+            "measurement": {},
+            "notes": [],
+            "basis": "vision_model",
+            "fix": {
+              "suggestion": "Center or constrain the container max-width while giving main content blocks balanced vertical padding.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/responsive"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false,
+            "vision": {
+              "model": "gemini:gemini-3.5-flash",
+              "screenshot_ref": "S1",
+              "element_ref": "page",
+              "justification": "The layout leaves a large amount of unutilized area, making the page feel incomplete and disproportionate on high-resolution screens.",
+              "observation": "Extensive empty whitespace below the usage table on larger desktop viewports."
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:09:00.265840Z"
+    }
+  ],
+  "measurable_defects": [
+    "897cd1a8-f622-4a77-b0ba-f13baab235a3",
+    "d858b938-f052-4b72-bb02-e50655942489"
+  ],
+  "heuristic_recommendations": [
+    "644cab4e-d5fc-4e1a-8ed4-48f1689f57d8",
+    "162bddc5-ea22-46e4-b08f-a1ed20754d5d"
+  ],
+  "uncertain": [],
+  "vision": {
+    "requested": true,
+    "status": "ran",
+    "pages": [
+      {
+        "url": "http://127.0.0.1:60025/responsive",
+        "accepted": [
+          {
+            "heuristic_id": "N1",
+            "heuristic": "Visibility of system status",
+            "viewport": "desktop",
+            "screenshot_ref": "S1",
+            "screenshot_evidence_id": "0f789b30-c06c-4cbb-b8b7-16306301e859",
+            "element_ref": "E1",
+            "selector": "a",
+            "observation": "Navigation links ('Home', 'Good', 'Faulty', 'Forms') lack an explicit visual active state indicator to show current page position.",
+            "justification": "Without a clear active status indicator (such as an underline, bold weight, or background highlight), users lack feedback on where they currently are within the navigation hierarchy.",
+            "recommendation": "Add a distinct active state style (e.g., active underline or contrast highlight) to the current page link in the header.",
+            "severity": "minor",
+            "confidence": 0.4,
+            "classification": "heuristic_recommendation"
+          },
+          {
+            "heuristic_id": "N8",
+            "heuristic": "Aesthetic and minimalist design",
+            "viewport": "desktop",
+            "screenshot_ref": "S1",
+            "screenshot_evidence_id": "0f789b30-c06c-4cbb-b8b7-16306301e859",
+            "element_ref": "page",
+            "selector": "page",
+            "observation": "Extensive empty whitespace below the usage table on larger desktop viewports.",
+            "justification": "The layout leaves a large amount of unutilized area, making the page feel incomplete and disproportionate on high-resolution screens.",
+            "recommendation": "Center or constrain the container max-width while giving main content blocks balanced vertical padding.",
+            "severity": "cosmetic",
+            "confidence": 0.3,
+            "classification": "heuristic_recommendation"
+          }
+        ],
+        "rejected": [],
+        "not_assessable": [],
+        "overall_note": "The usage report page presents simple tabular data clearly on desktop, but suffers from subtle navigation feedback issues and poor visual density control.",
+        "images_sent": 5,
+        "screenshot_refs": {
+          "S1": "0f789b30-c06c-4cbb-b8b7-16306301e859",
+          "S2": "7f4f39a0-2416-40aa-839d-848105be49e6",
+          "S3": "5068a213-7649-408f-ac7d-c41aa2ce793a",
+          "S4": "4ee882f4-98ad-4dd5-84b6-40a3bed1c3a7",
+          "S5": "8cbc1e83-1a41-4f7c-b4d2-1c570d9be66a"
+        },
+        "injection_phrases_removed": 0
+      }
+    ],
+    "model": "gemini:gemini-3.5-flash",
+    "images_allowed": true
+  },
+  "coverage": {
+    "heuristics": {
+      "N1": {
+        "name": "Visibility of system status",
+        "automated_checks": [
+          "feedback.focus_not_visible"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 1,
+        "not_assessable_reported": false
+      },
+      "N2": {
+        "name": "Match between system and the real world",
+        "automated_checks": [
+          "nav.ambiguous_link_text"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N3": {
+        "name": "User control and freedom",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N4": {
+        "name": "Consistency and standards",
+        "automated_checks": [
+          "consistency.component_variants",
+          "typography.font_families"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N5": {
+        "name": "Error prevention",
+        "automated_checks": [
+          "prevention.unlabeled_input"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N6": {
+        "name": "Recognition rather than recall",
+        "automated_checks": [
+          "nav.empty_control_name"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N7": {
+        "name": "Flexibility and efficiency of use",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N8": {
+        "name": "Aesthetic and minimalist design",
+        "automated_checks": [
+          "hierarchy.heading_structure",
+          "cognitive.complexity_metrics"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 1,
+        "not_assessable_reported": false
+      },
+      "N9": {
+        "name": "Help users recognize, diagnose and recover from errors",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N10": {
+        "name": "Help and documentation",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      }
+    },
+    "parameters": {
+      "layout": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "layout.clipped_content",
+          "layout.overlap",
+          "layout.occluded_interactive"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "responsiveness": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "responsive.nav_unreachable",
+          "interaction.touch_target"
+        ],
+        "heuristics": [
+          "N4",
+          "N7"
+        ]
+      },
+      "typography": {
+        "checks": [
+          "typography.small_text",
+          "typography.font_families"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "colors": {
+        "checks": [
+          "color.contrast"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "navigation": {
+        "checks": [
+          "responsive.nav_unreachable",
+          "nav.ambiguous_link_text",
+          "nav.empty_control_name",
+          "nav.page_title"
+        ],
+        "heuristics": [
+          "N6",
+          "N2"
+        ]
+      },
+      "feedback": {
+        "checks": [
+          "feedback.focus_not_visible"
+        ],
+        "heuristics": [
+          "N1"
+        ]
+      },
+      "error_prevention": {
+        "checks": [
+          "prevention.unlabeled_input"
+        ],
+        "heuristics": [
+          "N5"
+        ]
+      },
+      "error_recovery": {
+        "checks": [],
+        "heuristics": [
+          "N9",
+          "N3"
+        ]
+      },
+      "visual_hierarchy": {
+        "checks": [
+          "hierarchy.heading_structure"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "cognitive_load": {
+        "checks": [
+          "cognitive.complexity_metrics"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "pages": 1,
+    "measurable_defects": 2,
+    "heuristic_recommendations": 2,
+    "uncertain": 0,
+    "screenshots": 3,
+    "screenshots_reused": 0
+  },
+  "llm_usage": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "requests": 1,
+    "failed_requests": 0,
+    "prompt_tokens": 7993,
+    "completion_tokens": 454,
+    "total_tokens": 8447,
+    "tokens_estimated": false,
+    "cost_usd": null,
+    "cost_note": "pricing not configured",
+    "total_latency_seconds": 4.386
+  }
+}

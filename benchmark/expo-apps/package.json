@@ -1,0 +1,26 @@
+{
+  "name": "autofix-bench-expo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AutoFix AI Phase 7A: React Native / Expo benchmark applications (reference + intentionally faulty versions) and oracle tests",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "materialize": "node scripts/materialize.mjs",
+    "verify": "node scripts/verify.mjs",
+    "typecheck": "node scripts/typecheck.mjs"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "30.0.0",
+    "@types/react": "~19.3.0",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
+    "react-test-renderer": "19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "react": "19.3.0"
+  }
+}

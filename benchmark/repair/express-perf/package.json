@@ -1,0 +1,8 @@
+{
+  "name": "bench-express-perf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutoFix repair benchmark: Express app with seeded performance problems (a late-loading image without dimensions causes a layout shift; a slow script in <head> blocks rendering).",
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "dependencies": { "express": "4.21.2" }
+}

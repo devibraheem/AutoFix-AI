@@ -1,0 +1,44 @@
+[
+  {
+    "profile": "slow",
+    "status": "completed",
+    "successful_runs": 3,
+    "note": "same-author benchmark: not a measure of general accuracy",
+    "expected": 17,
+    "expected_found_with_class": [
+      "perf.metric.cls",
+      "perf.metric.fcp",
+      "perf.metric.lcp",
+      "perf.metric.tbt",
+      "perf.metric.tti",
+      "perf.opp.caching",
+      "perf.opp.document_latency",
+      "perf.opp.image_delivery",
+      "perf.opp.long_tasks",
+      "perf.opp.render_blocking",
+      "perf.opp.server_response",
+      "perf.opp.unminified_css",
+      "perf.opp.unminified_js",
+      "perf.opp.unsized_images",
+      "perf.opp.unused_css",
+      "perf.opp.unused_js",
+      "perf.resource.heavy_payload"
+    ],
+    "expected_missing_or_other_class": [],
+    "unexpected_reported": [],
+    "tolerated_reported": [
+      "perf.opp.lcp_discovery"
+    ]
+  },
+  {
+    "profile": "optimized",
+    "status": "completed",
+    "successful_runs": 3,
+    "note": "same-author benchmark: not a measure of general accuracy",
+    "expected": 0,
+    "expected_found_with_class": [],
+    "expected_missing_or_other_class": [],
+    "unexpected_reported": [],
+    "tolerated_reported": []
+  }
+]

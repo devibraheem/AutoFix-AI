@@ -1,0 +1,2950 @@
+{
+  "case": "real-validation-legacy",
+  "group": "real_validation_site",
+  "finding": {
+    "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+    "scan_id": "4572cc0f-7b2b-424b-857f-199cdb5e8510",
+    "title": "Broken link (HTTP 404): 127.0.0.1:53359/legacy",
+    "description": "GET http://127.0.0.1:53359/legacy -> HTTP 404 Not Found\n\nObserved 1 time(s) across 1 page(s).\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+    "category": "functional",
+    "source_agent": "a1_functional",
+    "severity": "medium",
+    "confidence": 0.65,
+    "affected_resource": "http://127.0.0.1:53359/legacy",
+    "evidence_ids": [
+      "aef2f1b7-c1a9-4407-9035-5acfbf677515",
+      "149fdc9a-1183-4ad3-942e-67567e25425d",
+      "6a77db41-88e6-49e4-9920-f49aaec3b044",
+      "10280d5b-6f01-4b14-8594-c597bbcd06e8",
+      "27dc22a2-8f74-4cc1-bff6-2816494b3ecd"
+    ],
+    "reproduction": {
+      "steps": [
+        "Open the start page",
+        "Follow link 'Legacy page' (http://127.0.0.1:53359/legacy)"
+      ],
+      "expected": "Request succeeds (2xx/3xx)",
+      "actual": "HTTP 404",
+      "environment": {
+        "browser": "chromium",
+        "browser_version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "headless": true,
+        "occurrences": 1,
+        "pages": [
+          "http://127.0.0.1:53359/legacy"
+        ],
+        "first_seen": "2026-12-05T14:09:15.834993+00:00",
+        "kind": "http_error",
+        "signature": {
+          "kind": "http_error",
+          "status": 404,
+          "method": "GET",
+          "resource_type": "document",
+          "failure": null,
+          "resource_url": "http://127.0.0.1:53359/legacy",
+          "page_url": "http://127.0.0.1:53359/legacy",
+          "message": "GET http://127.0.0.1:53359/legacy -> HTTP 404 Not Found",
+          "trigger": null
+        }
+      }
+    },
+    "validation_status": "unvalidated",
+    "repair_eligible": false,
+    "created_at": "2026-12-05T14:09:19.104111Z"
+  },
+  "results": {
+    "exhaustive": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "exhaustive",
+      "decision": "expected_behavior",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "expected_behavior"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is expected_behavior",
+        "remaining hypothesis is not exactly {defect}: expected_behavior"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "all_tests_executed (common cause(s): expected_behavior)",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "path": "/legacy",
+            "matching_entries": 1,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 2,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 2.0,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 3.08,
+          "details": {
+            "replay_url": "http://127.0.0.1:53359/legacy",
+            "match": "GET /legacy -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 5,
+          "phase": "selection",
+          "hypotheses_before": [
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 0,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.395,
+          "details": {
+            "url": "http://127.0.0.1:53359/legacy",
+            "status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 6,
+          "phase": "selection",
+          "hypotheses_before": [
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.396,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 6,
+      "total_cost": 162.132,
+      "total_seconds": 3.873,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 20,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "exhaustive"
+      }
+    },
+    "aibv": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "aibv",
+      "decision": "expected_behavior",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "expected_behavior"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is expected_behavior",
+        "remaining hypothesis is not exactly {defect}: expected_behavior",
+        "sufficiency (replay + retest + health) not established"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): expected_behavior)",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 2,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 2.0,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 3.08,
+          "details": {
+            "replay_url": "http://127.0.0.1:53359/legacy",
+            "match": "GET /legacy -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 2,
+      "total_cost": 85.034,
+      "total_seconds": 3.08,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": true,
+        "strategy": "aibv"
+      }
+    },
+    "aibv_no_confirmation": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "aibv",
+      "decision": "expected_behavior",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "expected_behavior"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is expected_behavior",
+        "remaining hypothesis is not exactly {defect}: expected_behavior"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): expected_behavior)",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 2,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 2.0,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 3.08,
+          "details": {
+            "replay_url": "http://127.0.0.1:53359/legacy",
+            "match": "GET /legacy -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 2,
+      "total_cost": 85.034,
+      "total_seconds": 3.08,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "aibv"
+      }
+    },
+    "aibv_possible_gain": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "aibv_possible_gain",
+      "decision": "uncertain",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "agent_mistake",
+        "expected_behavior"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is uncertain",
+        "remaining hypothesis is not exactly {defect}: agent_mistake | expected_behavior",
+        "sufficiency (replay + retest + health) not established"
+      ],
+      "evidence_level": "none",
+      "stop_reason": "budget_max_tests (remaining hypotheses disagree: agent_mistake | expected_behavior)",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 3.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.142743
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.07506
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 5.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0714
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 2.722323
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 2,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 5.0,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 1.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.5
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.907441
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 1.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.5
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.5
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.907441
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.907441,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "path": "/legacy",
+            "matching_entries": 1,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.5
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.5
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.453721
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 1,
+          "priority": 0.5,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 5,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.5
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.453721
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 1,
+          "priority": 0.5,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 6,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.453721
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 1,
+          "priority": 0.453721,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.001,
+          "details": {
+            "path": "/legacy",
+            "matching_entries": 1,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 6,
+      "total_cost": 6.204,
+      "total_seconds": 0.004,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "possible",
+        "require_confirmation": true,
+        "strategy": "aibv_possible_gain"
+      }
+    },
+    "fixed_order": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "fixed_order",
+      "decision": "expected_behavior",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "expected_behavior"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is expected_behavior",
+        "remaining hypothesis is not exactly {defect}: expected_behavior"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): expected_behavior)",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "path": "/legacy",
+            "matching_entries": 1,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 2,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 2.0,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 3.08,
+          "details": {
+            "replay_url": "http://127.0.0.1:53359/legacy",
+            "match": "GET /legacy -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 4,
+      "total_cost": 87.136,
+      "total_seconds": 3.083,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "fixed_order"
+      }
+    },
+    "random(seed=0)": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "random",
+      "decision": "expected_behavior",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "expected_behavior"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is expected_behavior",
+        "remaining hypothesis is not exactly {defect}: expected_behavior"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): expected_behavior)",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 2,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 2.0,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 3.08,
+          "details": {
+            "replay_url": "http://127.0.0.1:53359/legacy",
+            "match": "GET /legacy -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 2,
+      "total_cost": 85.034,
+      "total_seconds": 3.08,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "random(seed=1)": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "random",
+      "decision": "expected_behavior",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "expected_behavior"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is expected_behavior",
+        "remaining hypothesis is not exactly {defect}: expected_behavior"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): expected_behavior)",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 2,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.057097,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.395,
+          "details": {
+            "url": "http://127.0.0.1:53359/legacy",
+            "status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 1.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 2,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0238
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "path": "/legacy",
+            "matching_entries": 1,
+            "claimed_status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 1.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 2,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0238
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 1.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 2,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0238
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 1,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 1.0,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 5,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.396,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 6,
+          "phase": "selection",
+          "hypotheses_before": [
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 3.08,
+          "details": {
+            "replay_url": "http://127.0.0.1:53359/legacy",
+            "match": "GET /legacy -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 6,
+      "total_cost": 162.132,
+      "total_seconds": 3.873,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "random(seed=2)": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "random",
+      "decision": "expected_behavior",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "expected_behavior"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is expected_behavior",
+        "remaining hypothesis is not exactly {defect}: expected_behavior"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): expected_behavior)",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.057097
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 2,
+              "G_partial_logged": 5,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 3,
+              "G_partial_logged": 6,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 3,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 2,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.057097,
+          "outcome": "persists",
+          "aggregated_outcome": "persists",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.395,
+          "details": {
+            "url": "http://127.0.0.1:53359/legacy",
+            "status": 404
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 1.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 2,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0238
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "healthy",
+          "aggregated_outcome": "healthy",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.396,
+          "details": {
+            "probes": [
+              {
+                "status": 200,
+                "seconds": 0.004,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.003,
+                "ok": true
+              },
+              {
+                "status": 200,
+                "seconds": 0.009,
+                "ok": true
+              }
+            ]
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 1.0,
+              "N": 0,
+              "P": 1.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 2,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0238
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 2,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0238,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [
+            "defect",
+            "expected_behavior"
+          ],
+          "duration_seconds": 3.08,
+          "details": {
+            "replay_url": "http://127.0.0.1:53359/legacy",
+            "match": "GET /legacy -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 5,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "expected_behavior"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "expected_behavior_check",
+              "G": 1,
+              "G_partial_logged": 1,
+              "C": 1.0,
+              "N": 0,
+              "P": 1.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 1,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "expected_behavior_check",
+          "gain": 1,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 1.0,
+          "outcome": "allowed_by_spec",
+          "aggregated_outcome": "allowed_by_spec",
+          "hypotheses_after": [
+            "expected_behavior"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "observed_status": 404,
+            "declared_allowed": [
+              404
+            ]
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 5,
+      "total_cost": 161.03,
+      "total_seconds": 3.87,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "replay_only": {
+      "finding_id": "ee5f1cff-a4fc-4b0c-adee-fa2980c1e1cc",
+      "strategy": "replay_only",
+      "decision": "confirmed_defect",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": true,
+      "repair_blockers": [],
+      "evidence_level": "single_replay",
+      "stop_reason": "single_replay",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [],
+          "candidates": [],
+          "selected": "independent_replay",
+          "gain": 0,
+          "cost": 84.03399999999999,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "reproduced",
+          "aggregated_outcome": "reproduced",
+          "hypotheses_after": [],
+          "duration_seconds": 3.08,
+          "details": {
+            "replay_url": "http://127.0.0.1:53359/legacy",
+            "match": "GET /legacy -> 404",
+            "page_status": 404,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": null,
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 84.03399999999999,
+      "total_seconds": 3.08,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "n/a",
+      "config": {
+        "strategy": "replay_only"
+      }
+    }
+  }
+}

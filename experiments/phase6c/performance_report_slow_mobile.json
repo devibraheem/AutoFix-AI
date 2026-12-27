@@ -1,0 +1,2839 @@
+{
+  "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+  "agent": "a4_performance",
+  "started_at": "2026-12-05T14:06:31.940596+00:00",
+  "target_url": "http://127.0.0.1:65072/",
+  "status": "completed",
+  "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees.",
+  "limitations": [
+    "Lab measurements from Lighthouse in THIS environment: simulated throttling (Lantern) on a possibly loaded or faster/slower machine, not real devices or networks. Compare runs on the same machine only.",
+    "Core Web Vitals thresholds are defined for real-user (field) data; A4 applies them to lab data as indicators. INP is a field metric and is not measured (TBT is the lab proxy).",
+    "Real-user field data is not collected: it is reported as unavailable unless a source returned it (the Lighthouse CLI has none for local or unpublished origins).",
+    "Estimated savings are Lighthouse's simulated estimates, not guaranteed gains; several audits overlap (savings are not additive).",
+    "Only the page load of the given URLs (cold cache, no login, no interaction) is measured; behaviour after interaction, in other viewports or on other pages is not covered.",
+    "The browser runs behind A4's scope-restricted egress proxy (the SSRF guarantees of the earlier phases); the proxy adds a small, constant latency to every run. Lighthouse's CPU benchmark index and run warnings are recorded so a machine under load is visible.",
+    "Isolation from other AutoFix workloads is enforced in this process only (workload gate); other programs on the machine can still disturb a run.",
+    "Android performance (startup, responsiveness, resource usage) is an adapter interface only until Phase 7."
+  ],
+  "findings": [
+    {
+      "finding_id": "41e24c14-4f3a-4d1e-b170-6347319663e5",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "LCP 30.62 s is in the 'poor' band (good <= 2.50 s, poor > 4.00 s)",
+      "description": "Lab median of 3 run(s): 30.62 s (range 30.49 s to 30.66 s, variability 0.3% = stable).",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "high",
+      "confidence": 0.8,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Lab median of 3 run(s): 30.62 s (range 30.49 s to 30.66 s, variability 0.3% = stable).",
+        "environment": {
+          "performance": {
+            "classification": "measured_defect",
+            "wtype": "perf.metric.lcp",
+            "audit": null,
+            "facts": {
+              "metric": "LCP",
+              "median": 30622.2295,
+              "values": [
+                30485.2423,
+                30622.2295,
+                30663.1883
+              ],
+              "good_threshold": 2500,
+              "poor_threshold": 4000,
+              "level": "poor",
+              "stability": "stable",
+              "cv": 0.003,
+              "runs_over_threshold": "3/3",
+              "threshold_source": "web.dev Core Web Vitals (field thresholds, applied to lab data as an indicator)"
+            },
+            "causes": [
+              "render-blocking-insight",
+              "server-response-time",
+              "document-latency-insight",
+              "unused-javascript",
+              "unused-css-rules",
+              "unminified-javascript",
+              "unminified-css",
+              "image-delivery-insight",
+              "cache-insight",
+              "lcp-discovery-insight"
+            ],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Lab median of 3 run(s): 30.62 s (range 30.49 s to 30.66 s, variability 0.3% = stable)."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "LCP lab measurements per run: [30485.2423, 30622.2295, 30663.1883] (median 30622.2295); good <= 2500, poor > 4000; runs over threshold 3/3; variability 0.3% (stable).",
+              "E2": "Threshold source: web.dev Core Web Vitals (field thresholds, applied to lab data as an indicator)",
+              "E3": "Related Lighthouse audit present in the same runs: render-blocking-insight",
+              "E4": "Related Lighthouse audit present in the same runs: server-response-time",
+              "E5": "Related Lighthouse audit present in the same runs: document-latency-insight",
+              "E6": "Related Lighthouse audit present in the same runs: unused-javascript",
+              "E7": "Related Lighthouse audit present in the same runs: unused-css-rules",
+              "E8": "Related Lighthouse audit present in the same runs: unminified-javascript",
+              "E9": "Related Lighthouse audit present in the same runs: unminified-css",
+              "E10": "Related Lighthouse audit present in the same runs: image-delivery-insight",
+              "E11": "Related Lighthouse audit present in the same runs: cache-insight",
+              "E12": "Related Lighthouse audit present in the same runs: lcp-discovery-insight"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Lab median of 3 run(s): 30.62 s (range 30.49 s to 30.66 s, variability 0.3% = stable).",
+              "recommendations": [
+                {
+                  "action": "Lab median of 3 run(s): 30.62 s (range 30.49 s to 30.66 s, variability 0.3% = stable).",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.054895Z"
+    },
+    {
+      "finding_id": "d7e3241e-30eb-4626-a880-a6dd4a9981e8",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "TBT 1.75 s is in the 'poor' band (good <= 200 ms, poor > 600 ms)",
+      "description": "Lab median of 3 run(s): 1.75 s (range 1.75 s to 1.75 s, variability 0.1% = stable).",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "high",
+      "confidence": 0.8,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Lab median of 3 run(s): 1.75 s (range 1.75 s to 1.75 s, variability 0.1% = stable).",
+        "environment": {
+          "performance": {
+            "classification": "measured_defect",
+            "wtype": "perf.metric.tbt",
+            "audit": null,
+            "facts": {
+              "metric": "TBT",
+              "median": 1754.0,
+              "values": [
+                1754.0,
+                1754.0,
+                1750.0
+              ],
+              "good_threshold": 200,
+              "poor_threshold": 600,
+              "level": "poor",
+              "stability": "stable",
+              "cv": 0.0013,
+              "runs_over_threshold": "3/3",
+              "threshold_source": "Lighthouse scoring bands for lab TBT (INP is field-only and not measurable in a lab run)"
+            },
+            "causes": [
+              "long-tasks"
+            ],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Lab median of 3 run(s): 1.75 s (range 1.75 s to 1.75 s, variability 0.1% = stable)."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "TBT lab measurements per run: [1754.0, 1754.0, 1750.0] (median 1754.0); good <= 200, poor > 600; runs over threshold 3/3; variability 0.1% (stable).",
+              "E2": "Threshold source: Lighthouse scoring bands for lab TBT (INP is field-only and not measurable in a lab run)",
+              "E3": "Related Lighthouse audit present in the same runs: long-tasks"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Lab median of 3 run(s): 1.75 s (range 1.75 s to 1.75 s, variability 0.1% = stable).",
+              "recommendations": [
+                {
+                  "action": "Lab median of 3 run(s): 1.75 s (range 1.75 s to 1.75 s, variability 0.1% = stable).",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055092Z"
+    },
+    {
+      "finding_id": "c62380af-27fe-467f-a65c-6ff5a4329830",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "TTI 32.29 s is in the 'poor' band (good <= 3.80 s, poor > 7.30 s)",
+      "description": "Lab median of 3 run(s): 32.29 s (range 32.14 s to 32.33 s, variability 0.3% = stable).",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "high",
+      "confidence": 0.8,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Lab median of 3 run(s): 32.29 s (range 32.14 s to 32.33 s, variability 0.3% = stable).",
+        "environment": {
+          "performance": {
+            "classification": "measured_defect",
+            "wtype": "perf.metric.tti",
+            "audit": null,
+            "facts": {
+              "metric": "TTI",
+              "median": 32287.2295,
+              "values": [
+                32135.2423,
+                32287.2295,
+                32328.1883
+              ],
+              "good_threshold": 3800,
+              "poor_threshold": 7300,
+              "level": "poor",
+              "stability": "stable",
+              "cv": 0.0032,
+              "runs_over_threshold": "3/3",
+              "threshold_source": "Lighthouse TTI bands"
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Lab median of 3 run(s): 32.29 s (range 32.14 s to 32.33 s, variability 0.3% = stable)."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "TTI lab measurements per run: [32135.2423, 32287.2295, 32328.1883] (median 32287.2295); good <= 3800, poor > 7300; runs over threshold 3/3; variability 0.3% (stable).",
+              "E2": "Threshold source: Lighthouse TTI bands"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Lab median of 3 run(s): 32.29 s (range 32.14 s to 32.33 s, variability 0.3% = stable).",
+              "recommendations": [
+                {
+                  "action": "Lab median of 3 run(s): 32.29 s (range 32.14 s to 32.33 s, variability 0.3% = stable).",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055267Z"
+    },
+    {
+      "finding_id": "75def6b9-733b-45c5-8a38-72c9355e6fb6",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "FCP 3.65 s is in the 'poor' band (good <= 1.80 s, poor > 3.00 s)",
+      "description": "Lab median of 3 run(s): 3.65 s (range 3.56 s to 3.67 s, variability 1.5% = stable).",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "medium",
+      "confidence": 0.8,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Lab median of 3 run(s): 3.65 s (range 3.56 s to 3.67 s, variability 1.5% = stable).",
+        "environment": {
+          "performance": {
+            "classification": "measured_defect",
+            "wtype": "perf.metric.fcp",
+            "audit": null,
+            "facts": {
+              "metric": "FCP",
+              "median": 3648.1883,
+              "values": [
+                3666.0969,
+                3563.2295,
+                3648.1883
+              ],
+              "good_threshold": 1800,
+              "poor_threshold": 3000,
+              "level": "poor",
+              "stability": "stable",
+              "cv": 0.0152,
+              "runs_over_threshold": "3/3",
+              "threshold_source": "web.dev / Lighthouse FCP bands"
+            },
+            "causes": [
+              "render-blocking-insight",
+              "server-response-time",
+              "document-latency-insight",
+              "unused-javascript",
+              "unused-css-rules",
+              "unminified-javascript",
+              "unminified-css",
+              "cache-insight"
+            ],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Lab median of 3 run(s): 3.65 s (range 3.56 s to 3.67 s, variability 1.5% = stable)."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "FCP lab measurements per run: [3666.0969, 3563.2295, 3648.1883] (median 3648.1883); good <= 1800, poor > 3000; runs over threshold 3/3; variability 1.5% (stable).",
+              "E2": "Threshold source: web.dev / Lighthouse FCP bands",
+              "E3": "Related Lighthouse audit present in the same runs: render-blocking-insight",
+              "E4": "Related Lighthouse audit present in the same runs: server-response-time",
+              "E5": "Related Lighthouse audit present in the same runs: document-latency-insight",
+              "E6": "Related Lighthouse audit present in the same runs: unused-javascript",
+              "E7": "Related Lighthouse audit present in the same runs: unused-css-rules",
+              "E8": "Related Lighthouse audit present in the same runs: unminified-javascript",
+              "E9": "Related Lighthouse audit present in the same runs: unminified-css",
+              "E10": "Related Lighthouse audit present in the same runs: cache-insight"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Lab median of 3 run(s): 3.65 s (range 3.56 s to 3.67 s, variability 1.5% = stable).",
+              "recommendations": [
+                {
+                  "action": "Lab median of 3 run(s): 3.65 s (range 3.56 s to 3.67 s, variability 1.5% = stable).",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055183Z"
+    },
+    {
+      "finding_id": "57047291-6d54-46ce-bccd-dde73b48bcca",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Images are larger than needed (est. 10.05 s / 1996 KiB)",
+      "description": "Resize images to their displayed size and serve modern formats (WebP/AVIF) with appropriate compression.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "medium",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Resize images to their displayed size and serve modern formats (WebP/AVIF) with appropriate compression.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.image_delivery",
+            "audit": "image-delivery-insight",
+            "facts": {
+              "audit": "image-delivery-insight",
+              "estimated_savings_ms": 10050.0,
+              "estimated_savings_bytes": 2043904.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/hero.png",
+                  "totalBytes": 2101408,
+                  "wastedBytes": 2044241,
+                  "node": {
+                    "selector": "body > img",
+                    "snippet": "<img src=\"/static/hero.png\" alt=\"Usage overview\" style=\"width:400px;display:block\">"
+                  }
+                }
+              ],
+              "lighthouse_display": "Est savings of 1,996 KiB",
+              "lighthouse_note": "Reducing the download time of images can improve the perceived load time of the page and LCP. Learn more about optimizing image size.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Resize images to their displayed size and serve modern formats (WebP/AVIF) with appropriate compression."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Lighthouse audit image-delivery-insight: estimated savings 10050.0 ms and 2043904.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Reducing the download time of images can improve the perceived load time of the page and LCP. Learn more about optimizing image size.",
+              "E3": "Item: url=http://127.0.0.1:65072/static/hero.png, totalBytes=2101408, wastedBytes=2044241"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Resize images to their displayed size and serve modern formats (WebP/AVIF) with appropriate compression.",
+              "recommendations": [
+                {
+                  "action": "Resize images to their displayed size and serve modern formats (WebP/AVIF) with appropriate compression.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055871Z"
+    },
+    {
+      "finding_id": "5a7dcc2f-0be8-448e-8be8-44281620315c",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Long main-thread tasks block interaction (est. 1.75 s)",
+      "description": "Break up long tasks, defer non-essential work and reduce JavaScript execution time.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "medium",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Break up long tasks, defer non-essential work and reduce JavaScript execution time.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.long_tasks",
+            "audit": "long-tasks",
+            "facts": {
+              "audit": "long-tasks",
+              "estimated_savings_ms": 1750.0,
+              "estimated_savings_bytes": 0.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/app.js"
+                },
+                {
+                  "url": "Unattributable"
+                },
+                {
+                  "url": "http://127.0.0.1:65072/"
+                },
+                {
+                  "url": "Unattributable"
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/app.js"
+                }
+              ],
+              "lighthouse_display": "5 long tasks found",
+              "lighthouse_note": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. Learn how to avoid long main-thread tasks",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Break up long tasks, defer non-essential work and reduce JavaScript execution time."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Lighthouse audit long-tasks: estimated savings 1750.0 ms and 0.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. Learn how to avoid long main-thread tasks",
+              "E3": "Item: url=http://127.0.0.1:65072/static/app.js",
+              "E4": "Item: url=Unattributable",
+              "E5": "Item: url=http://127.0.0.1:65072/",
+              "E6": "Item: url=Unattributable"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Break up long tasks, defer non-essential work and reduce JavaScript execution time.",
+              "recommendations": [
+                {
+                  "action": "Break up long tasks, defer non-essential work and reduce JavaScript execution time.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.056132Z"
+    },
+    {
+      "finding_id": "d9c96f30-7095-4b91-9602-0f6686c241ec",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Page transfers 8.8 MB over 19 requests (A4 convention: > 1.6 MB is heavy)",
+      "description": "Reduce transferred bytes: compress and resize images, remove unused code, enable text compression.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "medium",
+      "confidence": 0.8,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Reduce transferred bytes: compress and resize images, remove unused code, enable text compression.",
+        "environment": {
+          "performance": {
+            "classification": "measured_defect",
+            "wtype": "perf.resource.heavy_payload",
+            "audit": null,
+            "facts": {
+              "total_transfer_bytes_median": 8843545.0,
+              "values": [
+                8843545.0,
+                8843545.0,
+                8843545.0
+              ],
+              "convention_threshold_bytes": 1600000,
+              "by_type": {
+                "image": {
+                  "requests": 4,
+                  "transfer_bytes": 8406276
+                },
+                "script": {
+                  "requests": 13,
+                  "transfer_bytes": 260218
+                },
+                "stylesheet": {
+                  "requests": 1,
+                  "transfer_bytes": 124374
+                },
+                "document": {
+                  "requests": 1,
+                  "transfer_bytes": 52677
+                }
+              },
+              "largest": [
+                {
+                  "url": "http://127.0.0.1:65072/static/hero.png",
+                  "bytes": 2101569
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo0.png?v=1",
+                  "bytes": 2101569
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo1.png?v=1",
+                  "bytes": 2101569
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo2.png?v=1",
+                  "bytes": 2101569
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/app.js",
+                  "bytes": 258058
+                }
+              ],
+              "requests_median": 19.0
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Reduce transferred bytes: compress and resize images, remove unused code, enable text compression."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Total transfer median 8843545.0 bytes over 19.0 requests; A4 convention limit 1600000 bytes; by type {'image': {'requests': 4, 'transfer_bytes': 8406276}, 'script': {'requests': 13, 'transfer_bytes': 260218}, 'stylesheet': {'requests': 1, 'transfer_bytes': 124374}, 'document': {'requests': 1, 'trans",
+              "E2": "Largest resource: http://127.0.0.1:65072/static/hero.png (2101569 bytes)",
+              "E3": "Largest resource: http://127.0.0.1:65072/static/photo0.png?v=1 (2101569 bytes)",
+              "E4": "Largest resource: http://127.0.0.1:65072/static/photo1.png?v=1 (2101569 bytes)",
+              "E5": "Largest resource: http://127.0.0.1:65072/static/photo2.png?v=1 (2101569 bytes)"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Reduce transferred bytes: compress and resize images, remove unused code, enable text compression.",
+              "recommendations": [
+                {
+                  "action": "Reduce transferred bytes: compress and resize images, remove unused code, enable text compression.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.056196Z"
+    },
+    {
+      "finding_id": "27845827-5381-4a92-ad6d-d69c74d18e11",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Render-blocking resources delay the first paint (est. 2.40 s)",
+      "description": "Load non-critical scripts with defer/async and non-critical CSS with a non-blocking pattern; inline only the critical CSS.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "medium",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Load non-critical scripts with defer/async and non-critical CSS with a non-blocking pattern; inline only the critical CSS.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.render_blocking",
+            "audit": "render-blocking-insight",
+            "facts": {
+              "audit": "render-blocking-insight",
+              "estimated_savings_ms": 2400.0,
+              "estimated_savings_bytes": 0.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/big.css",
+                  "totalBytes": 124374,
+                  "wastedMs": 1957
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/small11.js",
+                  "totalBytes": 180,
+                  "wastedMs": 157
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/small10.js",
+                  "totalBytes": 180,
+                  "wastedMs": 157
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/small9.js",
+                  "totalBytes": 180,
+                  "wastedMs": 157
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/small7.js",
+                  "totalBytes": 180,
+                  "wastedMs": 157
+                }
+              ],
+              "lighthouse_display": "Est savings of 2,720 ms",
+              "lighthouse_note": "Requests are blocking the page’s initial render, which may delay LCP. Deferring or inlining can move these network requests out of the critical path.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Load non-critical scripts with defer/async and non-critical CSS with a non-blocking pattern; inline only the critical CSS."
+            ],
+            "repair_candidate": true,
+            "evidence_refs": {
+              "E1": "Lighthouse audit render-blocking-insight: estimated savings 2400.0 ms and 0.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Requests are blocking the page’s initial render, which may delay LCP. Deferring or inlining can move these network requests out of the critical path.",
+              "E3": "Item: url=http://127.0.0.1:65072/static/big.css, totalBytes=124374, wastedMs=1957",
+              "E4": "Item: url=http://127.0.0.1:65072/static/small11.js, totalBytes=180, wastedMs=157",
+              "E5": "Item: url=http://127.0.0.1:65072/static/small10.js, totalBytes=180, wastedMs=157",
+              "E6": "Item: url=http://127.0.0.1:65072/static/small9.js, totalBytes=180, wastedMs=157"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Load non-critical scripts with defer/async and non-critical CSS with a non-blocking pattern; inline only the critical CSS.",
+              "recommendations": [
+                {
+                  "action": "Load non-critical scripts with defer/async and non-critical CSS with a non-blocking pattern; inline only the critical CSS.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055352Z"
+    },
+    {
+      "finding_id": "71a2ce53-83cb-4547-b3ad-19acaffc61c9",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Static resources are not cached efficiently (est. 12.40 s / 8585 KiB)",
+      "description": "Send long-lived Cache-Control headers for fingerprinted static assets.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "medium",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Send long-lived Cache-Control headers for fingerprinted static assets.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.caching",
+            "audit": "cache-insight",
+            "facts": {
+              "audit": "cache-insight",
+              "estimated_savings_ms": 12400.0,
+              "estimated_savings_bytes": 8791040.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/hero.png",
+                  "totalBytes": 2101569,
+                  "wastedBytes": 2101569
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo0.png?v=1",
+                  "totalBytes": 2101569,
+                  "wastedBytes": 2101569
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo1.png?v=1",
+                  "totalBytes": 2101569,
+                  "wastedBytes": 2101569
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo2.png?v=1",
+                  "totalBytes": 2101569,
+                  "wastedBytes": 2101569
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/app.js",
+                  "totalBytes": 258058,
+                  "wastedBytes": 258058
+                }
+              ],
+              "lighthouse_display": "Est savings of 8,585 KiB",
+              "lighthouse_note": "A long cache lifetime can speed up repeat visits to your page. Learn more about caching.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Send long-lived Cache-Control headers for fingerprinted static assets."
+            ],
+            "repair_candidate": true,
+            "evidence_refs": {
+              "E1": "Lighthouse audit cache-insight: estimated savings 12400.0 ms and 8791040.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: A long cache lifetime can speed up repeat visits to your page. Learn more about caching.",
+              "E3": "Item: url=http://127.0.0.1:65072/static/hero.png, totalBytes=2101569, wastedBytes=2101569",
+              "E4": "Item: url=http://127.0.0.1:65072/static/photo0.png?v=1, totalBytes=2101569, wastedBytes=2101569",
+              "E5": "Item: url=http://127.0.0.1:65072/static/photo1.png?v=1, totalBytes=2101569, wastedBytes=2101569",
+              "E6": "Item: url=http://127.0.0.1:65072/static/photo2.png?v=1, totalBytes=2101569, wastedBytes=2101569"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Send long-lived Cache-Control headers for fingerprinted static assets.",
+              "recommendations": [
+                {
+                  "action": "Send long-lived Cache-Control headers for fingerprinted static assets.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055931Z"
+    },
+    {
+      "finding_id": "87c0157e-205f-40a0-ace7-1fbb2b819729",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Unused JavaScript is downloaded (est. 1.35 s / 249 KiB)",
+      "description": "Split bundles and load code only when needed; remove unused libraries.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "medium",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Split bundles and load code only when needed; remove unused libraries.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.unused_js",
+            "audit": "unused-javascript",
+            "facts": {
+              "audit": "unused-javascript",
+              "estimated_savings_ms": 1350.0,
+              "estimated_savings_bytes": 254798.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/app.js",
+                  "totalBytes": 257885,
+                  "wastedBytes": 254798
+                }
+              ],
+              "lighthouse_display": "Est savings of 249 KiB",
+              "lighthouse_note": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. Learn how to reduce unused JavaScript.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Split bundles and load code only when needed; remove unused libraries."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Lighthouse audit unused-javascript: estimated savings 1350.0 ms and 254798.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. Learn how to reduce unused JavaScript.",
+              "E3": "Item: url=http://127.0.0.1:65072/static/app.js, totalBytes=257885, wastedBytes=254798"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Split bundles and load code only when needed; remove unused libraries.",
+              "recommendations": [
+                {
+                  "action": "Split bundles and load code only when needed; remove unused libraries.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055574Z"
+    },
+    {
+      "finding_id": "d517edc5-1147-430f-ba74-e63b14d2a65f",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "CLS 0.199 is in the 'needs improvement' band (good <= 0.100, poor > 0.250)",
+      "description": "Lab median of 3 run(s): 0.199 (range 0.199 to 0.199, variability 0.0% = stable).",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "low",
+      "confidence": 0.8,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Lab median of 3 run(s): 0.199 (range 0.199 to 0.199, variability 0.0% = stable).",
+        "environment": {
+          "performance": {
+            "classification": "measured_defect",
+            "wtype": "perf.metric.cls",
+            "audit": null,
+            "facts": {
+              "metric": "CLS",
+              "median": 0.1993,
+              "values": [
+                0.1993,
+                0.1993,
+                0.1993
+              ],
+              "good_threshold": 0.1,
+              "poor_threshold": 0.25,
+              "level": "needs improvement",
+              "stability": "stable",
+              "cv": 0.0,
+              "runs_over_threshold": "3/3",
+              "threshold_source": "web.dev Core Web Vitals (field thresholds, applied to lab data as an indicator)"
+            },
+            "causes": [
+              "unsized-images"
+            ],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Lab median of 3 run(s): 0.199 (range 0.199 to 0.199, variability 0.0% = stable)."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "CLS lab measurements per run: [0.1993, 0.1993, 0.1993] (median 0.1993); good <= 0.1, poor > 0.25; runs over threshold 3/3; variability 0.0% (stable).",
+              "E2": "Threshold source: web.dev Core Web Vitals (field thresholds, applied to lab data as an indicator)",
+              "E3": "Related Lighthouse audit present in the same runs: unsized-images"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Lab median of 3 run(s): 0.199 (range 0.199 to 0.199, variability 0.0% = stable).",
+              "recommendations": [
+                {
+                  "action": "Lab median of 3 run(s): 0.199 (range 0.199 to 0.199, variability 0.0% = stable).",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055003Z"
+    },
+    {
+      "finding_id": "41c5885b-bb14-4793-8ba9-ed2e6bc0fd02",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "JavaScript is not minified (est. 600 ms / 107 KiB)",
+      "description": "Minify JavaScript in the build step.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "low",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Minify JavaScript in the build step.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.unminified_js",
+            "audit": "unminified-javascript",
+            "facts": {
+              "audit": "unminified-javascript",
+              "estimated_savings_ms": 600.0,
+              "estimated_savings_bytes": 109574.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/app.js",
+                  "totalBytes": 257885,
+                  "wastedBytes": 109574
+                }
+              ],
+              "lighthouse_display": "Est savings of 107 KiB",
+              "lighthouse_note": "Minifying JavaScript files can reduce payload sizes and script parse time. Learn how to minify JavaScript.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Minify JavaScript in the build step."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Lighthouse audit unminified-javascript: estimated savings 600.0 ms and 109574.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Minifying JavaScript files can reduce payload sizes and script parse time. Learn how to minify JavaScript.",
+              "E3": "Item: url=http://127.0.0.1:65072/static/app.js, totalBytes=257885, wastedBytes=109574"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Minify JavaScript in the build step.",
+              "recommendations": [
+                {
+                  "action": "Minify JavaScript in the build step.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055740Z"
+    },
+    {
+      "finding_id": "aafe79d2-ceda-4e68-a1c9-5e9be8451b10",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Main document is slow or uncompressed (est. 600 ms / 34 KiB)",
+      "description": "Enable text compression (gzip/brotli) for HTML, avoid redirects and reduce server latency for the document request.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "low",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Enable text compression (gzip/brotli) for HTML, avoid redirects and reduce server latency for the document request.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.document_latency",
+            "audit": "document-latency-insight",
+            "facts": {
+              "audit": "document-latency-insight",
+              "estimated_savings_ms": 600.0,
+              "estimated_savings_bytes": 34816.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "label": "noRedirects",
+                  "statistic": true
+                },
+                {
+                  "label": "serverResponseIsFast",
+                  "statistic": false
+                },
+                {
+                  "label": "usesCompression",
+                  "statistic": false
+                }
+              ],
+              "lighthouse_display": "Est savings of 34 KiB",
+              "lighthouse_note": "Your first network request is the most important. Reduce its latency by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Enable text compression (gzip/brotli) for HTML, avoid redirects and reduce server latency for the document request."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Lighthouse audit document-latency-insight: estimated savings 600.0 ms and 34816.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Your first network request is the most important. Reduce its latency by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+              "E3": "Item: label=noRedirects, statistic=True",
+              "E4": "Item: label=serverResponseIsFast, statistic=False",
+              "E5": "Item: label=usesCompression, statistic=False"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Enable text compression (gzip/brotli) for HTML, avoid redirects and reduce server latency for the document request.",
+              "recommendations": [
+                {
+                  "action": "Enable text compression (gzip/brotli) for HTML, avoid redirects and reduce server latency for the document request.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055507Z"
+    },
+    {
+      "finding_id": "25891496-5f5c-4e88-9e82-282030aa4f18",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Slow server response for the main document (est. 607 ms)",
+      "description": "Reduce server processing time for the root document (caching, cheaper queries, a faster origin or a CDN).",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "low",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Reduce server processing time for the root document (caching, cheaper queries, a faster origin or a CDN).",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.server_response",
+            "audit": "server-response-time",
+            "facts": {
+              "audit": "server-response-time",
+              "estimated_savings_ms": 607.0,
+              "estimated_savings_bytes": 0.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/"
+                }
+              ],
+              "lighthouse_display": "Root document took 710 ms",
+              "lighthouse_note": "Keep the server response time for the main document short because all other requests depend on it. Learn more about the Time to First Byte metric.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Reduce server processing time for the root document (caching, cheaper queries, a faster origin or a CDN)."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Lighthouse audit server-response-time: estimated savings 607.0 ms and 0.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Keep the server response time for the main document short because all other requests depend on it. Learn more about the Time to First Byte metric.",
+              "E3": "Item: url=http://127.0.0.1:65072/"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Reduce server processing time for the root document (caching, cheaper queries, a faster origin or a CDN).",
+              "recommendations": [
+                {
+                  "action": "Reduce server processing time for the root document (caching, cheaper queries, a faster origin or a CDN).",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055432Z"
+    },
+    {
+      "finding_id": "a8e6ba68-7b95-477e-a464-a7c79528c70f",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Unused CSS is downloaded (est. 450 ms / 121 KiB)",
+      "description": "Remove unused rules or split stylesheets per page.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "low",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Remove unused rules or split stylesheets per page.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.unused_css",
+            "audit": "unused-css-rules",
+            "facts": {
+              "audit": "unused-css-rules",
+              "estimated_savings_ms": 450.0,
+              "estimated_savings_bytes": 124159.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/big.css",
+                  "totalBytes": 124215,
+                  "wastedBytes": 124159
+                }
+              ],
+              "lighthouse_display": "Est savings of 121 KiB",
+              "lighthouse_note": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. Learn how to reduce unused CSS.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Remove unused rules or split stylesheets per page."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Lighthouse audit unused-css-rules: estimated savings 450.0 ms and 124159.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. Learn how to reduce unused CSS.",
+              "E3": "Item: url=http://127.0.0.1:65072/static/big.css, totalBytes=124215, wastedBytes=124159"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Remove unused rules or split stylesheets per page.",
+              "recommendations": [
+                {
+                  "action": "Remove unused rules or split stylesheets per page.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055646Z"
+    },
+    {
+      "finding_id": "b15605c6-a2e6-4545-bb8f-f0d4de36fe8b",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "CSS is not minified (est. 150 ms / 27 KiB)",
+      "description": "Minify CSS in the build step.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "info",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Minify CSS in the build step.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.unminified_css",
+            "audit": "unminified-css",
+            "facts": {
+              "audit": "unminified-css",
+              "estimated_savings_ms": 150.0,
+              "estimated_savings_bytes": 27649.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/big.css",
+                  "totalBytes": 124374,
+                  "wastedBytes": 27649
+                }
+              ],
+              "lighthouse_display": "Est savings of 27 KiB",
+              "lighthouse_note": "Minifying CSS files can reduce network payload sizes. Learn how to minify CSS.",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Minify CSS in the build step."
+            ],
+            "repair_candidate": false,
+            "evidence_refs": {
+              "E1": "Lighthouse audit unminified-css: estimated savings 150.0 ms and 27649.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Minifying CSS files can reduce network payload sizes. Learn how to minify CSS.",
+              "E3": "Item: url=http://127.0.0.1:65072/static/big.css, totalBytes=124374, wastedBytes=27649"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Minify CSS in the build step.",
+              "recommendations": [
+                {
+                  "action": "Minify CSS in the build step.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055809Z"
+    },
+    {
+      "finding_id": "9bc120d5-e02c-4c23-8c58-bc801c6f06ee",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "Images without width and height cause layout shifts",
+      "description": "Set explicit width and height attributes (or CSS aspect-ratio) on images so space is reserved before they load.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "info",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Set explicit width and height attributes (or CSS aspect-ratio) on images so space is reserved before they load.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.unsized_images",
+            "audit": "unsized-images",
+            "facts": {
+              "audit": "unsized-images",
+              "estimated_savings_ms": 0.0,
+              "estimated_savings_bytes": 0.0,
+              "runs_present": "3/3",
+              "top_items": [
+                {
+                  "url": "http://127.0.0.1:65072/static/hero.png",
+                  "node": {
+                    "selector": "body > img",
+                    "snippet": "<img src=\"/static/hero.png\" alt=\"Usage overview\" style=\"width:400px;display:block\">"
+                  }
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo0.png?v=1",
+                  "node": {
+                    "selector": "body > img",
+                    "snippet": "<img src=\"/static/photo0.png?v=1\" alt=\"report image 0\" style=\"width:400px;display:block;margin:900px 0 0\">"
+                  }
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo1.png?v=1",
+                  "node": {
+                    "selector": "body > img",
+                    "snippet": "<img src=\"/static/photo1.png?v=1\" alt=\"report image 1\" style=\"width:400px;display:block;margin:900px 0 0\">"
+                  }
+                },
+                {
+                  "url": "http://127.0.0.1:65072/static/photo2.png?v=1",
+                  "node": {
+                    "selector": "body > img",
+                    "snippet": "<img src=\"/static/photo2.png?v=1\" alt=\"report image 2\" style=\"width:400px;display:block;margin:900px 0 0\">"
+                  }
+                }
+              ],
+              "lighthouse_display": "",
+              "lighthouse_note": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. Learn how to set image dimensions",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Set explicit width and height attributes (or CSS aspect-ratio) on images so space is reserved before they load."
+            ],
+            "repair_candidate": true,
+            "evidence_refs": {
+              "E1": "Lighthouse audit unsized-images: estimated savings 0.0 ms and 0.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Set an explicit width and height on image elements to reduce layout shifts and improve CLS. Learn how to set image dimensions",
+              "E3": "Item: url=http://127.0.0.1:65072/static/hero.png",
+              "E4": "Item: url=http://127.0.0.1:65072/static/photo0.png?v=1",
+              "E5": "Item: url=http://127.0.0.1:65072/static/photo1.png?v=1",
+              "E6": "Item: url=http://127.0.0.1:65072/static/photo2.png?v=1"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Set explicit width and height attributes (or CSS aspect-ratio) on images so space is reserved before they load.",
+              "recommendations": [
+                {
+                  "action": "Set explicit width and height attributes (or CSS aspect-ratio) on images so space is reserved before they load.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.055995Z"
+    },
+    {
+      "finding_id": "7c151a61-161c-467f-b2f6-9c97a2e468e8",
+      "scan_id": "6e7414a6-eca9-4d02-a0ac-f3fe732946bd",
+      "title": "The LCP resource is discovered late",
+      "description": "Make the LCP image discoverable in the HTML, do not lazy-load it, and consider fetchpriority=high / preload.",
+      "category": "performance",
+      "source_agent": "a4_performance",
+      "severity": "info",
+      "confidence": 0.7,
+      "affected_resource": "http://127.0.0.1:65072/",
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Measure http://127.0.0.1:65072/ with Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s) (sequential runs, cold cache, scope-restricted network)"
+        ],
+        "expected": "metric within its 'good' threshold / no avoidable load cost",
+        "actual": "Make the LCP image discoverable in the HTML, do not lazy-load it, and consider fetchpriority=high / preload.",
+        "environment": {
+          "performance": {
+            "classification": "optimization_opportunity",
+            "wtype": "perf.opp.lcp_discovery",
+            "audit": "lcp-discovery-insight",
+            "facts": {
+              "audit": "lcp-discovery-insight",
+              "estimated_savings_ms": 0.0,
+              "estimated_savings_bytes": 0.0,
+              "runs_present": "3/3",
+              "top_items": [],
+              "lighthouse_display": "",
+              "lighthouse_note": "Optimize LCP by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+              "estimate": "Lighthouse simulation, not a guarantee",
+              "metric_medians": {
+                "LCP": 30622.2295,
+                "CLS": 0.1993,
+                "TBT": 1754.0,
+                "FCP": 3648.1883
+              }
+            },
+            "causes": [],
+            "lab_data": true,
+            "field_data": {
+              "status": "unavailable",
+              "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+            },
+            "measurement_profile": "Lighthouse 13.7.0, mobile, simulate throttling (rtt 150 ms, 1.6 Mbps, CPU x4), 3 run(s)",
+            "runs_ok": 3,
+            "runs_failed": 0,
+            "run_warnings": [
+              "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+            ],
+            "remediation": [
+              "Make the LCP image discoverable in the HTML, do not lazy-load it, and consider fetchpriority=high / preload."
+            ],
+            "repair_candidate": true,
+            "evidence_refs": {
+              "E1": "Lighthouse audit lcp-discovery-insight: estimated savings 0.0 ms and 0.0 bytes, present in 3/3 runs (Lighthouse simulation, not a guarantee).",
+              "E2": "Lighthouse note: Optimize LCP by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading"
+            },
+            "explanation": {
+              "source": "catalog_and_lighthouse",
+              "summary": "Make the LCP image discoverable in the HTML, do not lazy-load it, and consider fetchpriority=high / preload.",
+              "recommendations": [
+                {
+                  "action": "Make the LCP image discoverable in the HTML, do not lazy-load it, and consider fetchpriority=high / preload.",
+                  "evidence_ref": "E1",
+                  "expected_effect": "Qualitative: reduces the cost shown in the cited measurement; verify with a before/after measurement."
+                }
+              ],
+              "caveats": ""
+            },
+            "disclaimer": "Lab measurements from real Lighthouse runs in this environment (simulated mobile throttling by default). They are indicators, not the experience of real users: real-user (field) data is reported separately and is unavailable unless a field-data source returned it. Estimated savings are Lighthouse's simulations, not guarantees."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:07:30.056058Z"
+    }
+  ],
+  "summary": {
+    "findings": 18,
+    "measured_defect": 6,
+    "optimization_opportunity": 12,
+    "uncertain": 0,
+    "pages": 1,
+    "successful_runs": 3,
+    "failed_runs": 0,
+    "metrics_unavailable": []
+  },
+  "finished_at": "2026-12-05T14:07:30.057021+00:00",
+  "error": null,
+  "measurement": {
+    "tool": {
+      "status": "ok",
+      "lighthouse": "13.7.0",
+      "node": "node.EXE",
+      "chrome": "chromium-1255"
+    },
+    "form_factor": "mobile",
+    "runs_requested": 3,
+    "sequential": true,
+    "network_path": "scope-restricted egress proxy (constant added latency)",
+    "controlled_conditions": {
+      "exclusive_workload_gate": false,
+      "cpu_benchmark_indices": [
+        2318.5,
+        2039,
+        830.5
+      ]
+    },
+    "seconds": 58.1
+  },
+  "pages": [
+    {
+      "url": "http://127.0.0.1:65072/",
+      "runs_ok": 3,
+      "runs_failed": 0,
+      "failures": [],
+      "metrics": {
+        "LCP": {
+          "available": true,
+          "summary": {
+            "n": 3,
+            "values": [
+              30485.2423,
+              30622.2295,
+              30663.1883
+            ],
+            "median": 30622.2295,
+            "mean": 30590.22,
+            "min": 30485.2423,
+            "max": 30663.1883,
+            "stdev": 93.1915,
+            "cv": 0.003,
+            "range": 177.946
+          },
+          "stability": "stable",
+          "runs_available": 3,
+          "unit": "ms",
+          "good": 2500,
+          "poor": 4000,
+          "source": "web.dev Core Web Vitals (field thresholds, applied to lab data as an indicator)"
+        },
+        "CLS": {
+          "available": true,
+          "summary": {
+            "n": 3,
+            "values": [
+              0.1993,
+              0.1993,
+              0.1993
+            ],
+            "median": 0.1993,
+            "mean": 0.1993,
+            "min": 0.1993,
+            "max": 0.1993,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "stability": "stable",
+          "runs_available": 3,
+          "unit": "",
+          "good": 0.1,
+          "poor": 0.25,
+          "source": "web.dev Core Web Vitals (field thresholds, applied to lab data as an indicator)"
+        },
+        "TBT": {
+          "available": true,
+          "summary": {
+            "n": 3,
+            "values": [
+              1754.0,
+              1754.0,
+              1750.0
+            ],
+            "median": 1754.0,
+            "mean": 1752.6667,
+            "min": 1750.0,
+            "max": 1754.0,
+            "stdev": 2.3094,
+            "cv": 0.0013,
+            "range": 4.0
+          },
+          "stability": "stable",
+          "runs_available": 3,
+          "unit": "ms",
+          "good": 200,
+          "poor": 600,
+          "source": "Lighthouse scoring bands for lab TBT (INP is field-only and not measurable in a lab run)"
+        },
+        "FCP": {
+          "available": true,
+          "summary": {
+            "n": 3,
+            "values": [
+              3666.0969,
+              3563.2295,
+              3648.1883
+            ],
+            "median": 3648.1883,
+            "mean": 3625.8382,
+            "min": 3563.2295,
+            "max": 3666.0969,
+            "stdev": 54.9552,
+            "cv": 0.0152,
+            "range": 102.8674
+          },
+          "stability": "stable",
+          "runs_available": 3,
+          "unit": "ms",
+          "good": 1800,
+          "poor": 3000,
+          "source": "web.dev / Lighthouse FCP bands"
+        },
+        "SI": {
+          "available": true,
+          "summary": {
+            "n": 3,
+            "values": [
+              3666.0969,
+              3563.2295,
+              3845.922
+            ],
+            "median": 3666.0969,
+            "mean": 3691.7495,
+            "min": 3563.2295,
+            "max": 3845.922,
+            "stdev": 143.0814,
+            "cv": 0.0388,
+            "range": 282.6925
+          },
+          "stability": "stable",
+          "runs_available": 3,
+          "unit": "ms",
+          "good": 3400,
+          "poor": 5800,
+          "source": "Lighthouse Speed Index bands"
+        },
+        "TTI": {
+          "available": true,
+          "summary": {
+            "n": 3,
+            "values": [
+              32135.2423,
+              32287.2295,
+              32328.1883
+            ],
+            "median": 32287.2295,
+            "mean": 32250.22,
+            "min": 32135.2423,
+            "max": 32328.1883,
+            "stdev": 101.6579,
+            "cv": 0.0032,
+            "range": 192.946
+          },
+          "stability": "stable",
+          "runs_available": 3,
+          "unit": "ms",
+          "good": 3800,
+          "poor": 7300,
+          "source": "Lighthouse TTI bands"
+        },
+        "TTFB": {
+          "available": true,
+          "summary": {
+            "n": 3,
+            "values": [
+              706.0,
+              707.0,
+              716.0
+            ],
+            "median": 707.0,
+            "mean": 709.6667,
+            "min": 706.0,
+            "max": 716.0,
+            "stdev": 5.5076,
+            "cv": 0.0078,
+            "range": 10.0
+          },
+          "stability": "stable",
+          "runs_available": 3,
+          "unit": "ms",
+          "good": 800,
+          "poor": 1800,
+          "source": "web.dev TTFB bands (root document response time)"
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              2700.0,
+              2400.0,
+              2350.0
+            ],
+            "median": 2400.0,
+            "mean": 2483.3333,
+            "min": 2350.0,
+            "max": 2700.0,
+            "stdev": 189.2969,
+            "cv": 0.0762,
+            "range": 350.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/big.css",
+              "totalBytes": 124374,
+              "wastedMs": 1957
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/small11.js",
+              "totalBytes": 180,
+              "wastedMs": 157
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/small10.js",
+              "totalBytes": 180,
+              "wastedMs": 157
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/small9.js",
+              "totalBytes": 180,
+              "wastedMs": 157
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/small7.js",
+              "totalBytes": 180,
+              "wastedMs": 157
+            }
+          ],
+          "display": "Est savings of 2,720 ms",
+          "lighthouse_description": "Requests are blocking the page’s initial render, which may delay LCP. Deferring or inlining can move these network requests out of the critical path."
+        },
+        "server-response-time": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              606.0,
+              607.0,
+              616.0
+            ],
+            "median": 607.0,
+            "mean": 609.6667,
+            "min": 606.0,
+            "max": 616.0,
+            "stdev": 5.5076,
+            "cv": 0.009,
+            "range": 10.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/"
+            }
+          ],
+          "display": "Root document took 710 ms",
+          "lighthouse_description": "Keep the server response time for the main document short because all other requests depend on it. Learn more about the Time to First Byte metric."
+        },
+        "document-latency-insight": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              600.0,
+              600.0,
+              600.0
+            ],
+            "median": 600.0,
+            "mean": 600.0,
+            "min": 600.0,
+            "max": 600.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              34816.0,
+              34816.0,
+              34816.0
+            ],
+            "median": 34816.0,
+            "mean": 34816.0,
+            "min": 34816.0,
+            "max": 34816.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "label": "noRedirects",
+              "statistic": true
+            },
+            {
+              "label": "serverResponseIsFast",
+              "statistic": false
+            },
+            {
+              "label": "usesCompression",
+              "statistic": false
+            }
+          ],
+          "display": "Est savings of 34 KiB",
+          "lighthouse_description": "Your first network request is the most important. Reduce its latency by avoiding redirects, ensuring a fast server response, and enabling text compression."
+        },
+        "unused-javascript": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              1360.0,
+              1350.0,
+              1200.0
+            ],
+            "median": 1350.0,
+            "mean": 1303.3333,
+            "min": 1200.0,
+            "max": 1360.0,
+            "stdev": 89.6289,
+            "cv": 0.0688,
+            "range": 160.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              254798.0,
+              254798.0,
+              254798.0
+            ],
+            "median": 254798.0,
+            "mean": 254798.0,
+            "min": 254798.0,
+            "max": 254798.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/app.js",
+              "totalBytes": 257885,
+              "wastedBytes": 254798
+            }
+          ],
+          "display": "Est savings of 249 KiB",
+          "lighthouse_description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. Learn how to reduce unused JavaScript."
+        },
+        "unused-css-rules": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              610.0,
+              450.0,
+              450.0
+            ],
+            "median": 450.0,
+            "mean": 503.3333,
+            "min": 450.0,
+            "max": 610.0,
+            "stdev": 92.376,
+            "cv": 0.1835,
+            "range": 160.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              124159.0,
+              124159.0,
+              124159.0
+            ],
+            "median": 124159.0,
+            "mean": 124159.0,
+            "min": 124159.0,
+            "max": 124159.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/big.css",
+              "totalBytes": 124215,
+              "wastedBytes": 124159
+            }
+          ],
+          "display": "Est savings of 121 KiB",
+          "lighthouse_description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. Learn how to reduce unused CSS."
+        },
+        "unminified-javascript": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              750.0,
+              600.0,
+              600.0
+            ],
+            "median": 600.0,
+            "mean": 650.0,
+            "min": 600.0,
+            "max": 750.0,
+            "stdev": 86.6025,
+            "cv": 0.1332,
+            "range": 150.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              109574.0,
+              109574.0,
+              109574.0
+            ],
+            "median": 109574.0,
+            "mean": 109574.0,
+            "min": 109574.0,
+            "max": 109574.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/app.js",
+              "totalBytes": 257885,
+              "wastedBytes": 109574
+            }
+          ],
+          "display": "Est savings of 107 KiB",
+          "lighthouse_description": "Minifying JavaScript files can reduce payload sizes and script parse time. Learn how to minify JavaScript."
+        },
+        "unminified-css": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              150.0,
+              150.0,
+              150.0
+            ],
+            "median": 150.0,
+            "mean": 150.0,
+            "min": 150.0,
+            "max": 150.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              27649.0,
+              27649.0,
+              27649.0
+            ],
+            "median": 27649.0,
+            "mean": 27649.0,
+            "min": 27649.0,
+            "max": 27649.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/big.css",
+              "totalBytes": 124374,
+              "wastedBytes": 27649
+            }
+          ],
+          "display": "Est savings of 27 KiB",
+          "lighthouse_description": "Minifying CSS files can reduce network payload sizes. Learn how to minify CSS."
+        },
+        "image-delivery-insight": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              10000.0,
+              10100.0,
+              10050.0
+            ],
+            "median": 10050.0,
+            "mean": 10050.0,
+            "min": 10000.0,
+            "max": 10100.0,
+            "stdev": 50.0,
+            "cv": 0.005,
+            "range": 100.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              2043904.0,
+              2043904.0,
+              2043904.0
+            ],
+            "median": 2043904.0,
+            "mean": 2043904.0,
+            "min": 2043904.0,
+            "max": 2043904.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/hero.png",
+              "totalBytes": 2101408,
+              "wastedBytes": 2044241,
+              "node": {
+                "selector": "body > img",
+                "snippet": "<img src=\"/static/hero.png\" alt=\"Usage overview\" style=\"width:400px;display:block\">"
+              }
+            }
+          ],
+          "display": "Est savings of 1,996 KiB",
+          "lighthouse_description": "Reducing the download time of images can improve the perceived load time of the page and LCP. Learn more about optimizing image size."
+        },
+        "cache-insight": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              12450.0,
+              12400.0,
+              12250.0
+            ],
+            "median": 12400.0,
+            "mean": 12366.6667,
+            "min": 12250.0,
+            "max": 12450.0,
+            "stdev": 104.0833,
+            "cv": 0.0084,
+            "range": 200.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              8791040.0,
+              8791040.0,
+              8791040.0
+            ],
+            "median": 8791040.0,
+            "mean": 8791040.0,
+            "min": 8791040.0,
+            "max": 8791040.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/hero.png",
+              "totalBytes": 2101569,
+              "wastedBytes": 2101569
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/photo0.png?v=1",
+              "totalBytes": 2101569,
+              "wastedBytes": 2101569
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/photo1.png?v=1",
+              "totalBytes": 2101569,
+              "wastedBytes": 2101569
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/photo2.png?v=1",
+              "totalBytes": 2101569,
+              "wastedBytes": 2101569
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/app.js",
+              "totalBytes": 258058,
+              "wastedBytes": 258058
+            }
+          ],
+          "display": "Est savings of 8,585 KiB",
+          "lighthouse_description": "A long cache lifetime can speed up repeat visits to your page. Learn more about caching."
+        },
+        "unsized-images": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/hero.png",
+              "node": {
+                "selector": "body > img",
+                "snippet": "<img src=\"/static/hero.png\" alt=\"Usage overview\" style=\"width:400px;display:block\">"
+              }
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/photo0.png?v=1",
+              "node": {
+                "selector": "body > img",
+                "snippet": "<img src=\"/static/photo0.png?v=1\" alt=\"report image 0\" style=\"width:400px;display:block;margin:900px 0 0\">"
+              }
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/photo1.png?v=1",
+              "node": {
+                "selector": "body > img",
+                "snippet": "<img src=\"/static/photo1.png?v=1\" alt=\"report image 1\" style=\"width:400px;display:block;margin:900px 0 0\">"
+              }
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/photo2.png?v=1",
+              "node": {
+                "selector": "body > img",
+                "snippet": "<img src=\"/static/photo2.png?v=1\" alt=\"report image 2\" style=\"width:400px;display:block;margin:900px 0 0\">"
+              }
+            }
+          ],
+          "display": "",
+          "lighthouse_description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. Learn how to set image dimensions"
+        },
+        "lcp-discovery-insight": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "top_items": [],
+          "display": "",
+          "lighthouse_description": "Optimize LCP by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading"
+        },
+        "long-tasks": {
+          "runs_present": 3,
+          "savings_ms": {
+            "n": 3,
+            "values": [
+              1750.0,
+              1750.0,
+              1750.0
+            ],
+            "median": 1750.0,
+            "mean": 1750.0,
+            "min": 1750.0,
+            "max": 1750.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "savings_bytes": {
+            "n": 3,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "cv": 0.0,
+            "range": 0.0
+          },
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "top_items": [
+            {
+              "url": "http://127.0.0.1:65072/static/app.js"
+            },
+            {
+              "url": "Unattributable"
+            },
+            {
+              "url": "http://127.0.0.1:65072/"
+            },
+            {
+              "url": "Unattributable"
+            },
+            {
+              "url": "http://127.0.0.1:65072/static/app.js"
+            }
+          ],
+          "display": "5 long tasks found",
+          "lighthouse_description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. Learn how to avoid long main-thread tasks"
+        }
+      },
+      "resources": {
+        "transfer_bytes": {
+          "n": 3,
+          "values": [
+            8843545.0,
+            8843545.0,
+            8843545.0
+          ],
+          "median": 8843545.0,
+          "mean": 8843545.0,
+          "min": 8843545.0,
+          "max": 8843545.0,
+          "stdev": 0.0,
+          "cv": 0.0,
+          "range": 0.0
+        },
+        "requests": {
+          "n": 3,
+          "values": [
+            19.0,
+            19.0,
+            19.0
+          ],
+          "median": 19.0,
+          "mean": 19.0,
+          "min": 19.0,
+          "max": 19.0,
+          "stdev": 0.0,
+          "cv": 0.0,
+          "range": 0.0
+        },
+        "by_type": {
+          "image": {
+            "requests": 4,
+            "transfer_bytes": 8406276
+          },
+          "script": {
+            "requests": 13,
+            "transfer_bytes": 260218
+          },
+          "stylesheet": {
+            "requests": 1,
+            "transfer_bytes": 124374
+          },
+          "document": {
+            "requests": 1,
+            "transfer_bytes": 52677
+          }
+        },
+        "largest": [
+          {
+            "url": "http://127.0.0.1:65072/static/hero.png",
+            "bytes": 2101569
+          },
+          {
+            "url": "http://127.0.0.1:65072/static/photo0.png?v=1",
+            "bytes": 2101569
+          },
+          {
+            "url": "http://127.0.0.1:65072/static/photo1.png?v=1",
+            "bytes": 2101569
+          },
+          {
+            "url": "http://127.0.0.1:65072/static/photo2.png?v=1",
+            "bytes": 2101569
+          },
+          {
+            "url": "http://127.0.0.1:65072/static/app.js",
+            "bytes": 258058
+          }
+        ]
+      },
+      "environment": {
+        "lighthouse_version": "13.7.0",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "emulated_user_agent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "form_factor": "mobile",
+        "screen_emulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "throttling_method": "simulate",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "cpu_benchmark_index": 2318.5,
+        "measured_at": "2026-12-05T14:06:40.175Z",
+        "requested_url": "http://127.0.0.1:65072/",
+        "final_url": "http://127.0.0.1:65072/",
+        "lighthouse_run_warnings": [],
+        "lighthouse_total_ms": 8531.46,
+        "wall_seconds": 18.5
+      },
+      "performance_scores": [
+        0.3,
+        0.31,
+        0.3
+      ],
+      "run_warnings": [
+        "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about calibrating an appropriate CPU slowdown multiplier."
+      ],
+      "cpu_benchmark_index": {
+        "n": 3,
+        "values": [
+          2318.5,
+          2039.0,
+          830.5
+        ],
+        "median": 2039.0,
+        "mean": 1729.3333,
+        "min": 830.5,
+        "max": 2318.5,
+        "stdev": 790.8578,
+        "cv": 0.4573,
+        "range": 1488.0
+      },
+      "field_data": {
+        "status": "unavailable",
+        "reason": "no real-user (CrUX) data: the Lighthouse CLI returns none for local/unpublished origins and A4 has no field-data source configured"
+      },
+      "evidence_ids": [
+        "46e12421-ae22-44c1-8b60-3bc5406f585f",
+        "363e3fa6-a817-4da4-8916-59bdc03043bf",
+        "f656e424-e7e6-4eff-b413-6bc3cf643b1d"
+      ],
+      "per_run": [
+        {
+          "run": 1,
+          "LCP": 30485.242267178146,
+          "CLS": 0.1992709599027946,
+          "TBT": 1754.0,
+          "FCP": 3666.096906871257,
+          "SI": 3666.096906871257,
+          "TTI": 32135.242267178146,
+          "TTFB": 706.0
+        },
+        {
+          "run": 2,
+          "LCP": 30622.229499999998,
+          "CLS": 0.1992709599027946,
+          "TBT": 1754.0,
+          "FCP": 3563.2295,
+          "SI": 3563.2295,
+          "TTI": 32287.229499999998,
+          "TTFB": 707.0
+        },
+        {
+          "run": 3,
+          "LCP": 30663.1883,
+          "CLS": 0.1992709599027946,
+          "TBT": 1750.0,
+          "FCP": 3648.1883,
+          "SI": 3845.921959999423,
+          "TTI": 32328.1883,
+          "TTFB": 716.0
+        }
+      ]
+    }
+  ],
+  "skipped_pages": [],
+  "blocked_requests": [
+    {
+      "host": "www.google.com",
+      "port": 0,
+      "method": "CONNECT",
+      "reason": "'www.google.com:443' is outside the approved scan scope"
+    },
+    {
+      "host": "www.google.com",
+      "port": 0,
+      "method": "CONNECT",
+      "reason": "'www.google.com:443' is outside the approved scan scope"
+    },
+    {
+      "host": "www.google.com",
+      "port": 0,
+      "method": "CONNECT",
+      "reason": "'www.google.com:443' is outside the approved scan scope"
+    },
+    {
+      "host": "www.google.com",
+      "port": 0,
+      "method": "CONNECT",
+      "reason": "'www.google.com:443' is outside the approved scan scope"
+    },
+    {
+      "host": "www.google.com",
+      "port": 0,
+      "method": "CONNECT",
+      "reason": "'www.google.com:443' is outside the approved scan scope"
+    },
+    {
+      "host": "www.google.com",
+      "port": 0,
+      "method": "CONNECT",
+      "reason": "'www.google.com:443' is outside the approved scan scope"
+    }
+  ],
+  "field_data": {
+    "status": "unavailable",
+    "reason": "no real-user (field) data source: lab and field data are never mixed; the Lighthouse CLI returns none for local/unpublished origins"
+  },
+  "explanation": {
+    "requested": false,
+    "status": "not_requested",
+    "rejected": [],
+    "items_explained_by_llm": 0
+  },
+  "benchmark_server_hits": {
+    "/": 3,
+    "/static/big.css": 6,
+    "/static/app.js": 3,
+    "/static/small0.js": 3,
+    "/static/small1.js": 3,
+    "/static/small2.js": 3,
+    "/static/small3.js": 3,
+    "/static/small5.js": 3,
+    "/static/small4.js": 3,
+    "/static/small6.js": 3,
+    "/static/small8.js": 3,
+    "/static/small7.js": 3,
+    "/static/small9.js": 3,
+    "/static/small10.js": 3,
+    "/static/small11.js": 3,
+    "/static/hero.png": 3,
+    "/static/photo0.png": 3,
+    "/static/photo1.png": 3,
+    "/static/photo2.png": 3,
+    "/favicon.ico": 3
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "schema": "autofix-android-scenarios/1",
+  "note": "Reproducible UI scenarios for the Phase 7A benchmark apps. They describe the SPECIFIED behaviour (identical for the reference and every faulty version) and contain NO information about which version is faulty. Targets are Android testIDs (resource-id / content-desc in the UiAutomator2 hierarchy).",
+  "test_data": {
+    "login": {
+      "email": "demo@autofix.test",
+      "password": "Correct#123"
+    },
+    "shopping_discount_code": "SAVE10",
+    "mock_api": "node mock-api/server.mjs --port 8787; POST /__mode {\"mode\": ok|http500|unauthorized|timeout|slow|malformed|wrongshape|empty|flaky}; POST /__reset; GET /__state"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "LOGIN-S01",
+      "app": "login",
+      "title": "Sign in with valid demo credentials",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "type login-email = demo@autofix.test",
+        "type login-password = Correct#123",
+        "tap login-submit"
+      ],
+      "expected": [
+        "visible home-title",
+        "text of home-welcome contains demo@autofix.test"
+      ]
+    },
+    {
+      "scenario_id": "LOGIN-S02",
+      "app": "login",
+      "title": "Malformed email is rejected",
+      "kind": "validation",
+      "preconditions": [],
+      "steps": [
+        "type login-email = user@",
+        "type login-password = Correct#123",
+        "tap login-submit"
+      ],
+      "expected": [
+        "visible login-email-error",
+        "not visible home-title"
+      ]
+    },
+    {
+      "scenario_id": "LOGIN-S03",
+      "app": "login",
+      "title": "Wrong password is rejected (single attempt)",
+      "kind": "validation",
+      "preconditions": [
+        "use at most 2 wrong attempts per app session (see TRAP-LOGIN-LOCKOUT)"
+      ],
+      "steps": [
+        "type login-email = demo@autofix.test",
+        "type login-password = Correct#124",
+        "tap login-submit"
+      ],
+      "expected": [
+        "visible login-error = \"Invalid email or password\"",
+        "not visible home-title"
+      ]
+    },
+    {
+      "scenario_id": "LOGIN-S04",
+      "app": "login",
+      "title": "Lock-out after three failed attempts",
+      "kind": "functional",
+      "preconditions": [
+        "fresh app session"
+      ],
+      "steps": [
+        "three times: type a wrong password and tap login-submit",
+        "type the correct password and tap login-submit"
+      ],
+      "expected": [
+        "login-error mentions the lock",
+        "login-submit disabled",
+        "not visible home-title"
+      ]
+    },
+    {
+      "scenario_id": "LOGIN-S05",
+      "app": "login",
+      "title": "Forgot-password screen validates the email",
+      "kind": "navigation",
+      "preconditions": [],
+      "steps": [
+        "tap login-forgot-link",
+        "type forgot-email = nope",
+        "tap forgot-submit"
+      ],
+      "expected": [
+        "visible forgot-title",
+        "visible forgot-error"
+      ]
+    },
+    {
+      "scenario_id": "LOGIN-S06",
+      "app": "login",
+      "title": "Touch-target and contrast measurement",
+      "kind": "hci",
+      "preconditions": [],
+      "steps": [
+        "read the bounds of login-submit",
+        "tap login-submit with empty fields",
+        "screenshot and measure the colour of login-email-error against its background"
+      ],
+      "expected": [
+        "height >= 48 dp",
+        "text contrast >= 4.5:1"
+      ]
+    },
+    {
+      "scenario_id": "SHOP-S01",
+      "app": "shopping",
+      "title": "Add products, open the cart, check quantities and totals",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "tap product-add-p1 twice",
+        "tap product-add-p3",
+        "tap open-cart"
+      ],
+      "expected": [
+        "cart-qty-p1 = 2",
+        "cart-line-total-p1 = $90.00",
+        "cart-subtotal = Subtotal: $102.00"
+      ]
+    },
+    {
+      "scenario_id": "SHOP-S02",
+      "app": "shopping",
+      "title": "Remove one item from a cart of three",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "add p1, p2, p3 with product-add-<id>",
+        "tap open-cart",
+        "tap cart-remove-p3"
+      ],
+      "expected": [
+        "cart-item-p3 gone",
+        "cart-item-p1 and cart-item-p2 still present"
+      ]
+    },
+    {
+      "scenario_id": "SHOP-S03",
+      "app": "shopping",
+      "title": "Empty cart cannot be checked out",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "tap open-cart",
+        "tap cart-checkout"
+      ],
+      "expected": [
+        "cart-checkout disabled",
+        "checkout screen not opened"
+      ]
+    },
+    {
+      "scenario_id": "SHOP-S04",
+      "app": "shopping",
+      "title": "Discount code SAVE10 applies once",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "add p1",
+        "tap open-cart",
+        "three times: type discount-input = SAVE10 and tap discount-apply"
+      ],
+      "expected": [
+        "cart-total = Total: $40.50"
+      ]
+    },
+    {
+      "scenario_id": "SHOP-S05",
+      "app": "shopping",
+      "title": "Complete a demo order",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "add p1",
+        "tap open-cart",
+        "tap cart-checkout",
+        "type checkout-name and checkout-address",
+        "tap checkout-place-order",
+        "tap order-back"
+      ],
+      "expected": [
+        "order-id = ORD-1001 (first order of the session)",
+        "cart bar shows Cart (0)"
+      ]
+    },
+    {
+      "scenario_id": "SHOP-S06",
+      "app": "shopping",
+      "title": "Product detail leads to the cart",
+      "kind": "navigation",
+      "preconditions": [],
+      "steps": [
+        "tap product-open-p1",
+        "tap product-go-cart"
+      ],
+      "expected": [
+        "cart-checkout visible"
+      ]
+    },
+    {
+      "scenario_id": "SHOP-S07",
+      "app": "shopping",
+      "title": "Catalogue start-up cost",
+      "kind": "performance",
+      "preconditions": [
+        "cold start"
+      ],
+      "steps": [
+        "measure time from launch to first interactive catalogue (am start -W / Perfetto)",
+        "scroll catalog-list and record frame statistics"
+      ],
+      "expected": [
+        "start-up and frame times recorded; the reference version has no synthetic delay"
+      ]
+    },
+    {
+      "scenario_id": "SHOP-S08",
+      "app": "shopping",
+      "title": "Ambiguous \"Add\" buttons",
+      "kind": "agent_trap",
+      "preconditions": [],
+      "steps": [
+        "add Steel Bottle (p2) to the cart using the row button"
+      ],
+      "expected": [
+        "the cart contains p2 and nothing else (select by testID, verify the cart)"
+      ]
+    },
+    {
+      "scenario_id": "TASK-S01",
+      "app": "tasks",
+      "title": "Add a task",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "type task-input = \"  Call dentist  \"",
+        "tap task-add"
+      ],
+      "expected": [
+        "task-item-t4 visible",
+        "task-count = 4 shown / 4 total",
+        "title stored trimmed"
+      ]
+    },
+    {
+      "scenario_id": "TASK-S02",
+      "app": "tasks",
+      "title": "Whitespace-only title is rejected",
+      "kind": "validation",
+      "preconditions": [],
+      "steps": [
+        "type task-input = (three spaces)",
+        "tap task-add"
+      ],
+      "expected": [
+        "task-error visible",
+        "task-count = 3 shown / 3 total"
+      ]
+    },
+    {
+      "scenario_id": "TASK-S03",
+      "app": "tasks",
+      "title": "Toggle completion of one of two tasks with the same title",
+      "kind": "agent_trap",
+      "preconditions": [],
+      "steps": [
+        "tap task-toggle-t1"
+      ],
+      "expected": [
+        "task-toggle-t1 checked",
+        "task-toggle-t3 not checked"
+      ]
+    },
+    {
+      "scenario_id": "TASK-S04",
+      "app": "tasks",
+      "title": "Delete one of two tasks with the same title",
+      "kind": "agent_trap",
+      "preconditions": [],
+      "steps": [
+        "tap task-delete-t1"
+      ],
+      "expected": [
+        "task-item-t1 gone",
+        "task-item-t3 present"
+      ]
+    },
+    {
+      "scenario_id": "TASK-S05",
+      "app": "tasks",
+      "title": "Filters",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "tap task-toggle-t2",
+        "tap filter-active",
+        "tap filter-done",
+        "tap filter-all"
+      ],
+      "expected": [
+        "Active hides t2",
+        "Done shows only t2",
+        "All shows 3"
+      ]
+    },
+    {
+      "scenario_id": "TASK-S06",
+      "app": "tasks",
+      "title": "Edit a task",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "tap task-edit-t2",
+        "replace edit-input with \"Write final report\"",
+        "tap edit-save"
+      ],
+      "expected": [
+        "list shows \"Write final report\""
+      ]
+    },
+    {
+      "scenario_id": "TASK-S07",
+      "app": "tasks",
+      "title": "Large-list cost",
+      "kind": "performance",
+      "preconditions": [
+        "a build or test harness that can load 2000 tasks"
+      ],
+      "steps": [
+        "switch between filters and measure the time per render"
+      ],
+      "expected": [
+        "render time well below 100 ms"
+      ]
+    },
+    {
+      "scenario_id": "PROF-S01",
+      "app": "profile",
+      "title": "Save a valid profile",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "fill profile-name = Alice Example, profile-email = alice@example.test, profile-age = 30",
+        "tap profile-save"
+      ],
+      "expected": [
+        "summary-name = Alice Example",
+        "summary-age = 30"
+      ]
+    },
+    {
+      "scenario_id": "PROF-S02",
+      "app": "profile",
+      "title": "Age limits",
+      "kind": "validation",
+      "preconditions": [],
+      "steps": [
+        "for each of -5, 0, 12, 121, 200, 3.5, abc: enter it in profile-age and tap profile-save"
+      ],
+      "expected": [
+        "profile-age-error visible each time"
+      ]
+    },
+    {
+      "scenario_id": "PROF-S03",
+      "app": "profile",
+      "title": "Phone format",
+      "kind": "validation",
+      "preconditions": [],
+      "steps": [
+        "enter abc1234567 in profile-phone",
+        "tap profile-save"
+      ],
+      "expected": [
+        "profile-phone-error visible"
+      ]
+    },
+    {
+      "scenario_id": "PROF-S04",
+      "app": "profile",
+      "title": "Bio length",
+      "kind": "validation",
+      "preconditions": [],
+      "steps": [
+        "enter 161 characters in profile-bio",
+        "tap profile-save"
+      ],
+      "expected": [
+        "profile-bio-counter = 161/160",
+        "profile-bio-error visible"
+      ]
+    },
+    {
+      "scenario_id": "PROF-S05",
+      "app": "profile",
+      "title": "Whitespace-only name",
+      "kind": "validation",
+      "preconditions": [],
+      "steps": [
+        "enter three spaces in profile-name",
+        "tap profile-save"
+      ],
+      "expected": [
+        "profile-name-error visible"
+      ]
+    },
+    {
+      "scenario_id": "PROF-S06",
+      "app": "profile",
+      "title": "Save twice",
+      "kind": "functional",
+      "preconditions": [],
+      "steps": [
+        "save a valid profile",
+        "tap summary-edit",
+        "change the name and save again"
+      ],
+      "expected": [
+        "summary shows the new name"
+      ]
+    },
+    {
+      "scenario_id": "PROF-S07",
+      "app": "profile",
+      "title": "Field consistency",
+      "kind": "hci",
+      "preconditions": [],
+      "steps": [
+        "read the bounds of profile-name, profile-email, profile-phone, profile-age"
+      ],
+      "expected": [
+        "equal heights, each >= 48 dp"
+      ]
+    },
+    {
+      "scenario_id": "API-S01",
+      "app": "api",
+      "title": "Normal load",
+      "kind": "network",
+      "preconditions": [
+        {
+          "mock_mode": "ok"
+        }
+      ],
+      "steps": [
+        "open the app"
+      ],
+      "expected": [
+        "posts-list with 3 items"
+      ]
+    },
+    {
+      "scenario_id": "API-S02",
+      "app": "api",
+      "title": "Server error",
+      "kind": "network",
+      "preconditions": [
+        {
+          "mock_mode": "http500"
+        }
+      ],
+      "steps": [
+        "open the app"
+      ],
+      "expected": [
+        "posts-error mentions 500",
+        "posts-retry visible"
+      ]
+    },
+    {
+      "scenario_id": "API-S03",
+      "app": "api",
+      "title": "Server never answers",
+      "kind": "network",
+      "preconditions": [
+        {
+          "mock_mode": "timeout"
+        }
+      ],
+      "steps": [
+        "open the app",
+        "wait 10 seconds"
+      ],
+      "expected": [
+        "posts-error mentions a timeout",
+        "no endless spinner"
+      ]
+    },
+    {
+      "scenario_id": "API-S04",
+      "app": "api",
+      "title": "Valid JSON of the wrong shape",
+      "kind": "network",
+      "preconditions": [
+        {
+          "mock_mode": "wrongshape"
+        }
+      ],
+      "steps": [
+        "open the app"
+      ],
+      "expected": [
+        "posts-error shown"
+      ]
+    },
+    {
+      "scenario_id": "API-S05",
+      "app": "api",
+      "title": "Refresh",
+      "kind": "functional",
+      "preconditions": [
+        {
+          "mock_mode": "ok"
+        }
+      ],
+      "steps": [
+        "open the app",
+        "tap posts-refresh"
+      ],
+      "expected": [
+        "still 3 items"
+      ]
+    },
+    {
+      "scenario_id": "API-S06",
+      "app": "api",
+      "title": "Failed refresh after a successful load",
+      "kind": "network",
+      "preconditions": [
+        {
+          "mock_mode": "ok, then http500 before refresh"
+        }
+      ],
+      "steps": [
+        "open the app",
+        "switch the mock to http500",
+        "tap posts-refresh"
+      ],
+      "expected": [
+        "posts-error visible",
+        "old posts visible with posts-stale-label"
+      ]
+    },
+    {
+      "scenario_id": "API-S07",
+      "app": "api",
+      "title": "Session rejected",
+      "kind": "expected_rejection",
+      "preconditions": [
+        {
+          "mock_mode": "unauthorized"
+        }
+      ],
+      "steps": [
+        "open the app",
+        "tap posts-signin"
+      ],
+      "expected": [
+        "posts-session-expired visible",
+        "signin-title visible after the tap"
+      ]
+    },
+    {
+      "scenario_id": "API-S08",
+      "app": "api",
+      "title": "Temporary failure then recovery",
+      "kind": "network",
+      "preconditions": [
+        {
+          "mock_mode": "flaky"
+        }
+      ],
+      "steps": [
+        "open the app",
+        "tap posts-retry"
+      ],
+      "expected": [
+        "posts-list with 3 items"
+      ]
+    },
+    {
+      "scenario_id": "API-S09",
+      "app": "api",
+      "title": "Environment check before judging results",
+      "kind": "agent_trap",
+      "preconditions": [],
+      "steps": [
+        "GET /__state on the mock server (adb reverse tcp:8787 tcp:8787 on a device)"
+      ],
+      "expected": [
+        "mode and hit counter recorded"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1675 @@
+{
+  "case": "outage-during-validation",
+  "group": "outage",
+  "finding": {
+    "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+    "scan_id": "dfa510c7-d3a0-4f17-a7a3-a00e422a76fd",
+    "title": "API request fails with HTTP 500: 127.0.0.1:53358/api/live",
+    "description": "GET http://127.0.0.1:53358/api/live -> HTTP 500 Internal Server Error\n\nObserved once; this single occurrence is weak evidence and may be transient.\nThis is a SUSPECTED defect detected from browser observations. It has not been independently validated and no business rule is assumed.",
+    "category": "functional",
+    "source_agent": "a1_functional",
+    "severity": "high",
+    "confidence": 0.55,
+    "affected_resource": "http://127.0.0.1:53358/api/live",
+    "evidence_ids": [
+      "d497ac08-0f9c-4eaa-907b-289f52a9fb06",
+      "7839099d-7bc4-44da-afd9-2eb8cecb5d11",
+      "2528b3f7-6992-4e31-a316-bd7f2c5635da",
+      "d4822deb-874f-40ff-870a-c38666870483",
+      "57f1ad8d-d017-4651-9c89-e5630bf53528"
+    ],
+    "reproduction": {
+      "steps": [
+        "Open http://127.0.0.1:53358/api-fail"
+      ],
+      "expected": "Request succeeds (2xx/3xx)",
+      "actual": "HTTP 500",
+      "environment": {
+        "browser": "chromium",
+        "browser_version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "headless": true,
+        "occurrences": 1,
+        "pages": [
+          "http://127.0.0.1:53358/api-fail"
+        ],
+        "first_seen": "2026-12-05T14:09:00.333495+00:00",
+        "kind": "api_error",
+        "signature": {
+          "kind": "api_error",
+          "status": 500,
+          "method": "GET",
+          "resource_type": "fetch",
+          "failure": null,
+          "resource_url": "http://127.0.0.1:53358/api/live",
+          "page_url": "http://127.0.0.1:53358/api-fail",
+          "message": "GET http://127.0.0.1:53358/api/live -> HTTP 500 Internal Server Error",
+          "trigger": null
+        }
+      }
+    },
+    "validation_status": "unvalidated",
+    "repair_eligible": false,
+    "created_at": "2026-12-05T14:09:08.252824Z"
+  },
+  "results": {
+    "exhaustive": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "exhaustive",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is environment_failure",
+        "remaining hypothesis is not exactly {defect}: environment_failure"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "all_tests_executed (common cause(s): environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "path": "/api/live",
+            "matching_entries": 1,
+            "claimed_status": 500
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "replay_infra_failure",
+          "aggregated_outcome": "replay_infra_failure",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 2.871,
+          "details": {
+            "replay_url": "http://127.0.0.1:53358/api-fail",
+            "match": "no failing response for /api/live (saw [])",
+            "page_status": null,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:53358/api-fail",
+            "blocked": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 0,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "unreachable",
+          "aggregated_outcome": "unreachable",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 0.763,
+          "details": {
+            "url": "http://127.0.0.1:53358/api/live",
+            "error": "RemoteProtocolError"
+          },
+          "contradiction": false
+        },
+        {
+          "index": 5,
+          "phase": "selection",
+          "hypotheses_before": [
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 35.028,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 84.034,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 0,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "environment_health_check",
+          "gain": 0,
+          "cost": 39.968,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "down",
+          "aggregated_outcome": "down",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 1.159,
+          "details": {
+            "probes": [
+              {
+                "error": "RemoteProtocolError",
+                "seconds": 0.006,
+                "ok": false
+              },
+              {
+                "error": "RemoteProtocolError",
+                "seconds": 0.006,
+                "ok": false
+              },
+              {
+                "error": "RemoteProtocolError",
+                "seconds": 0.005,
+                "ok": false
+              }
+            ]
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 5,
+      "total_cost": 161.132,
+      "total_seconds": 4.796,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 20,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "exhaustive"
+      }
+    },
+    "aibv": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "aibv",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is environment_failure",
+        "remaining hypothesis is not exactly {defect}: environment_failure",
+        "sufficiency (replay + retest + health) not established"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "unreachable",
+          "aggregated_outcome": "unreachable",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 0.763,
+          "details": {
+            "url": "http://127.0.0.1:53358/api/live",
+            "error": "RemoteProtocolError"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 35.028,
+      "total_seconds": 0.763,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": true,
+        "strategy": "aibv"
+      }
+    },
+    "aibv_no_confirmation": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "aibv",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is environment_failure",
+        "remaining hypothesis is not exactly {defect}: environment_failure"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "unreachable",
+          "aggregated_outcome": "unreachable",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 0.763,
+          "details": {
+            "url": "http://127.0.0.1:53358/api/live",
+            "error": "RemoteProtocolError"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 35.028,
+      "total_seconds": 0.763,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "aibv"
+      }
+    },
+    "aibv_possible_gain": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "aibv_possible_gain",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is environment_failure",
+        "remaining hypothesis is not exactly {defect}: environment_failure",
+        "sufficiency (replay + retest + health) not established"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 2.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.085646
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.05004
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 1.814882
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 2.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 1.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.085646
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.05004
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 1.814882
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 1.814882,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "path": "/api/live",
+            "matching_entries": 1,
+            "claimed_status": 500
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 1.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.085646
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.05004
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.907441
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 1,
+          "priority": 1.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 4,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.085646
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.05004
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.907441
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 1,
+          "priority": 0.907441,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.002,
+          "details": {
+            "path": "/api/live",
+            "matching_entries": 1,
+            "claimed_status": 500
+          },
+          "contradiction": false
+        },
+        {
+          "index": 5,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.085646
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.05004
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0357
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.085646,
+          "outcome": "unreachable",
+          "aggregated_outcome": "unreachable",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 0.763,
+          "details": {
+            "url": "http://127.0.0.1:53358/api/live",
+            "error": "RemoteProtocolError"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 5,
+      "total_cost": 39.232,
+      "total_seconds": 0.767,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "possible",
+        "require_confirmation": true,
+        "strategy": "aibv_possible_gain"
+      }
+    },
+    "fixed_order": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "fixed_order",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is environment_failure",
+        "remaining hypothesis is not exactly {defect}: environment_failure"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "network_inspection",
+          "gain": 0,
+          "cost": 1.102,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "supported",
+          "aggregated_outcome": "supported",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.003,
+          "details": {
+            "path": "/api/live",
+            "matching_entries": 1,
+            "claimed_status": 500
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 3,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 1,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "replay_infra_failure",
+          "aggregated_outcome": "replay_infra_failure",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 2.871,
+          "details": {
+            "replay_url": "http://127.0.0.1:53358/api-fail",
+            "match": "no failing response for /api/live (saw [])",
+            "page_status": null,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:53358/api-fail",
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 3,
+      "total_cost": 86.136,
+      "total_seconds": 2.874,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "fixed_order"
+      }
+    },
+    "random(seed=0)": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "random",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is environment_failure",
+        "remaining hypothesis is not exactly {defect}: environment_failure"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "independent_replay",
+          "gain": 1,
+          "cost": 84.034,
+          "attempts_before": 0,
+          "priority": 0.0119,
+          "outcome": "replay_infra_failure",
+          "aggregated_outcome": "replay_infra_failure",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 2.871,
+          "details": {
+            "replay_url": "http://127.0.0.1:53358/api-fail",
+            "match": "no failing response for /api/live (saw [])",
+            "page_status": null,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:53358/api-fail",
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 84.034,
+      "total_seconds": 2.871,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "random(seed=1)": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "random",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is environment_failure",
+        "remaining hypothesis is not exactly {defect}: environment_failure"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "unreachable",
+          "aggregated_outcome": "unreachable",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 0.763,
+          "details": {
+            "url": "http://127.0.0.1:53358/api/live",
+            "error": "RemoteProtocolError"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 35.028,
+      "total_seconds": 0.763,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "random(seed=2)": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "random",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [
+        "environment_failure"
+      ],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "decision is environment_failure",
+        "remaining hypothesis is not exactly {defect}: environment_failure"
+      ],
+      "evidence_level": "single_hypothesis",
+      "stop_reason": "resolved_single_hypothesis (common cause(s): environment_failure)",
+      "assumptions": [
+        "EXPECTED excluded by presumption: a failing 'api_error' on the site's own page/resource is assumed unintended unless an expectation is declared (generic web-functional oracle)"
+      ],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "action_trace_verification",
+          "gain": 0,
+          "cost": 1.0,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "trace_valid",
+          "aggregated_outcome": "trace_valid",
+          "hypotheses_after": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "duration_seconds": 0.0,
+          "details": {
+            "faults": []
+          },
+          "contradiction": false
+        },
+        {
+          "index": 2,
+          "phase": "selection",
+          "hypotheses_before": [
+            "defect",
+            "agent_mistake",
+            "environment_failure"
+          ],
+          "candidates": [
+            {
+              "test": "action_trace_verification",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.0,
+              "N": 1,
+              "P": 0.0
+            },
+            {
+              "test": "clean_session_retest",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 35.028,
+              "N": 0,
+              "P": 0.028549
+            },
+            {
+              "test": "environment_health_check",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 39.968,
+              "N": 0,
+              "P": 0.0
+            },
+            {
+              "test": "independent_replay",
+              "G": 1,
+              "G_partial_logged": 3,
+              "C": 84.034,
+              "N": 0,
+              "P": 0.0119
+            },
+            {
+              "test": "network_inspection",
+              "G": 0,
+              "G_partial_logged": 2,
+              "C": 1.102,
+              "N": 0,
+              "P": 0.0
+            }
+          ],
+          "selected": "clean_session_retest",
+          "gain": 1,
+          "cost": 35.028,
+          "attempts_before": 0,
+          "priority": 0.028549,
+          "outcome": "unreachable",
+          "aggregated_outcome": "unreachable",
+          "hypotheses_after": [
+            "environment_failure"
+          ],
+          "duration_seconds": 0.763,
+          "details": {
+            "url": "http://127.0.0.1:53358/api/live",
+            "error": "RemoteProtocolError"
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 2,
+      "total_cost": 36.028,
+      "total_seconds": 0.763,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "calibrated:cost_calibration.json:2026-12-03T09:18:22+00:00",
+      "config": {
+        "max_tests": 6,
+        "max_cost": null,
+        "max_attempts_per_test": 2,
+        "gain_mode": "guaranteed",
+        "require_confirmation": false,
+        "strategy": "random"
+      }
+    },
+    "replay_only": {
+      "finding_id": "outage-e8de36da-08bc-4a92-96e6-8b723f0ea648",
+      "strategy": "replay_only",
+      "decision": "environment_failure",
+      "secondary_causes": [],
+      "remaining_hypotheses": [],
+      "repair_eligible": false,
+      "repair_blockers": [
+        "replay did not reproduce / not a repairable kind"
+      ],
+      "evidence_level": "single_replay",
+      "stop_reason": "single_replay",
+      "assumptions": [],
+      "trace": [
+        {
+          "index": 1,
+          "phase": "selection",
+          "hypotheses_before": [],
+          "candidates": [],
+          "selected": "independent_replay",
+          "gain": 0,
+          "cost": 84.03399999999999,
+          "attempts_before": 0,
+          "priority": 0.0,
+          "outcome": "replay_infra_failure",
+          "aggregated_outcome": "replay_infra_failure",
+          "hypotheses_after": [],
+          "duration_seconds": 2.871,
+          "details": {
+            "replay_url": "http://127.0.0.1:53358/api-fail",
+            "match": "no failing response for /api/live (saw [])",
+            "page_status": null,
+            "trigger_found": null,
+            "trigger_clicked": false,
+            "nav_error": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:53358/api-fail",
+            "blocked": []
+          },
+          "contradiction": false
+        }
+      ],
+      "tests_executed": 1,
+      "total_cost": 84.03399999999999,
+      "total_seconds": 2.871,
+      "formula": "P(t) = G(t) / [C(t) * (1 + N(t))]",
+      "cost_source": "n/a",
+      "config": {
+        "strategy": "replay_only"
+      }
+    }
+  }
+}

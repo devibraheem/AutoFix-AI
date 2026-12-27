@@ -1,0 +1,10 @@
+{
+  "name": "autofix-ai",
+  "private": true,
+  "description": "Convenience launcher for the local development stack (Redis + Celery worker + FastAPI + Vite). No dependencies: it only runs backend/scripts/run_stack.py.",
+  "scripts": {
+    "dev": "backend\\.venv\\Scripts\\python backend\\scripts\\run_stack.py --frontend --demo-site",
+    "dev:no-demo": "backend\\.venv\\Scripts\\python backend\\scripts\\run_stack.py --frontend",
+    "dev:api": "backend\\.venv\\Scripts\\python backend\\scripts\\run_stack.py"
+  }
+}

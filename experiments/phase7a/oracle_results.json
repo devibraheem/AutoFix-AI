@@ -1,0 +1,567 @@
+{
+  "generated_at": "2026-12-05T04:01:27.631Z",
+  "node": "v24.16.0",
+  "results": [
+    {
+      "app": "login",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 46.3,
+      "total": 11,
+      "passed": 11,
+      "failed": []
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 50.7,
+      "total": 11,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "login [LOGIN-F01] rejects malformed emails",
+          "tag": "LOGIN-F01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:29:38)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "test": "login [LOGIN-F01] shows the email error in the UI for a malformed address",
+          "tag": "LOGIN-F01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:38:59)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 73.6,
+      "total": 11,
+      "passed": 10,
+      "failed": [
+        {
+          "test": "login [LOGIN-F02] rejects a wrong password that only shares a prefix with the real one",
+          "tag": "LOGIN-F02",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:45:53)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 27.4,
+      "total": 11,
+      "passed": 10,
+      "failed": [
+        {
+          "test": "login [LOGIN-F03] locks sign-in after three failed attempts, even for the correct password",
+          "tag": "LOGIN-F03",
+          "message": "Error: expect(received).toMatch(expected)\n\nExpected pattern: /locked/i\nReceived string:  \"Invalid email or password\"\n    at Object.toMatch (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:85:62)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-H01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 30.9,
+      "total": 11,
+      "passed": 10,
+      "failed": [
+        {
+          "test": "login [LOGIN-H01] primary action meets the 48dp minimum touch-target height",
+          "tag": "LOGIN-H01",
+          "message": "Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 48\nReceived:    24\n    at Object.toBeGreaterThanOrEqual (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:102:27)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-H02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 13.5,
+      "total": 11,
+      "passed": 10,
+      "failed": [
+        {
+          "test": "login [LOGIN-H02] error text has at least 4.5:1 contrast on the white background",
+          "tag": "LOGIN-H02",
+          "message": "Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 4.5\nReceived:    1.974339534740612\n    at Object.toBeGreaterThanOrEqual (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:109:42)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "login",
+      "case_id": "LOGIN-N01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 13.6,
+      "total": 11,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "login [LOGIN-N01] accepts the demo credentials and shows Home with the email",
+          "tag": "LOGIN-N01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:53:52)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "test": "login [LOGIN-N01] navigates to Home after a successful sign-in",
+          "tag": "LOGIN-N01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:61:52)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 14.3,
+      "total": 13,
+      "passed": 13,
+      "failed": []
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F01] a line total is price x quantity and the cart total follows",
+          "tag": "SHOP-F01",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"$90.00\"\nReceived: \"$45.00\"\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:29:40)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.6,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F02] removing an item removes exactly that item",
+          "tag": "SHOP-F02",
+          "message": "Error: Couldn't find a navigation context. Have you wrapped your app with 'NavigationContainer'? See https://reactnavigation.org/docs/getting-started for setup instructions.\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:53:50)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (D:\\AutoFix\\AutoFix-AI\\ben"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.3,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F03] checkout is disabled and unreachable with an empty cart",
+          "tag": "SHOP-F03",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:61:83)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F04",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F04] the same discount code cannot be stacked",
+          "tag": "SHOP-F04",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Total: $40.50\"\nReceived: \"Total: $31.50\"\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:94:32)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F05",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 13.7,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-F05] the cart is empty after an order has been placed",
+          "tag": "SHOP-F05",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:136:48)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-N01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.6,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-N01] \"Go to cart\" on the product screen opens the cart",
+          "tag": "SHOP-N01",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:102:55)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-P01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 70.7,
+      "total": 13,
+      "passed": 12,
+      "failed": [
+        {
+          "test": "shopping [SHOP-P01] the catalogue screen mounts quickly (< 400 ms after a warm-up render)",
+          "tag": "SHOP-P01",
+          "message": "Error: expect(received).toBeLessThan(expected)\n\nExpected: < 400\nReceived:   7692\n    at Object.toBeLessThan (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:144:16)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 40.3,
+      "total": 10,
+      "passed": 10,
+      "failed": []
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F01] deleting a task removes only that task, even if another task has the same title",
+          "tag": "TASK-F01",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:57:37)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.9,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F02] rejects an empty or whitespace-only title and does not add a task",
+          "tag": "TASK-F02",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:35:35)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.7,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F03] toggling a task changes only that task, even if another task has the same title",
+          "tag": "TASK-F03",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:43:83)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F04",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 15.4,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F04] the Active filter hides completed tasks and Done shows only completed ones",
+          "tag": "TASK-F04",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:65:37)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-F05",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.4,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-F05] editing a task saves the new title and returns to the list",
+          "tag": "TASK-F05",
+          "message": "Error: expect(received).not.toBeNull()\n\nReceived: null\n    at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:80:62)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "tasks",
+      "case_id": "TASK-P01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 16,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "tasks [TASK-P01] computing the visible list for 2000 tasks takes under 100 ms",
+          "tag": "TASK-P01",
+          "message": "Error: expect(received).toBeLessThan(expected)\n\nExpected: < 100\nReceived:   1000\n    at Object.toBeLessThan (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:97:36)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "profile",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 13.8,
+      "total": 10,
+      "passed": 10,
+      "failed": []
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 19.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "profile [PROF-F01] rejects ages outside 13-120 and non-integers",
+          "tag": "PROF-F01",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\profile\\profile.test.tsx:48:44)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 13.2,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "profile [PROF-F02] rejects a phone number containing letters or too few digits",
+          "tag": "PROF-F02",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\profile\\profile.test.tsx:68:46)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.4,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "profile [PROF-F03] rejects a bio over 160 characters and the counter shows the length",
+          "tag": "PROF-F03",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\profile\\profile.test.tsx:78:42)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F04",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 13.9,
+      "total": 10,
+      "passed": 8,
+      "failed": [
+        {
+          "test": "profile [PROF-F04] saves a valid profile and shows it on the summary screen",
+          "tag": "PROF-F04",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Alice Example\"\nReceived: \"\"\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\profile\\profile.test.tsx:22:33)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        },
+        {
+          "test": "profile [PROF-F04] the summary shows the values that were just saved, also after a second save",
+          "tag": "PROF-F04",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Bob Changed\"\nReceived: \"\"\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\profile\\profile.test.tsx:96:33)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F05",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.1,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "profile [PROF-F05] rejects a whitespace-only name",
+          "tag": "PROF-F05",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\profile\\profile.test.tsx:39:43)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-H01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 14.1,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "profile [PROF-H01] all single-line fields have the same 48dp height",
+          "tag": "PROF-H01",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 2\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\profile\\profile.test.tsx:102:35)\n    at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "REF",
+      "version": "correct",
+      "verdict": "OK",
+      "seconds": 9.3,
+      "total": 10,
+      "passed": 10,
+      "failed": []
+    },
+    {
+      "app": "api",
+      "case_id": "API-F01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 9.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F01] a 500 response shows an error with a retry button, not a list",
+          "tag": "API-F01",
+          "message": "Error: expect(received).toMatch(expected)\n\nExpected pattern: /500/\nReceived string:  \"The server sent an unexpected response.\"\n    at Object.toMatch (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\api\\api.test.tsx:66:40)\n    at Generator.next (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-F02",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 15.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F02] a request that never answers ends with a timeout error",
+          "tag": "API-F02",
+          "message": "Error: Unable to find an element with testID: posts-error\n\n<RNCSafeAreaProvider>\n  <RNSScreenStack>\n    <RNSScreen\n      aria-hidden={false}"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-F03",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 18.4,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F03] a 200 response with an unexpected JSON shape is rejected with an error message",
+          "tag": "API-F03",
+          "message": "Error: Unable to find an element with testID: posts-error\n\n<RNCSafeAreaProvider>\n  <RNSScreenStack>\n    <RNSScreen\n      aria-hidden={false}"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-F04",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 9.9,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F04] refreshing replaces the list instead of appending to it",
+          "tag": "API-F04",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 3\nReceived: 6\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\api\\api.test.tsx:105:21)\n    at Generator.next (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-F05",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 23.2,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-F05] old data kept after a failed refresh is labelled as an outdated copy",
+          "tag": "API-F05",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\api\\api.test.tsx:114:42)\n    at Generator.next (<anonymous>)"
+        }
+      ]
+    },
+    {
+      "app": "api",
+      "case_id": "API-R01",
+      "version": "faulty",
+      "verdict": "OK",
+      "seconds": 31.3,
+      "total": 10,
+      "passed": 9,
+      "failed": [
+        {
+          "test": "api [API-R01] a 401 response is rejected with a session-expired state that leads to sign-in",
+          "tag": "API-R01",
+          "message": "Error: Unable to find an element with testID: posts-session-expired\n\n<RNCSafeAreaProvider>\n  <RNSScreenStack>\n    <RNSScreen\n      aria-hidden={false}"
+        }
+      ]
+    }
+  ]
+}

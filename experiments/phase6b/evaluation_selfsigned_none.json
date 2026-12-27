@@ -1,0 +1,14 @@
+[
+  {
+    "profile": "insecure",
+    "tls": "selfsigned",
+    "status": "completed",
+    "scanner": "ok",
+    "note": "same-author benchmark: not a measure of general accuracy",
+    "expected_confirmed_found": [
+      "transport.cert_untrusted"
+    ],
+    "expected_confirmed_missing": [],
+    "expected_absent_but_reported": []
+  }
+]

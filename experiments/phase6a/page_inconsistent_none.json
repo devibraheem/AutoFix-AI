@@ -1,0 +1,586 @@
+{
+  "scan_id": "d7daf3d1-92fd-4bea-8892-5de82877a88e",
+  "agent": "a2_hci",
+  "started_at": "2026-12-05T14:03:14.552017+00:00",
+  "target_url": "http://127.0.0.1:50726/inconsistent",
+  "status": "completed",
+  "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+  "limitations": [
+    "Measurable defects are deterministic measurements against cited rules (mostly WCAG 2.x). They are not usability-test results.",
+    "Heuristic recommendations are expert-style opinions from rules or a vision model. They are NOT human usability results and say nothing about measured user satisfaction or cognitive load.",
+    "A2 does not click, type or submit: error states, feedback after actions and flows behind interaction are not evaluated.",
+    "Only the first controls reached with Tab (desktop) are focus-tested; only controls in the initial viewport are hit-tested for occlusion.",
+    "Text over images/gradients cannot be contrast-measured and is reported as uncertain.",
+    "Three fixed viewports (1280x800, 820x1180, 390x844) with Chromium only; real devices/browsers can differ.",
+    "The vision assessment has not been compared against independent human review in this phase (worksheet provided)."
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "mobile": false
+    },
+    "tablet": {
+      "width": 820,
+      "height": 1180,
+      "mobile": true
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    }
+  },
+  "blocked_requests": [],
+  "requests_made": 3,
+  "finished_at": "2026-12-05T14:03:24.447495+00:00",
+  "seconds": 9.9,
+  "pages": [
+    {
+      "url": "http://127.0.0.1:50726/inconsistent",
+      "title": "Inconsistent components",
+      "viewports": {
+        "desktop": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "72089ad6-749a-42fc-97fe-abfd8eb83b6b",
+          "screenshot_full": "9a0e198e-c941-4a8c-8bdd-48d53f3bd70a",
+          "reused_screenshot": false,
+          "snapshot": "539efa60-f748-40de-8480-01384b79981f",
+          "stable_defects": 3,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 6
+        },
+        "tablet": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "218e0e29-c443-4693-ad4f-005cd676a318",
+          "screenshot_full": null,
+          "reused_screenshot": false,
+          "snapshot": "fab9fa9c-158b-40c6-834a-7c803f5eff65",
+          "stable_defects": 3,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        },
+        "mobile": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "57cc2239-ffb0-4f28-b5b8-d95cb6392031",
+          "screenshot_full": "011c4a48-00f7-4a1f-bce7-38a1c073ca49",
+          "reused_screenshot": false,
+          "snapshot": "d5267c11-768d-4a5b-8ddd-3c38b81dcd0d",
+          "stable_defects": 3,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "5c6f00e5-820f-4618-b312-f33fc9e746ec",
+      "scan_id": "d7daf3d1-92fd-4bea-8892-5de82877a88e",
+      "title": "[Heuristic observation] Many font families or sizes on one page",
+      "description": "5 font families and 6 distinct font sizes are used; design systems typically use fewer.\n\nViewports: desktop, tablet, mobile. Class: heuristic recommendation (basis: rule metric). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "info",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:50726/inconsistent",
+      "evidence_ids": [
+        "72089ad6-749a-42fc-97fe-abfd8eb83b6b",
+        "539efa60-f748-40de-8480-01384b79981f",
+        "218e0e29-c443-4693-ad4f-005cd676a318",
+        "fab9fa9c-158b-40c6-834a-7c803f5eff65",
+        "57cc2239-ffb0-4f28-b5b8-d95cb6392031",
+        "d5267c11-768d-4a5b-8ddd-3c38b81dcd0d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50726/inconsistent in a 1280x800 viewport",
+          "Open http://127.0.0.1:50726/inconsistent in a 820x1180 viewport",
+          "Open http://127.0.0.1:50726/inconsistent in a 390x844 viewport"
+        ],
+        "expected": "more than 3 distinct font families or more than 8 distinct font sizes among visible text",
+        "actual": "{\"font_families\": [\"Arial\", \"Georgia\", \"Times New Roman\", \"Trebuchet MS\", \"Verdana\"], \"font_sizes\": [13, 14, 15, 16, 17, 18]}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "typography.font_families",
+            "rule": "more than 3 distinct font families or more than 8 distinct font sizes among visible text",
+            "rule_source": "convention (design-system practice)",
+            "heuristics": [
+              {
+                "id": "N4",
+                "name": "Consistency and standards"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "document",
+            "elements": [],
+            "measurement": {
+              "font_families": [
+                "Arial",
+                "Georgia",
+                "Times New Roman",
+                "Trebuchet MS",
+                "Verdana"
+              ],
+              "font_sizes": [
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ]
+            },
+            "notes": [],
+            "basis": "rule_metric",
+            "fix": {
+              "suggestion": "Reduce to one or two font families and a type scale of about 5-6 sizes defined as design tokens.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/inconsistent"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:03:24.447253Z"
+    },
+    {
+      "finding_id": "a014ec30-b4bb-4849-bc5b-f6f82d80e154",
+      "scan_id": "d7daf3d1-92fd-4bea-8892-5de82877a88e",
+      "title": "[Heuristic observation] 6 buttons use 6 different visual styles",
+      "description": "Buttons differ in font size, corner radius, colour or padding. Deliberate primary/secondary/danger variants explain up to two styles.\n\nViewports: desktop, tablet, mobile. Class: heuristic recommendation (basis: rule metric). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:50726/inconsistent",
+      "evidence_ids": [
+        "72089ad6-749a-42fc-97fe-abfd8eb83b6b",
+        "539efa60-f748-40de-8480-01384b79981f",
+        "218e0e29-c443-4693-ad4f-005cd676a318",
+        "fab9fa9c-158b-40c6-834a-7c803f5eff65",
+        "57cc2239-ffb0-4f28-b5b8-d95cb6392031",
+        "d5267c11-768d-4a5b-8ddd-3c38b81dcd0d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50726/inconsistent in a 1280x800 viewport",
+          "Open http://127.0.0.1:50726/inconsistent in a 820x1180 viewport",
+          "Open http://127.0.0.1:50726/inconsistent in a 390x844 viewport"
+        ],
+        "expected": "four or more buttons on one page with at least four distinct style tuples (font size, radius, colors, padding)",
+        "actual": "{\"buttons\": 6, \"distinct_styles\": 6}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "consistency.component_variants",
+            "rule": "four or more buttons on one page with at least four distinct style tuples (font size, radius, colors, padding)",
+            "rule_source": "convention (consistency and standards)",
+            "heuristics": [
+              {
+                "id": "N4",
+                "name": "Consistency and standards"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "button.a",
+            "elements": [
+              {
+                "selector": "button.a",
+                "text": "Save",
+                "x": 22,
+                "y": 152,
+                "w": 56,
+                "h": 44,
+                "variant_count": 1
+              },
+              {
+                "selector": "button.b",
+                "text": "Publish",
+                "x": 90,
+                "y": 150,
+                "w": 108,
+                "h": 45,
+                "variant_count": 1
+              },
+              {
+                "selector": "button.c",
+                "text": "Discard",
+                "x": 210,
+                "y": 151,
+                "w": 80,
+                "h": 44,
+                "variant_count": 1
+              },
+              {
+                "selector": "button.d",
+                "text": "Export",
+                "x": 302,
+                "y": 152,
+                "w": 79,
+                "h": 44,
+                "variant_count": 1
+              },
+              {
+                "selector": "button.e",
+                "text": "Share",
+                "x": 393,
+                "y": 153,
+                "w": 72,
+                "h": 44,
+                "variant_count": 1
+              },
+              {
+                "selector": "button.f",
+                "text": "Archive",
+                "x": 476,
+                "y": 150,
+                "w": 73,
+                "h": 48,
+                "variant_count": 1
+              }
+            ],
+            "measurement": {
+              "buttons": 6,
+              "distinct_styles": 6
+            },
+            "notes": [],
+            "basis": "rule_metric",
+            "fix": {
+              "suggestion": "Define button variants (primary/secondary/danger) once as a component or CSS class and reuse them so the same role looks the same everywhere.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/inconsistent"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:03:24.447373Z"
+    },
+    {
+      "finding_id": "cb15dc48-3872-490e-a225-f146b7bc42e7",
+      "scan_id": "d7daf3d1-92fd-4bea-8892-5de82877a88e",
+      "title": "[Heuristic observation] Heading structure issues: heading level jumps h1->h3; a heading is not larger than body text",
+      "description": "A clear heading hierarchy helps users find the main content; these are structural observations, not user-tested findings.\n\nViewports: desktop, tablet, mobile. Class: heuristic recommendation (basis: rule metric). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:50726/inconsistent",
+      "evidence_ids": [
+        "72089ad6-749a-42fc-97fe-abfd8eb83b6b",
+        "539efa60-f748-40de-8480-01384b79981f",
+        "218e0e29-c443-4693-ad4f-005cd676a318",
+        "fab9fa9c-158b-40c6-834a-7c803f5eff65",
+        "57cc2239-ffb0-4f28-b5b8-d95cb6392031",
+        "d5267c11-768d-4a5b-8ddd-3c38b81dcd0d"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50726/inconsistent in a 1280x800 viewport",
+          "Open http://127.0.0.1:50726/inconsistent in a 820x1180 viewport",
+          "Open http://127.0.0.1:50726/inconsistent in a 390x844 viewport"
+        ],
+        "expected": "no <h1>, several <h1>, skipped heading levels, or headings not larger than body text",
+        "actual": "{\"body_font_px\": 16, \"problems\": [\"heading level jumps h1->h3\", \"a heading is not larger than body text\"]}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "hierarchy.heading_structure",
+            "rule": "no <h1>, several <h1>, skipped heading levels, or headings not larger than body text",
+            "rule_source": "WCAG 1.3.1 / 2.4.6 advice + convention",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "document",
+            "elements": [],
+            "measurement": {
+              "headings": [
+                {
+                  "level": 1,
+                  "text": "Dashboard",
+                  "fs": 16
+                },
+                {
+                  "level": 3,
+                  "text": "Actions",
+                  "fs": 16
+                }
+              ],
+              "body_font_px": 16,
+              "problems": [
+                "heading level jumps h1->h3",
+                "a heading is not larger than body text"
+              ]
+            },
+            "notes": [],
+            "basis": "rule_metric",
+            "fix": {
+              "suggestion": "Use one h1, do not skip heading levels, and make headings visibly larger/bolder than body text so the page structure is scannable.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/inconsistent"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:03:24.447476Z"
+    }
+  ],
+  "measurable_defects": [],
+  "heuristic_recommendations": [
+    "5c6f00e5-820f-4618-b312-f33fc9e746ec",
+    "a014ec30-b4bb-4849-bc5b-f6f82d80e154",
+    "cb15dc48-3872-490e-a225-f146b7bc42e7"
+  ],
+  "uncertain": [],
+  "vision": {
+    "requested": false,
+    "status": "not_requested",
+    "pages": []
+  },
+  "coverage": {
+    "heuristics": {
+      "N1": {
+        "name": "Visibility of system status",
+        "automated_checks": [
+          "feedback.focus_not_visible"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N2": {
+        "name": "Match between system and the real world",
+        "automated_checks": [
+          "nav.ambiguous_link_text"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N3": {
+        "name": "User control and freedom",
+        "automated_checks": [],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N4": {
+        "name": "Consistency and standards",
+        "automated_checks": [
+          "consistency.component_variants",
+          "typography.font_families"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N5": {
+        "name": "Error prevention",
+        "automated_checks": [
+          "prevention.unlabeled_input"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N6": {
+        "name": "Recognition rather than recall",
+        "automated_checks": [
+          "nav.empty_control_name"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N7": {
+        "name": "Flexibility and efficiency of use",
+        "automated_checks": [],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N8": {
+        "name": "Aesthetic and minimalist design",
+        "automated_checks": [
+          "hierarchy.heading_structure",
+          "cognitive.complexity_metrics"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N9": {
+        "name": "Help users recognize, diagnose and recover from errors",
+        "automated_checks": [],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N10": {
+        "name": "Help and documentation",
+        "automated_checks": [],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      }
+    },
+    "parameters": {
+      "layout": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "layout.clipped_content",
+          "layout.overlap",
+          "layout.occluded_interactive"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "responsiveness": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "responsive.nav_unreachable",
+          "interaction.touch_target"
+        ],
+        "heuristics": [
+          "N4",
+          "N7"
+        ]
+      },
+      "typography": {
+        "checks": [
+          "typography.small_text",
+          "typography.font_families"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "colors": {
+        "checks": [
+          "color.contrast"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "navigation": {
+        "checks": [
+          "responsive.nav_unreachable",
+          "nav.ambiguous_link_text",
+          "nav.empty_control_name",
+          "nav.page_title"
+        ],
+        "heuristics": [
+          "N6",
+          "N2"
+        ]
+      },
+      "feedback": {
+        "checks": [
+          "feedback.focus_not_visible"
+        ],
+        "heuristics": [
+          "N1"
+        ]
+      },
+      "error_prevention": {
+        "checks": [
+          "prevention.unlabeled_input"
+        ],
+        "heuristics": [
+          "N5"
+        ]
+      },
+      "error_recovery": {
+        "checks": [],
+        "heuristics": [
+          "N9",
+          "N3"
+        ]
+      },
+      "visual_hierarchy": {
+        "checks": [
+          "hierarchy.heading_structure"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "cognitive_load": {
+        "checks": [
+          "cognitive.complexity_metrics"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "pages": 1,
+    "measurable_defects": 0,
+    "heuristic_recommendations": 3,
+    "uncertain": 0,
+    "screenshots": 3,
+    "screenshots_reused": 0
+  },
+  "llm_usage": null
+}

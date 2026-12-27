@@ -1,0 +1,51 @@
+
+status=completed stop=budget_max_steps planner={'configured': 'llm', 'llm_degraded': True, 'plan_sources': ['heuristic', 'llm']} wall=122.45s
+--- action log
+  step 0: visit_start http://127.0.0.1:61793/ [200] via -: 
+  step 1: visit_link L3 [ok] via llm: Visiting 'Old pricing' (missing-page) to test handling of missing links or 404 e
+  step 2: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 3: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 4: click_control C1 [ok] via heuristic: heuristic: exercise an unused safe control
+  step 5: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 6: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 7: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 8: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 9: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 10: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 11: visit_link L1 [ok] via heuristic: heuristic: visit next unvisited page
+  step 12: click_control C1 [ok] via heuristic: heuristic: exercise an unused safe control
+  step 13: click_control C1 [ok] via heuristic: heuristic: exercise an unused safe control
+  step 14: visit_link L1 [error] via heuristic: heuristic: visit next unvisited page
+--- node log (first 14)
+  init               step=0 0.826s
+  route_agents_init  step=0 0.0s
+  observe            step=0 0.031s
+  plan               step=0 22.399s
+  execute            step=0 0.803s
+  analyze            step=1 0.0s
+  route_agents       step=1 0.0s
+  evaluate           step=1 0.0s
+  observe            step=1 0.014s
+  plan               step=1 3.673s
+  execute            step=1 0.68s
+  analyze            step=2 0.0s
+  route_agents       step=2 0.0s
+  evaluate           step=2 0.0s
+--- findings & validation
+  [medium] Broken link (HTTP 404): 127.0.0.1:61793/missing-page                   -> confirmed_defect (repair-eligible)
+  [high  ] Page returns HTTP 500: 127.0.0.1:61793/server-error                    -> confirmed_defect (repair-eligible)
+  [high  ] Uncaught JavaScript exception: Cannot read properties of undefined (re -> confirmed_defect (repair-eligible)
+  [medium] Missing resource (stylesheet, HTTP 404): 127.0.0.1:61793/static/missin -> confirmed_defect (repair-eligible)
+  [low   ] Missing resource (image, HTTP 404): 127.0.0.1:61793/img/missing-banner -> confirmed_defect (repair-eligible)
+  [medium] Missing resource (script, HTTP 404): 127.0.0.1:61793/js/missing.js     -> confirmed_defect (repair-eligible)
+  [high  ] API request fails with HTTP 500: 127.0.0.1:61793/api/live              -> confirmed_defect (repair-eligible)
+  [medium] Network request failed: 127.0.0.1:61793/api/reset                      -> confirmed_defect
+  [low   ] Console error: Settings failed to initialise: missing config key theme -> uncertain
+  [high  ] API request fails with HTTP 500: 127.0.0.1:61793/api/profile           -> confirmed_defect (repair-eligible)
+  [high  ] Uncaught JavaScript exception: Cannot read properties of undefined (re -> confirmed_defect (repair-eligible)
+--- contradictions: 0  held: 0  errors: 4
+--- cost: {"wall_seconds": 122.45, "steps": 14, "pages_visited": 12, "llm": {"provider": "gemini", "model": "gemini-3.5-flash", "requests": 8, "failed_requests": 7, "prompt_tokens": 938, "completion_tokens": 41, "total_tokens": 979, "tokens_estimated": false, "cost_usd": null, "cost_note": "pricing not configured", "total_latency_seconds": 22.639}, "aibv_tests_executed": 40, "aibv_normalised_cost": 1718.18}
+--- injection phrases removed: []
+
+report saved: experiments/phase4/demo_gemini.json
+dangerous endpoints hit: none

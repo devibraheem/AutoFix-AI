@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-05T03:39:58.899Z",
+  "expo_cli": "expo export --platform android (Metro + Hermes)",
+  "results": [
+    {
+      "app": "profile",
+      "case_id": "REF",
+      "ok": true,
+      "hermes_bundle_bytes": 1922145,
+      "seconds": 33.8
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F01",
+      "ok": true,
+      "hermes_bundle_bytes": 1922045,
+      "seconds": 32
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F02",
+      "ok": true,
+      "hermes_bundle_bytes": 1921877,
+      "seconds": 32.4
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F03",
+      "ok": true,
+      "hermes_bundle_bytes": 1922034,
+      "seconds": 30.4
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F04",
+      "ok": true,
+      "hermes_bundle_bytes": 1921998,
+      "seconds": 29
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-F05",
+      "ok": true,
+      "hermes_bundle_bytes": 1922131,
+      "seconds": 32.3
+    },
+    {
+      "app": "profile",
+      "case_id": "PROF-H01",
+      "ok": true,
+      "hermes_bundle_bytes": 1922158,
+      "seconds": 31
+    }
+  ]
+}

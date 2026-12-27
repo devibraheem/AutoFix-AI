@@ -1,0 +1,383 @@
+{
+  "scan_id": "d40c19ee-25d1-4442-8bd1-d91611911212",
+  "agent": "a3_security",
+  "mode": "passive",
+  "started_at": "2026-12-05T14:04:59.468790+00:00",
+  "target_url": "http://127.0.0.1:59569/",
+  "status": "completed",
+  "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage.",
+  "limitations": [
+    "Passive only: no active scanning, fuzzing, exploit automation, brute force or form submission is performed or reachable (ZAP's active scan/spider/fuzzer APIs are blocked).",
+    "Unauthenticated, anonymous view only: pages behind login, role-specific behaviour and API endpoints that are not linked from crawled pages are not assessed.",
+    "Coverage depends on the pages fetched (page/request/time caps apply); a weakness on an unfetched page is not reported.",
+    "Passive rules can miss issues that need attack traffic (injection, XSS, access-control flaws, ...). An empty result is NOT a statement that the site is secure.",
+    "Version-banner and library alerts (ZAP 20020, 10003) compare banners with a database; back-ported fixes and unused code make them potentially wrong. They are never classified as confirmed.",
+    "Confirmation re-observes configuration with A3's own GETs; it does not demonstrate exploitation. Severity is the scanner's rating (or A3's catalog default), not a risk assessment of this business.",
+    "TLS legacy-protocol acceptance is probed with a handshake from this machine's TLS stack; if the stack cannot offer TLS 1.0/1.1 the result is inconclusive and nothing is reported.",
+    "ZAP is configured with its bundled passive rules (version recorded in the report); rules shipped in later ZAP versions are not covered. Android/APK analysis (MobSF) is not integrated until Phase 7."
+  ],
+  "authorization": {
+    "basis": "documented_authorization",
+    "target_origin": "http://127.0.0.1:59569",
+    "dev_local_target": true,
+    "reference": "BENCHMARK-secure",
+    "authorized_by": "benchmark owner (local test app)",
+    "ownership_verified": false,
+    "note": "documented authorization is recorded, not verified; the operator allow-list is the technical control",
+    "scope_hosts": [
+      "127.0.0.1"
+    ],
+    "verified_at": "2026-12-05T14:04:59.470217+00:00"
+  },
+  "findings": [
+    {
+      "finding_id": "26881549-8c76-4e02-88f0-eec5a96f7711",
+      "scan_id": "d40c19ee-25d1-4442-8bd1-d91611911212",
+      "title": "Form without a visible anti-CSRF token",
+      "description": "Form without a visible anti-CSRF token. Basis: ZAP rule 10202 heuristic: no known token field found; frameworks may use other protections (SameSite, headers).",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "medium",
+      "confidence": 0.3,
+      "affected_resource": "http://127.0.0.1:59569/login",
+      "evidence_ids": [
+        "3126380a-16ee-45fb-b8cd-94eef8835552",
+        "a326ecd2-2d28-449a-a1e5-f344e82d1d8b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of http://127.0.0.1:59569/login (GET requests only)",
+          "Independent confirmation: A3 cannot independently re-observe this kind of alert (banner/library/heuristic based, or confirmed by the transport probe)"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "<form method='post' action='/login'>",
+        "environment": {
+          "security": {
+            "classification": "potential_weakness",
+            "wtype": "html.csrf_token_absent",
+            "rule": "ZAP rule 10202 heuristic: no known token field found; frameworks may use other protections (SameSite, headers)",
+            "cwe": "CWE-352",
+            "scope": "page",
+            "severity_basis": "scanner rating",
+            "occurrences": 1,
+            "affected_urls": [
+              "http://127.0.0.1:59569/login"
+            ],
+            "source_counts": {
+              "zap": 1
+            },
+            "sources": [
+              {
+                "source": "zap",
+                "original_id": "10202",
+                "name": "Absence of Anti-CSRF Tokens",
+                "url": "http://127.0.0.1:59569/login",
+                "alert_ref": "10202",
+                "message_id": "3",
+                "risk": "Medium",
+                "confidence": "Low",
+                "cwe": "352",
+                "wasc": "9",
+                "method": "GET",
+                "param": null,
+                "evidence": "<form method='post' action='/login'>",
+                "other": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"password\" \"user\" ].",
+                "solution": "Phase: Architecture and Design Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid. For example, use anti-CSRF packages such as the OWASP CSRFGuard. Phase: Implementation Ensure that your application is free of cross-site scripting issues, because most CSRF defenses can be bypassed using attacker-controlled script. Phase: Architecture and Design Generate a unique nonce for each form, place the nonce into the form, and verify the nonce upon receipt of the form. Be sure that the nonce is not predictable (CWE-",
+                "reference": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html\nhttps://cwe.mitre.org/data/definitions/352.html",
+                "wtype": "html.csrf_token_absent",
+                "severity": "medium",
+                "score": 0.3
+              }
+            ],
+            "zap_original_alerts": [
+              {
+                "original_id": "10202",
+                "alert_ref": "10202",
+                "message_id": "3",
+                "risk": "Medium",
+                "confidence": "Low",
+                "cwe": "352",
+                "wasc": "9",
+                "method": "GET",
+                "param": null
+              }
+            ],
+            "confirmation": {
+              "status": "not_confirmable",
+              "note": "A3 cannot independently re-observe this kind of alert (banner/library/heuristic based, or confirmed by the transport probe)",
+              "runs": []
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Form without a visible anti-CSRF token. Basis: ZAP rule 10202 heuristic: no known token field found; frameworks may use other protections (SameSite, headers).",
+              "why_it_matters": "ZAP rule 10202 heuristic: no known token field found; frameworks may use other protections (SameSite, headers)",
+              "caveats": ""
+            },
+            "remediation": [
+              "Confirm that state-changing forms are protected (CSRF token, SameSite cookies, origin checks).",
+              "Scanner guidance: Phase: Architecture and Design Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid. For example, use anti-CSRF packages such as the OWASP CSRFGuard. Phase: Implementation Ensure that your application is free of c"
+            ],
+            "scanner_solution": "Phase: Architecture and Design Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid. For example, use anti-CSRF packages such as the OWASP CSRFGuard. Phase: Implementation Ensure that your application is free of cross-site scripting issues, because most CSRF defenses can be bypassed using attacker-controlled script. Phase: Architecture and Design Generate a unique nonce for each form, place the nonce into the form, and verify the nonce upon receipt of the form. Be sure that the nonce is not predictable (CWE-",
+            "repair_candidate": false,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:06:26.577245Z"
+    },
+    {
+      "finding_id": "453ca33d-47ea-42dc-8022-03c6b40e5e6c",
+      "scan_id": "d40c19ee-25d1-4442-8bd1-d91611911212",
+      "title": "Application error / stack trace disclosed",
+      "description": "Application error / stack trace disclosed. Basis: OWASP Error Handling Cheat Sheet: internal errors must not be shown to users.",
+      "category": "security",
+      "source_agent": "a3_security",
+      "severity": "low",
+      "confidence": 0.3,
+      "affected_resource": "http://127.0.0.1:59569/error",
+      "evidence_ids": [
+        "3126380a-16ee-45fb-b8cd-94eef8835552",
+        "a326ecd2-2d28-449a-a1e5-f344e82d1d8b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Passive scan of http://127.0.0.1:59569/error (GET requests only)",
+          "Independent confirmation: the scanner alert could NOT be reproduced by A3's direct requests: kept as an unconfirmed lead"
+        ],
+        "expected": "the security control/configuration described by the cited rule",
+        "actual": "HTTP/1.1 500 Internal Server Error",
+        "environment": {
+          "security": {
+            "classification": "potential_weakness",
+            "wtype": "info.error_disclosure",
+            "rule": "OWASP Error Handling Cheat Sheet: internal errors must not be shown to users",
+            "cwe": "CWE-209",
+            "scope": "page",
+            "severity_basis": "scanner rating",
+            "occurrences": 1,
+            "affected_urls": [
+              "http://127.0.0.1:59569/error"
+            ],
+            "source_counts": {
+              "zap": 1
+            },
+            "sources": [
+              {
+                "source": "zap",
+                "original_id": "90022",
+                "name": "Application Error Disclosure",
+                "url": "http://127.0.0.1:59569/error",
+                "alert_ref": "90022",
+                "message_id": "8",
+                "risk": "Low",
+                "confidence": "Medium",
+                "cwe": "550",
+                "wasc": "13",
+                "method": "GET",
+                "param": null,
+                "evidence": "HTTP/1.1 500 Internal Server Error",
+                "other": "",
+                "solution": "Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.",
+                "reference": "",
+                "wtype": "info.error_disclosure",
+                "severity": "low",
+                "score": 0.5
+              }
+            ],
+            "zap_original_alerts": [
+              {
+                "original_id": "90022",
+                "alert_ref": "90022",
+                "message_id": "8",
+                "risk": "Low",
+                "confidence": "Medium",
+                "cwe": "550",
+                "wasc": "13",
+                "method": "GET",
+                "param": null
+              }
+            ],
+            "confirmation": {
+              "status": "not_reproduced",
+              "note": "the scanner alert could NOT be reproduced by A3's direct requests: kept as an unconfirmed lead",
+              "runs": [
+                {
+                  "url": "http://127.0.0.1:59569/error",
+                  "http_status": [
+                    500,
+                    500
+                  ],
+                  "observed": [
+                    false,
+                    false
+                  ],
+                  "detail": "error/stack-trace pattern present in the response body"
+                }
+              ]
+            },
+            "explanation": {
+              "source": "scanner_and_catalog",
+              "text": "Application error / stack trace disclosed. Basis: OWASP Error Handling Cheat Sheet: internal errors must not be shown to users.",
+              "why_it_matters": "OWASP Error Handling Cheat Sheet: internal errors must not be shown to users",
+              "caveats": ""
+            },
+            "remediation": [
+              "Return a generic error page; log details server-side.",
+              "Scanner guidance: Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user."
+            ],
+            "scanner_solution": "Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.",
+            "repair_candidate": false,
+            "security_sensitive": true,
+            "passive_only": true,
+            "disclaimer": "Passive security assessment of an explicitly authorized target. Findings are configuration/exposure observations, not proof of exploitability, and this is not a penetration test. 'confirmed_issue' means an independent request reproduced the observation twice; everything else is a potential weakness for a human to triage."
+          }
+        }
+      },
+      "validation_status": "inconclusive",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:06:26.577602Z"
+    }
+  ],
+  "summary": {
+    "findings": 2,
+    "confirmed_issue": 0,
+    "potential_weakness": 2,
+    "by_severity": {
+      "medium": 1,
+      "low": 1
+    },
+    "duplicates_merged": 0,
+    "raw_zap_alerts": 5,
+    "false_positive_alerts_dropped": 0
+  },
+  "scanners": {
+    "zap": {
+      "status": "ok",
+      "version": "2.17.1",
+      "startup_seconds": 74.0,
+      "bind": "127.0.0.1 (loopback only, random port, per-run API key)",
+      "mode": "passive scan only; active scan/spider/fuzzer APIs blocked",
+      "passive_queue_drained": true,
+      "rules_enabled": [
+        "10003",
+        "10009",
+        "10010",
+        "10011",
+        "10015",
+        "10017",
+        "10019",
+        "10020",
+        "10021",
+        "10023",
+        "10024",
+        "10025",
+        "10027",
+        "10028",
+        "10029",
+        "10030",
+        "10031",
+        "10032",
+        "10033",
+        "10034",
+        "10035",
+        "10036",
+        "10037",
+        "10038",
+        "10039",
+        "10040",
+        "10041",
+        "10042",
+        "10043",
+        "10044",
+        "10050",
+        "10052",
+        "10054",
+        "10055",
+        "10056",
+        "10057",
+        "10061",
+        "10062",
+        "10096",
+        "10097",
+        "10098",
+        "10105",
+        "10108",
+        "10109",
+        "10111",
+        "10112",
+        "10113",
+        "10115",
+        "10202",
+        "2",
+        "20020",
+        "3",
+        "50001",
+        "50003",
+        "90001",
+        "90002",
+        "90003",
+        "90011",
+        "90022",
+        "90030",
+        "90033"
+      ]
+    },
+    "mobsf": {
+      "status": "unavailable",
+      "reason": "MobSF/APK analysis is not integrated yet: it is planned for Phase 7 (this phase only defines the adapter interface)"
+    }
+  },
+  "coverage": {
+    "pages_fetched": 7,
+    "requests_made": 7,
+    "confirmation_requests": 2,
+    "stop_reason": "completed",
+    "scope": [
+      "127.0.0.1:59569"
+    ],
+    "urls": [
+      "http://127.0.0.1:59569/",
+      "http://127.0.0.1:59569/login",
+      "http://127.0.0.1:59569/account",
+      "http://127.0.0.1:59569/about",
+      "http://127.0.0.1:59569/files/",
+      "http://127.0.0.1:59569/error",
+      "http://127.0.0.1:59569/api/data"
+    ],
+    "skipped_urls": [],
+    "skipped_checks": [
+      "form.password_over_http (loopback development target is plain HTTP by design)",
+      "transport.no_tls (loopback development target is plain HTTP by design)"
+    ],
+    "blocked_requests": [],
+    "transport": {},
+    "informational_alerts": [
+      {
+        "pluginId": "10112",
+        "alert": "Session Management Response Identified",
+        "risk": "Informational",
+        "confidence": "Medium",
+        "url": "http://127.0.0.1:59569/account",
+        "count": 3
+      }
+    ],
+    "unmapped_alerts": [],
+    "raw_alerts_evidence_id": "3126380a-16ee-45fb-b8cd-94eef8835552",
+    "confirmation_evidence_id": "a326ecd2-2d28-449a-a1e5-f344e82d1d8b",
+    "seconds": 87.1
+  },
+  "explanation": {
+    "requested": false,
+    "status": "not_requested",
+    "rejected": [],
+    "items_explained_by_llm": 0
+  },
+  "finished_at": "2026-12-05T14:06:26.579378+00:00",
+  "benchmark_server_saw_methods": [
+    "GET"
+  ]
+}

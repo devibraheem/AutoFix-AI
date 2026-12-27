@@ -1,0 +1,14 @@
+[
+  {
+    "profile": "insecure",
+    "tls": "legacy",
+    "status": "completed",
+    "scanner": "unavailable",
+    "note": "same-author benchmark: not a measure of general accuracy",
+    "expected_confirmed_found": [
+      "transport.legacy_tls"
+    ],
+    "expected_confirmed_missing": [],
+    "expected_absent_but_reported": []
+  }
+]

@@ -1,0 +1,1753 @@
+{
+  "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+  "agent": "a2_hci",
+  "started_at": "2026-12-04T17:08:33.005898+00:00",
+  "target_url": "http://127.0.0.1:60025/faulty",
+  "status": "completed",
+  "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+  "limitations": [
+    "Measurable defects are deterministic measurements against cited rules (mostly WCAG 2.x). They are not usability-test results.",
+    "Heuristic recommendations are expert-style opinions from rules or a vision model. They are NOT human usability results and say nothing about measured user satisfaction or cognitive load.",
+    "A2 does not click, type or submit: error states, feedback after actions and flows behind interaction are not evaluated.",
+    "Only the first controls reached with Tab (desktop) are focus-tested; only controls in the initial viewport are hit-tested for occlusion.",
+    "Text over images/gradients cannot be contrast-measured and is reported as uncertain.",
+    "Three fixed viewports (1280x800, 820x1180, 390x844) with Chromium only; real devices/browsers can differ.",
+    "The vision assessment has not been compared against independent human review in this phase (worksheet provided)."
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "mobile": false
+    },
+    "tablet": {
+      "width": 820,
+      "height": 1180,
+      "mobile": true
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    }
+  },
+  "blocked_requests": [],
+  "requests_made": 3,
+  "finished_at": "2026-12-04T17:08:46.899876+00:00",
+  "seconds": 13.89,
+  "pages": [
+    {
+      "url": "http://127.0.0.1:60025/faulty",
+      "title": "Faulty layout",
+      "viewports": {
+        "desktop": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "2b792c1e-0549-40b4-83e8-03e64247e23a",
+          "screenshot_full": "f5e5f9cd-2b80-492c-82a8-827a14404000",
+          "reused_screenshot": false,
+          "snapshot": "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+          "stable_defects": 10,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 10
+        },
+        "tablet": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+          "screenshot_full": null,
+          "reused_screenshot": false,
+          "snapshot": "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+          "stable_defects": 10,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        },
+        "mobile": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+          "screenshot_full": "c005bc71-b728-4d72-97fb-fb9379fe733e",
+          "reused_screenshot": false,
+          "snapshot": "30e6801e-e02a-4a33-8626-324b918d578b",
+          "stable_defects": 11,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "f27e2241-98b6-4b58-869c-e849ff906719",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] Content is clipped in 1 element(s)",
+      "description": "Text is larger than the box that clips it (overflow hidden) without ellipsis/line-clamp, so part of it cannot be read.\n\nViewports: desktop, tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "text-bearing element whose content box is smaller than its content (scrollWidth/Height > clientWidth/Height by > 2 px) while overflow is hidden/clip",
+        "actual": "{\"count\": 1, \"hidden_x_px\": 0, \"hidden_y_px\": 54}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "layout.clipped_content",
+            "rule": "text-bearing element whose content box is smaller than its content (scrollWidth/Height > clientWidth/Height by > 2 px) while overflow is hidden/clip",
+            "rule_source": "geometric rule (content larger than its clipping box)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "div#clipbox.clip",
+            "elements": [
+              {
+                "selector": "div#clipbox.clip",
+                "text": "Quarterly revenue forecast for the northern region",
+                "x": 16,
+                "y": 171,
+                "w": 180,
+                "h": 44,
+                "hidden_x_px": 0,
+                "hidden_y_px": 54
+              }
+            ],
+            "measurement": {
+              "count": 1,
+              "hidden_x_px": 0,
+              "hidden_y_px": 54
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "For 'div#clipbox.clip': use min-height instead of a fixed height (or overflow:visible/auto). If truncation is intended, make it explicit with text-overflow:ellipsis or -webkit-line-clamp and expose the full text (title attribute or a 'more' control).",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.892985Z"
+    },
+    {
+      "finding_id": "a08d677e-3c47-40ca-a882-035f23eedf30",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] 2 overlapping element pair(s)",
+      "description": "Text or interactive elements cover each other so content/controls are partly hidden.\n\nViewports: desktop, tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "two visible text-bearing or interactive elements, neither an ancestor of the other, intersect by more than 20 % of the smaller one",
+        "actual": "{\"pairs\": 2, \"max_overlap_fraction\": 1.0}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "layout.overlap",
+            "rule": "two visible text-bearing or interactive elements, neither an ancestor of the other, intersect by more than 20 % of the smaller one",
+            "rule_source": "geometric rule (bounding boxes)",
+            "heuristics": [
+              {
+                "id": "N4",
+                "name": "Consistency and standards"
+              },
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "p#para x div#promo.promo",
+            "elements": [
+              {
+                "a": {
+                  "selector": "p#para",
+                  "text": "This paragraph explains the plan in detail so that",
+                  "x": 16,
+                  "y": 291,
+                  "w": 520,
+                  "h": 48
+                },
+                "b": {
+                  "selector": "div#promo.promo",
+                  "text": "Limited offer!",
+                  "x": 36,
+                  "y": 293,
+                  "w": 118,
+                  "h": 28
+                },
+                "overlap_fraction_of_smaller": 1.0
+              },
+              {
+                "a": {
+                  "selector": "button#save.b1",
+                  "text": "Save changes",
+                  "x": 16,
+                  "y": 231,
+                  "w": 137,
+                  "h": 44
+                },
+                "b": {
+                  "selector": "button#cancel.b2",
+                  "text": "Cancel",
+                  "x": 93,
+                  "y": 231,
+                  "w": 86,
+                  "h": 44
+                },
+                "overlap_fraction_of_smaller": 0.7
+              }
+            ],
+            "measurement": {
+              "pairs": 2,
+              "max_overlap_fraction": 1.0
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Stop elements from covering each other (p#para x div#promo.promo): remove negative margins and absolute positioning for in-flow content; use flex/grid with gap; if one element is meant to float over another, give it dialog/tooltip semantics or move it out of the text.",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.893464Z"
+    },
+    {
+      "finding_id": "ecb4fbd8-ab87-4c32-b84e-5ae4db3da1d7",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] 1 control(s) covered by 'div#ghost.ghost'",
+      "description": "A hit-test at the centre of the control reaches a different element, so clicks/taps will not activate the control.\n\nViewports: desktop, tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "hit-test at the centre of a visible, in-viewport control returns an unrelated element",
+        "actual": "{\"occluder\": \"div#ghost.ghost\", \"controls_affected\": 1}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "layout.occluded_interactive",
+            "rule": "hit-test at the centre of a visible, in-viewport control returns an unrelated element",
+            "rule_source": "geometric rule (document.elementFromPoint)",
+            "heuristics": [
+              {
+                "id": "N7",
+                "name": "Flexibility and efficiency of use"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "div#ghost.ghost",
+            "elements": [
+              {
+                "selector": "button#covered.b1",
+                "text": "Submit order",
+                "x": 16,
+                "y": 621,
+                "w": 128,
+                "h": 44,
+                "covered_by": "div#ghost.ghost"
+              }
+            ],
+            "measurement": {
+              "occluder": "div#ghost.ghost",
+              "controls_affected": 1
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "The control is covered by 'div#ghost.ghost'. Remove or resize the covering element, set pointer-events:none if it is decorative, or fix the stacking order (z-index / DOM order).",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.893883Z"
+    },
+    {
+      "finding_id": "f218e630-035c-404c-920f-d2ac6a1fd82c",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] Low text contrast 2.32:1 (needs 4.5:1) on 1 element(s)",
+      "description": "Text colour rgb(170, 170, 170) on background rgb(255, 255, 255) measures 2.32:1; WCAG 1.4.3 requires 4.5:1 for normal text.\n\nViewports: desktop, tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "contrast ratio below 4.5:1 (normal text) or 3:1 (large text >= 24 px, or >= 18.66 px bold) using computed foreground and effective background",
+        "actual": "{\"ratio\": 2.32, \"required\": 4.5, \"foreground\": [170, 170, 170], \"background\": [255, 255, 255], \"large_text\": false, \"elements\": 1}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "color.contrast",
+            "rule": "contrast ratio below 4.5:1 (normal text) or 3:1 (large text >= 24 px, or >= 18.66 px bold) using computed foreground and effective background",
+            "rule_source": "WCAG 1.4.3 Contrast (Minimum)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "p#muted.muted",
+            "elements": [
+              {
+                "selector": "p#muted.muted",
+                "text": "Updated 3 minutes ago by the billing system",
+                "x": 16,
+                "y": 355,
+                "w": 1068,
+                "h": 24,
+                "ratio": 2.32
+              }
+            ],
+            "measurement": {
+              "ratio": 2.32,
+              "required": 4.5,
+              "foreground": [
+                170,
+                170,
+                170
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "large_text": false,
+              "elements": 1
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Raise the contrast of 'p#muted.muted' to at least 4.5:1 (now 2.32:1). For example use color #747474 on the current background #ffffff.",
+              "css_hint": "color: #747474;",
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.895102Z"
+    },
+    {
+      "finding_id": "c44ae861-c796-45da-b4bc-58cdcdcf2fe3",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] Low text contrast 2.14:1 (needs 4.5:1) on 1 element(s)",
+      "description": "Text colour rgb(255, 153, 0) on background rgb(255, 255, 255) measures 2.14:1; WCAG 1.4.3 requires 4.5:1 for normal text.\n\nViewports: desktop, tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "contrast ratio below 4.5:1 (normal text) or 3:1 (large text >= 24 px, or >= 18.66 px bold) using computed foreground and effective background",
+        "actual": "{\"ratio\": 2.14, \"required\": 4.5, \"foreground\": [255, 153, 0], \"background\": [255, 255, 255], \"large_text\": false, \"elements\": 1}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "color.contrast",
+            "rule": "contrast ratio below 4.5:1 (normal text) or 3:1 (large text >= 24 px, or >= 18.66 px bold) using computed foreground and effective background",
+            "rule_source": "WCAG 1.4.3 Contrast (Minimum)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "p#warn.warn",
+            "elements": [
+              {
+                "selector": "p#warn.warn",
+                "text": "Your trial ends soon",
+                "x": 16,
+                "y": 395,
+                "w": 1068,
+                "h": 24,
+                "ratio": 2.14
+              }
+            ],
+            "measurement": {
+              "ratio": 2.14,
+              "required": 4.5,
+              "foreground": [
+                255,
+                153,
+                0
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "large_text": false,
+              "elements": 1
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Raise the contrast of 'p#warn.warn' to at least 4.5:1 (now 2.14:1). For example use color #a86500 on the current background #ffffff.",
+              "css_hint": "color: #a86500;",
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.896183Z"
+    },
+    {
+      "finding_id": "bb739f69-2cf7-4fb3-8642-2c84af69ba46",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[Heuristic observation] 1 text element(s) below 12px",
+      "description": "Smallest text is 9px. 12px is a convention threshold, not a standard.\n\nViewports: desktop, tablet, mobile. Class: heuristic recommendation (basis: rule metric). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "visible text with computed font size below 12 px (body-like content)",
+        "actual": "{\"count\": 1, \"min_px\": 9}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "typography.small_text",
+            "rule": "visible text with computed font size below 12 px (body-like content)",
+            "rule_source": "convention (no normative minimum exists)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "p#tiny.tiny",
+            "elements": [
+              {
+                "selector": "p#tiny.tiny",
+                "text": "Terms and conditions apply to every order placed o",
+                "x": 16,
+                "y": 435,
+                "w": 1068,
+                "h": 14,
+                "font_px": 9
+              }
+            ],
+            "measurement": {
+              "count": 1,
+              "min_px": 9
+            },
+            "notes": [],
+            "basis": "rule_metric",
+            "fix": {
+              "suggestion": "Use at least 12px (ideally 14-16px) for readable content; reserve very small sizes for non-essential legal text.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.896591Z"
+    },
+    {
+      "finding_id": "7ca893ba-a092-4061-9731-fcb0d025fdd2",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] 1 form control(s) without an accessible label",
+      "description": "No <label>, aria-label, aria-labelledby or title: users (and assistive technology) cannot tell what to enter; a placeholder disappears on input.\n\nViewports: desktop, tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "visible input/select/textarea (not hidden/submit/button) has no <label>, aria-label, aria-labelledby or title; placeholder alone does not count",
+        "actual": "{\"count\": 1}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "prevention.unlabeled_input",
+            "rule": "visible input/select/textarea (not hidden/submit/button) has no <label>, aria-label, aria-labelledby or title; placeholder alone does not count",
+            "rule_source": "WCAG 1.3.1 / 3.3.2 / 4.1.2",
+            "heuristics": [
+              {
+                "id": "N5",
+                "name": "Error prevention"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "input#email",
+            "elements": [
+              {
+                "selector": "input#email",
+                "text": "",
+                "x": 16,
+                "y": 559,
+                "w": 215,
+                "h": 38,
+                "placeholder_only": true
+              }
+            ],
+            "measurement": {
+              "count": 1
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Give 'input#email' a visible <label for=...> (preferred) or aria-label; keep the placeholder only as an example, not as the label.",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.896948Z"
+    },
+    {
+      "finding_id": "d3c0a35f-f223-4942-91b7-472cc0081b10",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] 1 link/button(s) without an accessible name",
+      "description": "The control has no text, aria-label or title, so its purpose is unknown to screen readers and unclear if icon-only.\n\nViewports: desktop, tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "visible link/button with no text, aria-label, aria-labelledby, title or labelled image",
+        "actual": "{\"count\": 1}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "nav.empty_control_name",
+            "rule": "visible link/button with no text, aria-label, aria-labelledby, title or labelled image",
+            "rule_source": "WCAG 4.1.2 Name, Role, Value / 2.4.4",
+            "heuristics": [
+              {
+                "id": "N6",
+                "name": "Recognition rather than recall"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "a#iconlink",
+            "elements": [
+              {
+                "selector": "a#iconlink",
+                "text": "",
+                "x": 190,
+                "y": 522,
+                "w": 20,
+                "h": 17
+              }
+            ],
+            "measurement": {
+              "count": 1
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Give 'a#iconlink' a text label or aria-label that states its purpose; add a visible text next to icon-only controls where space allows.",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.897290Z"
+    },
+    {
+      "finding_id": "3d706da4-173f-404b-856c-d1e6e3863218",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] 2 of 10 tabbed control(s) show no focus indicator",
+      "description": "After pressing Tab the focused control's outline, shadow, border, background and text decoration did not change (WCAG 2.4.7).\n\nViewports: desktop. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport"
+        ],
+        "expected": "after Tab focus, none of outline, box-shadow, border colour, background or text-decoration changed",
+        "actual": "{\"tested\": 10, \"failing\": 2}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "feedback.focus_not_visible",
+            "rule": "after Tab focus, none of outline, box-shadow, border colour, background or text-decoration changed",
+            "rule_source": "WCAG 2.4.7 Focus Visible",
+            "heuristics": [
+              {
+                "id": "N1",
+                "name": "Visibility of system status"
+              }
+            ],
+            "viewports": [
+              "desktop"
+            ],
+            "selector": "a#nf-link.nofocus",
+            "elements": [
+              {
+                "selector": "a#nf-link.nofocus",
+                "text": "Plain link",
+                "x": 16,
+                "y": 522,
+                "w": 64,
+                "h": 17,
+                "outline": "none 3px"
+              },
+              {
+                "selector": "button#nf-btn.nofocus",
+                "text": "Action",
+                "x": 92,
+                "y": 521,
+                "w": 53,
+                "h": 21,
+                "outline": "none 3px"
+              }
+            ],
+            "measurement": {
+              "tested": 10,
+              "failing": 2
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Do not remove the focus outline of 'a#nf-link.nofocus' without a replacement: add :focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; } (or an equally visible box-shadow/border change).",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.897625Z"
+    },
+    {
+      "finding_id": "7b0dd58b-438a-4f96-b864-15a267852a37",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[Heuristic observation] 5 buttons use 4 different visual styles",
+      "description": "Buttons differ in font size, corner radius, colour or padding. Deliberate primary/secondary/danger variants explain up to two styles.\n\nViewports: desktop, tablet, mobile. Class: heuristic recommendation (basis: rule metric). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "15ceee0c-f564-4bcf-beaf-64196b7bb753",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "four or more buttons on one page with at least four distinct style tuples (font size, radius, colors, padding)",
+        "actual": "{\"buttons\": 5, \"distinct_styles\": 4}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "consistency.component_variants",
+            "rule": "four or more buttons on one page with at least four distinct style tuples (font size, radius, colors, padding)",
+            "rule_source": "convention (consistency and standards)",
+            "heuristics": [
+              {
+                "id": "N4",
+                "name": "Consistency and standards"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "button#save.b1",
+            "elements": [
+              {
+                "selector": "button#save.b1",
+                "text": "Save changes",
+                "x": 16,
+                "y": 231,
+                "w": 137,
+                "h": 44,
+                "variant_count": 2
+              },
+              {
+                "selector": "button#cancel.b2",
+                "text": "Cancel",
+                "x": 93,
+                "y": 231,
+                "w": 86,
+                "h": 44,
+                "variant_count": 1
+              },
+              {
+                "selector": "button#nf-btn.nofocus",
+                "text": "Action",
+                "x": 92,
+                "y": 521,
+                "w": 53,
+                "h": 21,
+                "variant_count": 1
+              },
+              {
+                "selector": "button#x1.x",
+                "text": "",
+                "x": 170,
+                "y": 524,
+                "w": 16,
+                "h": 16,
+                "variant_count": 1
+              }
+            ],
+            "measurement": {
+              "buttons": 5,
+              "distinct_styles": 4
+            },
+            "notes": [],
+            "basis": "rule_metric",
+            "fix": {
+              "suggestion": "Define button variants (primary/secondary/danger) once as a component or CSS class and reuse them so the same role looks the same everywhere.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.897964Z"
+    },
+    {
+      "finding_id": "6b7b0c76-1399-4010-961d-8313ed6aa7f3",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[Uncertain] Text over image/gradient: contrast could not be measured",
+      "description": "1 text element(s) sit on an image or gradient background; a contrast ratio needs a solid colour, so no verdict is given. Check them manually.\n\nViewports: desktop, tablet, mobile. Class: uncertain (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.3,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a",
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "non-measurable background",
+        "actual": "{\"uncertain_reason\": \"background is an image/gradient\"}",
+        "environment": {
+          "kind": "uncertain",
+          "hci": {
+            "classification": "uncertain",
+            "check_id": "color.contrast",
+            "rule": "non-measurable background",
+            "rule_source": "WCAG 1.4.3 Contrast (Minimum)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "",
+            "elements": [],
+            "measurement": {
+              "uncertain_reason": "background is an image/gradient"
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": null,
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "inconclusive",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.898356Z"
+    },
+    {
+      "finding_id": "14b0fdd7-5e49-4af4-af56-89b4290690bf",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] Horizontal scrolling at tablet, mobile width",
+      "description": "The page is 1100px wide in a 820px viewport, so users must scroll sideways. the layout viewport is 1100px on a 820px device (no <meta name=viewport>) Responsive layout failure: the page fits at desktop width but not at the listed smaller widths.\n\nViewports: tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+        "5f10aaf5-5d28-46c8-8570-bb6793e26d1f",
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 820x1180 viewport",
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "document scrollWidth exceeds the viewport width by more than 2 px at a viewport where the page is meant to fit",
+        "actual": "{\"page_width\": 1100, \"viewport_width\": 820, \"overflow_px\": 280, \"viewport_meta\": null, \"layout_viewport_width\": 1100}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "layout.horizontal_scroll",
+            "rule": "document scrollWidth exceeds the viewport width by more than 2 px at a viewport where the page is meant to fit",
+            "rule_source": "WCAG 1.4.10 Reflow (no 2-D scrolling at 320 CSS px for vertically scrolling content)",
+            "heuristics": [
+              {
+                "id": "N4",
+                "name": "Consistency and standards"
+              }
+            ],
+            "viewports": [
+              "tablet",
+              "mobile"
+            ],
+            "selector": "div.wrap",
+            "elements": [
+              {
+                "selector": "div.wrap",
+                "text": "",
+                "x": 0,
+                "y": 64,
+                "w": 1100,
+                "h": 633,
+                "overflow_px": 280
+              },
+              {
+                "selector": "h1",
+                "text": "Account overview",
+                "x": 16,
+                "y": 101,
+                "w": 1068,
+                "h": 48,
+                "overflow_px": 264
+              },
+              {
+                "selector": "div.row",
+                "text": "",
+                "x": 16,
+                "y": 231,
+                "w": 1068,
+                "h": 44,
+                "overflow_px": 264
+              },
+              {
+                "selector": "p#muted.muted",
+                "text": "Updated 3 minutes ago by the billing system",
+                "x": 16,
+                "y": 355,
+                "w": 1068,
+                "h": 24,
+                "overflow_px": 264
+              },
+              {
+                "selector": "p#warn.warn",
+                "text": "Your trial ends soon",
+                "x": 16,
+                "y": 395,
+                "w": 1068,
+                "h": 24,
+                "overflow_px": 264
+              },
+              {
+                "selector": "p#tiny.tiny",
+                "text": "Terms and conditions apply to every order placed o",
+                "x": 16,
+                "y": 435,
+                "w": 1068,
+                "h": 14,
+                "overflow_px": 264
+              }
+            ],
+            "measurement": {
+              "page_width": 1100,
+              "viewport_width": 820,
+              "overflow_px": 280,
+              "viewport_meta": null,
+              "layout_viewport_width": 1100
+            },
+            "notes": [
+              "the layout viewport is 1100px on a 820px device (no <meta name=viewport>)",
+              "Responsive layout failure: the page fits at desktop width but not at the listed smaller widths."
+            ],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> if it is missing; replace fixed pixel widths (start with 'div.wrap') by max-width:100% / relative units / flex-grid wrapping; wrap genuinely wide tables in a container with overflow-x:auto.",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.899531Z"
+    },
+    {
+      "finding_id": "63c987cd-94ae-4f13-81e9-05ba519ae9df",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[UI defect] 4 touch target(s) smaller than 24x24px at mobile",
+      "description": "WCAG 2.5.8 sets 24x24 CSS px as the minimum target size (spacing exceptions are not modelled).\n\nViewports: mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+        "30e6801e-e02a-4a33-8626-324b918d578b"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 390x844 viewport"
+        ],
+        "expected": "visible interactive element smaller than 24 x 24 CSS px at the mobile viewport",
+        "actual": "{\"count\": 4}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "interaction.touch_target",
+            "rule": "visible interactive element smaller than 24 x 24 CSS px at the mobile viewport",
+            "rule_source": "WCAG 2.5.8 Target Size (Minimum)",
+            "heuristics": [
+              {
+                "id": "N7",
+                "name": "Flexibility and efficiency of use"
+              }
+            ],
+            "viewports": [
+              "mobile"
+            ],
+            "selector": "a#nf-link.nofocus",
+            "elements": [
+              {
+                "selector": "a#nf-link.nofocus",
+                "text": "Plain link",
+                "x": 16,
+                "y": 522,
+                "w": 64,
+                "h": 17
+              },
+              {
+                "selector": "button#nf-btn.nofocus",
+                "text": "Action",
+                "x": 92,
+                "y": 521,
+                "w": 53,
+                "h": 21
+              },
+              {
+                "selector": "button#x1.x",
+                "text": "",
+                "x": 170,
+                "y": 524,
+                "w": 16,
+                "h": 16
+              },
+              {
+                "selector": "a#iconlink",
+                "text": "",
+                "x": 190,
+                "y": 522,
+                "w": 20,
+                "h": 17
+              }
+            ],
+            "measurement": {
+              "count": 4
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Give 'a#nf-link.nofocus' a hit area of at least 24x24 CSS px (prefer 44x44): min-width/min-height or padding, keeping the icon size.",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.899627Z"
+    },
+    {
+      "finding_id": "27cd320e-2cc9-4989-ae5e-3827c9f18e2d",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[Heuristic observation] N8 Aesthetic and minimalist design: The yellow callout 'Limited offer!' is positioned inline directly over body text, breaking",
+      "description": "The yellow callout 'Limited offer!' is positioned inline directly over body text, breaking the reading flow and visual layout.\n\nWhy it matters (N8 Aesthetic and minimalist design): Inconsistent and disruptive inline visual elements create clutter, obscuring body text and degrading the aesthetic structure.\n\nRecommendation: Move promotional banners or callouts into separate block components rather than inline overlay position.\n\nViewports: desktop. Class: heuristic recommendation (basis: vision model). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.4,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport"
+        ],
+        "expected": "Nielsen heuristic N8",
+        "actual": "{}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "vision.N8",
+            "rule": "Nielsen heuristic N8",
+            "rule_source": "Nielsen's 10 usability heuristics (expert judgement by a vision model; not a usability test)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop"
+            ],
+            "selector": "div#promo.promo",
+            "elements": [],
+            "measurement": {},
+            "notes": [],
+            "basis": "vision_model",
+            "fix": {
+              "suggestion": "Move promotional banners or callouts into separate block components rather than inline overlay position.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false,
+            "vision": {
+              "model": "gemini:gemini-3.5-flash",
+              "screenshot_ref": "S1",
+              "element_ref": "E9",
+              "justification": "Inconsistent and disruptive inline visual elements create clutter, obscuring body text and degrading the aesthetic structure.",
+              "observation": "The yellow callout 'Limited offer!' is positioned inline directly over body text, breaking the reading flow and visual layout."
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.899688Z"
+    },
+    {
+      "finding_id": "cf8e0b3d-2d61-4470-ad73-d98aad49ef16",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[Heuristic observation] N4 Consistency and standards: The 'Save changes' button is styled with a blue filled background and white text, directly",
+      "description": "The 'Save changes' button is styled with a blue filled background and white text, directly touching an unstyled outline 'Cancel' button.\n\nWhy it matters (N4 Consistency and standards): Adjacent buttons lack clear separation margins and unified design semantics, confusing secondary versus primary action hierarchy.\n\nRecommendation: Add standard spacing (e.g. 8px/16px gap) between form control buttons and ensure consistent button styling guidelines.\n\nViewports: desktop. Class: heuristic recommendation (basis: vision model). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.45,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport"
+        ],
+        "expected": "Nielsen heuristic N4",
+        "actual": "{}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "vision.N4",
+            "rule": "Nielsen heuristic N4",
+            "rule_source": "Nielsen's 10 usability heuristics (expert judgement by a vision model; not a usability test)",
+            "heuristics": [
+              {
+                "id": "N4",
+                "name": "Consistency and standards"
+              }
+            ],
+            "viewports": [
+              "desktop"
+            ],
+            "selector": "button#save.b1",
+            "elements": [],
+            "measurement": {},
+            "notes": [],
+            "basis": "vision_model",
+            "fix": {
+              "suggestion": "Add standard spacing (e.g. 8px/16px gap) between form control buttons and ensure consistent button styling guidelines.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false,
+            "vision": {
+              "model": "gemini:gemini-3.5-flash",
+              "screenshot_ref": "S1",
+              "element_ref": "E6",
+              "justification": "Adjacent buttons lack clear separation margins and unified design semantics, confusing secondary versus primary action hierarchy.",
+              "observation": "The 'Save changes' button is styled with a blue filled background and white text, directly touching an unstyled outline 'Cancel' button."
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.899743Z"
+    },
+    {
+      "finding_id": "f9f2192c-14b6-491e-848e-b9863bfff719",
+      "scan_id": "39f75209-bd3d-43f7-8a14-aa164cd5d7c0",
+      "title": "[Heuristic observation] N8 Aesthetic and minimalist design: The layout features disparate content types (revenue forecast text box, order form, promot",
+      "description": "The layout features disparate content types (revenue forecast text box, order form, promotional offer, system logs) stacked without clear section grouping or visual cards.\n\nWhy it matters (N8 Aesthetic and minimalist design): Lack of visual grouping and semantic sections increases visual clutter and makes it difficult for users to scan relevant task areas.\n\nRecommendation: Organize page controls and information into distinct visual containers or cards with clear section headers.\n\nViewports: desktop. Class: heuristic recommendation (basis: vision model). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "low",
+      "confidence": 0.35,
+      "affected_resource": "http://127.0.0.1:60025/faulty",
+      "evidence_ids": [
+        "2b792c1e-0549-40b4-83e8-03e64247e23a"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:60025/faulty in a 1280x800 viewport"
+        ],
+        "expected": "Nielsen heuristic N8",
+        "actual": "{}",
+        "environment": {
+          "kind": "heuristic",
+          "hci": {
+            "classification": "heuristic_recommendation",
+            "check_id": "vision.N8",
+            "rule": "Nielsen heuristic N8",
+            "rule_source": "Nielsen's 10 usability heuristics (expert judgement by a vision model; not a usability test)",
+            "heuristics": [
+              {
+                "id": "N8",
+                "name": "Aesthetic and minimalist design"
+              }
+            ],
+            "viewports": [
+              "desktop"
+            ],
+            "selector": "page",
+            "elements": [],
+            "measurement": {},
+            "notes": [],
+            "basis": "vision_model",
+            "fix": {
+              "suggestion": "Organize page controls and information into distinct visual containers or cards with clear section headers.",
+              "css_hint": null,
+              "auto_repair_candidate": false,
+              "scope": "design_recommendation"
+            },
+            "paths": [
+              "/faulty"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false,
+            "vision": {
+              "model": "gemini:gemini-3.5-flash",
+              "screenshot_ref": "S1",
+              "element_ref": "page",
+              "justification": "Lack of visual grouping and semantic sections increases visual clutter and makes it difficult for users to scan relevant task areas.",
+              "observation": "The layout features disparate content types (revenue forecast text box, order form, promotional offer, system logs) stacked without clear section grouping or visual cards."
+            }
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-04T17:08:46.899845Z"
+    }
+  ],
+  "measurable_defects": [
+    "f27e2241-98b6-4b58-869c-e849ff906719",
+    "a08d677e-3c47-40ca-a882-035f23eedf30",
+    "ecb4fbd8-ab87-4c32-b84e-5ae4db3da1d7",
+    "f218e630-035c-404c-920f-d2ac6a1fd82c",
+    "c44ae861-c796-45da-b4bc-58cdcdcf2fe3",
+    "7ca893ba-a092-4061-9731-fcb0d025fdd2",
+    "d3c0a35f-f223-4942-91b7-472cc0081b10",
+    "3d706da4-173f-404b-856c-d1e6e3863218",
+    "14b0fdd7-5e49-4af4-af56-89b4290690bf",
+    "63c987cd-94ae-4f13-81e9-05ba519ae9df"
+  ],
+  "heuristic_recommendations": [
+    "bb739f69-2cf7-4fb3-8642-2c84af69ba46",
+    "7b0dd58b-438a-4f96-b864-15a267852a37",
+    "27cd320e-2cc9-4989-ae5e-3827c9f18e2d",
+    "cf8e0b3d-2d61-4470-ad73-d98aad49ef16",
+    "f9f2192c-14b6-491e-848e-b9863bfff719"
+  ],
+  "uncertain": [
+    "6b7b0c76-1399-4010-961d-8313ed6aa7f3"
+  ],
+  "vision": {
+    "requested": true,
+    "status": "ran",
+    "pages": [
+      {
+        "url": "http://127.0.0.1:60025/faulty",
+        "accepted": [
+          {
+            "heuristic_id": "N8",
+            "heuristic": "Aesthetic and minimalist design",
+            "viewport": "desktop",
+            "screenshot_ref": "S1",
+            "screenshot_evidence_id": "2b792c1e-0549-40b4-83e8-03e64247e23a",
+            "element_ref": "E9",
+            "selector": "div#promo.promo",
+            "observation": "The yellow callout 'Limited offer!' is positioned inline directly over body text, breaking the reading flow and visual layout.",
+            "justification": "Inconsistent and disruptive inline visual elements create clutter, obscuring body text and degrading the aesthetic structure.",
+            "recommendation": "Move promotional banners or callouts into separate block components rather than inline overlay position.",
+            "severity": "minor",
+            "confidence": 0.4,
+            "classification": "heuristic_recommendation"
+          },
+          {
+            "heuristic_id": "N4",
+            "heuristic": "Consistency and standards",
+            "viewport": "desktop",
+            "screenshot_ref": "S1",
+            "screenshot_evidence_id": "2b792c1e-0549-40b4-83e8-03e64247e23a",
+            "element_ref": "E6",
+            "selector": "button#save.b1",
+            "observation": "The 'Save changes' button is styled with a blue filled background and white text, directly touching an unstyled outline 'Cancel' button.",
+            "justification": "Adjacent buttons lack clear separation margins and unified design semantics, confusing secondary versus primary action hierarchy.",
+            "recommendation": "Add standard spacing (e.g. 8px/16px gap) between form control buttons and ensure consistent button styling guidelines.",
+            "severity": "minor",
+            "confidence": 0.45,
+            "classification": "heuristic_recommendation"
+          },
+          {
+            "heuristic_id": "N8",
+            "heuristic": "Aesthetic and minimalist design",
+            "viewport": "desktop",
+            "screenshot_ref": "S1",
+            "screenshot_evidence_id": "2b792c1e-0549-40b4-83e8-03e64247e23a",
+            "element_ref": "page",
+            "selector": "page",
+            "observation": "The layout features disparate content types (revenue forecast text box, order form, promotional offer, system logs) stacked without clear section grouping or visual cards.",
+            "justification": "Lack of visual grouping and semantic sections increases visual clutter and makes it difficult for users to scan relevant task areas.",
+            "recommendation": "Organize page controls and information into distinct visual containers or cards with clear section headers.",
+            "severity": "minor",
+            "confidence": 0.35,
+            "classification": "heuristic_recommendation"
+          }
+        ],
+        "rejected": [],
+        "not_assessable": [
+          "N1",
+          "N3",
+          "N5",
+          "N7",
+          "N9",
+          "N10"
+        ],
+        "overall_note": "The page displays multiple layout and presentation inconsistencies, including misplaced inline banners and tightly packed action buttons lacking margin visual hierarchy.",
+        "images_sent": 5,
+        "screenshot_refs": {
+          "S1": "2b792c1e-0549-40b4-83e8-03e64247e23a",
+          "S2": "f5e5f9cd-2b80-492c-82a8-827a14404000",
+          "S3": "a37a2bba-137c-454e-9143-3f1db7a5bb97",
+          "S4": "7dfa6db6-33eb-48c1-aa5e-41888046ea30",
+          "S5": "c005bc71-b728-4d72-97fb-fb9379fe733e"
+        },
+        "injection_phrases_removed": 0
+      }
+    ],
+    "model": "gemini:gemini-3.5-flash",
+    "images_allowed": true
+  },
+  "coverage": {
+    "heuristics": {
+      "N1": {
+        "name": "Visibility of system status",
+        "automated_checks": [
+          "feedback.focus_not_visible"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": true
+      },
+      "N2": {
+        "name": "Match between system and the real world",
+        "automated_checks": [
+          "nav.ambiguous_link_text"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N3": {
+        "name": "User control and freedom",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": true
+      },
+      "N4": {
+        "name": "Consistency and standards",
+        "automated_checks": [
+          "consistency.component_variants",
+          "typography.font_families"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 1,
+        "not_assessable_reported": false
+      },
+      "N5": {
+        "name": "Error prevention",
+        "automated_checks": [
+          "prevention.unlabeled_input"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": true
+      },
+      "N6": {
+        "name": "Recognition rather than recall",
+        "automated_checks": [
+          "nav.empty_control_name"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N7": {
+        "name": "Flexibility and efficiency of use",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": true
+      },
+      "N8": {
+        "name": "Aesthetic and minimalist design",
+        "automated_checks": [
+          "hierarchy.heading_structure",
+          "cognitive.complexity_metrics"
+        ],
+        "vision_status": "assessed",
+        "vision_items": 2,
+        "not_assessable_reported": false
+      },
+      "N9": {
+        "name": "Help users recognize, diagnose and recover from errors",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": true
+      },
+      "N10": {
+        "name": "Help and documentation",
+        "automated_checks": [],
+        "vision_status": "assessed",
+        "vision_items": 0,
+        "not_assessable_reported": true
+      }
+    },
+    "parameters": {
+      "layout": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "layout.clipped_content",
+          "layout.overlap",
+          "layout.occluded_interactive"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "responsiveness": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "responsive.nav_unreachable",
+          "interaction.touch_target"
+        ],
+        "heuristics": [
+          "N4",
+          "N7"
+        ]
+      },
+      "typography": {
+        "checks": [
+          "typography.small_text",
+          "typography.font_families"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "colors": {
+        "checks": [
+          "color.contrast"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "navigation": {
+        "checks": [
+          "responsive.nav_unreachable",
+          "nav.ambiguous_link_text",
+          "nav.empty_control_name",
+          "nav.page_title"
+        ],
+        "heuristics": [
+          "N6",
+          "N2"
+        ]
+      },
+      "feedback": {
+        "checks": [
+          "feedback.focus_not_visible"
+        ],
+        "heuristics": [
+          "N1"
+        ]
+      },
+      "error_prevention": {
+        "checks": [
+          "prevention.unlabeled_input"
+        ],
+        "heuristics": [
+          "N5"
+        ]
+      },
+      "error_recovery": {
+        "checks": [],
+        "heuristics": [
+          "N9",
+          "N3"
+        ]
+      },
+      "visual_hierarchy": {
+        "checks": [
+          "hierarchy.heading_structure"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "cognitive_load": {
+        "checks": [
+          "cognitive.complexity_metrics"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "pages": 1,
+    "measurable_defects": 10,
+    "heuristic_recommendations": 5,
+    "uncertain": 1,
+    "screenshots": 3,
+    "screenshots_reused": 0
+  },
+  "llm_usage": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "requests": 1,
+    "failed_requests": 0,
+    "prompt_tokens": 8643,
+    "completion_tokens": 575,
+    "total_tokens": 9218,
+    "tokens_estimated": false,
+    "cost_usd": null,
+    "cost_note": "pricing not configured",
+    "total_latency_seconds": 4.873
+  }
+}

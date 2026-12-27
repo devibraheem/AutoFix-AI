@@ -1,0 +1,15 @@
+/good            measurable= 0 heuristic= 2 uncertain=0 screenshots=3 (13.43s)
+/good?modal=1    measurable= 0 heuristic= 4 uncertain=0 screenshots=3 (14.24s)
+/faulty          measurable=10 heuristic= 5 uncertain=1 screenshots=3 (13.89s)
+/responsive      measurable= 2 heuristic= 2 uncertain=0 screenshots=3 (13.36s)
+/inconsistent    measurable= 0 heuristic= 3 uncertain=0 screenshots=3 (11.78s)
+/forms           measurable= 1 heuristic= 0 uncertain=0 screenshots=3 (12.81s)
+evaluation: {'tp': 13, 'fn': 0, 'fp': 0, 'precision': 1.0, 'recall': 1.0}
+  /good: detected=[] missed=[] unexpected=[]
+  /good?modal=1: detected=[] missed=[] unexpected=[]
+  /faulty: detected=['H1', 'C1', 'O1', 'X1', 'K1', 'K2', 'T1', 'F1', 'L1', 'N1'] missed=[] unexpected=[]
+  /responsive: detected=['R1', 'R2'] missed=[] unexpected=[]
+  /inconsistent: detected=[] missed=[] unexpected=[]
+  /forms: detected=['FM1'] missed=[] unexpected=[]
+human review worksheet: 5 row(s) with empty reviewer fields
+requests received by the benchmark server: {'GET /good': 6, 'GET /hero.svg': 6, 'GET /logo.svg': 6, 'GET /faulty': 3, 'GET /responsive': 3, 'GET /inconsistent': 3, 'GET /forms': 3}

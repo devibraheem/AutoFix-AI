@@ -1,0 +1,102 @@
+{
+  "description": "Seeded performance faults of benchmark/perf/server.py (derived from how the sites were written, NOT from Lighthouse output). NOTE: the first version listed 13 expectations; after the first real Lighthouse run five further CONSEQUENCES of the same seeds (TTI, server response, unminified CSS, long tasks) were added because they follow directly from the 700 ms delay, the verbose generated CSS and the busy loop; 'lcp_discovery' is tolerated, not expected. Same-author benchmark: detection of designed faults, not general accuracy.",
+  "slow": {
+    "expected": [
+      {
+        "wtype": "perf.metric.lcp",
+        "class": "measured_defect",
+        "why": "2 MB hero image + render-blocking 250 KB script/120 KB CSS + 700 ms server delay under simulated slow 4G"
+      },
+      {
+        "wtype": "perf.metric.tbt",
+        "class": "measured_defect",
+        "why": "450 ms busy loop after load"
+      },
+      {
+        "wtype": "perf.metric.cls",
+        "class": "measured_defect",
+        "why": "banner injected after load pushes the content down; unsized hero image"
+      },
+      {
+        "wtype": "perf.metric.fcp",
+        "class": "measured_defect",
+        "why": "render-blocking script and stylesheet in <head>, 700 ms document delay"
+      },
+      {
+        "wtype": "perf.resource.heavy_payload",
+        "class": "measured_defect",
+        "why": "four 2 MB PNGs + 250 KB script + 120 KB CSS, nothing compressed (8.8 MB)"
+      },
+      {
+        "wtype": "perf.opp.render_blocking",
+        "class": "optimization_opportunity",
+        "why": "sync script and stylesheet in <head>"
+      },
+      {
+        "wtype": "perf.opp.unused_js",
+        "class": "optimization_opportunity",
+        "why": "250 KB script of which almost nothing runs"
+      },
+      {
+        "wtype": "perf.opp.unused_css",
+        "class": "optimization_opportunity",
+        "why": "120 KB stylesheet of unused rules"
+      },
+      {
+        "wtype": "perf.opp.unminified_js",
+        "class": "optimization_opportunity",
+        "why": "verbose generated script"
+      },
+      {
+        "wtype": "perf.opp.image_delivery",
+        "class": "optimization_opportunity",
+        "why": "2 MB noise PNGs displayed at 400 px"
+      },
+      {
+        "wtype": "perf.opp.caching",
+        "class": "optimization_opportunity",
+        "why": "no Cache-Control on any static file"
+      },
+      {
+        "wtype": "perf.opp.unsized_images",
+        "class": "optimization_opportunity",
+        "why": "img elements without width/height"
+      },
+      {
+        "wtype": "perf.opp.document_latency",
+        "class": "optimization_opportunity",
+        "why": "uncompressed 52 KB HTML after a 700 ms server delay"
+      },
+      {
+        "wtype": "perf.metric.tti",
+        "class": "measured_defect",
+        "why": "consequence of the 450 ms busy loop and 8.8 MB of resources"
+      },
+      {
+        "wtype": "perf.opp.server_response",
+        "class": "optimization_opportunity",
+        "why": "seeded 700 ms delay of the root document"
+      },
+      {
+        "wtype": "perf.opp.unminified_css",
+        "class": "optimization_opportunity",
+        "why": "verbose generated 120 KB stylesheet"
+      },
+      {
+        "wtype": "perf.opp.long_tasks",
+        "class": "optimization_opportunity",
+        "why": "seeded 450 ms busy loop after load"
+      }
+    ],
+    "tolerated": [
+      {
+        "wtype": "perf.opp.lcp_discovery",
+        "why": "Lighthouse says the LCP image is discovered late behind render-blocking resources; plausible, but not a fault seeded explicitly"
+      }
+    ]
+  },
+  "optimized": {
+    "expected": [],
+    "tolerated": []
+  }
+}

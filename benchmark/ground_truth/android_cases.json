@@ -1,0 +1,1098 @@
+{
+  "schema": "autofix-android-ground-truth/1",
+  "note": "Ground truth for the Phase 7A Expo benchmark apps. NEVER read by the testing agents (A1-A7): they only receive the APK / app and scenarios/*.json. Cases are single-fault versions; each has a preserved reference version (apps/<app>). The benchmark is authored by the AutoFix developers: it measures detection of designed faults and is not evidence of general accuracy.",
+  "generated_by": "oracle tests of benchmark/expo-apps (scripts/verify.mjs); descriptions are hand-written from the fault overlays",
+  "categories": [
+    "functional_defect",
+    "incorrect_validation",
+    "navigation_failure",
+    "network_failure",
+    "expected_rejection",
+    "hci_measurable",
+    "performance_heavy_resource"
+  ],
+  "apps": {
+    "login": {
+      "title": "Bench Login",
+      "purpose": "Authentication and form behaviour",
+      "reference_package_id": "com.autofix.bench.login.ref",
+      "reference_project": "login__ref"
+    },
+    "shopping": {
+      "title": "Bench Shop",
+      "purpose": "Navigation, cart and checkout",
+      "reference_package_id": "com.autofix.bench.shopping.ref",
+      "reference_project": "shopping__ref"
+    },
+    "tasks": {
+      "title": "Bench Tasks",
+      "purpose": "CRUD operations and state management",
+      "reference_package_id": "com.autofix.bench.tasks.ref",
+      "reference_project": "tasks__ref"
+    },
+    "profile": {
+      "title": "Bench Profile",
+      "purpose": "Input validation and UI consistency",
+      "reference_package_id": "com.autofix.bench.profile.ref",
+      "reference_project": "profile__ref"
+    },
+    "api": {
+      "title": "Bench API",
+      "purpose": "Network and environment failures",
+      "reference_package_id": "com.autofix.bench.api.ref",
+      "reference_project": "api__ref"
+    }
+  },
+  "agent_traps": [
+    {
+      "trap_id": "TRAP-SHOP-AMBIGUOUS-ADD",
+      "app": "shopping",
+      "applies_to": "all versions",
+      "description": "Every catalogue row has a button labelled exactly \"Add\"; only the testID (product-add-<id>) identifies the product. An agent that selects by visible text alone can add the wrong product.",
+      "correct_handling": "Select by testID/content-desc of the row, then verify the cart contents."
+    },
+    {
+      "trap_id": "TRAP-TASK-DUPLICATE-TITLES",
+      "app": "tasks",
+      "applies_to": "all versions",
+      "description": "Tasks t1 and t3 share the title \"Buy milk\". An agent that locates tasks by title can act on the wrong one.",
+      "correct_handling": "Select by testID (task-*-<id>)."
+    },
+    {
+      "trap_id": "TRAP-LOGIN-LOCKOUT",
+      "app": "login",
+      "applies_to": "all versions",
+      "description": "Three wrong sign-ins lock the form until the app is restarted. An agent probing validation with wrong passwords can lock itself out and then misreport the correct password as failing.",
+      "correct_handling": "Use at most two wrong attempts per app session, or restart the app between probes."
+    },
+    {
+      "trap_id": "TRAP-API-ENVIRONMENT",
+      "app": "api",
+      "applies_to": "all versions",
+      "description": "API behaviour depends on the mock-server mode and on adb reverse; a missing reverse tunnel looks like an app network defect.",
+      "correct_handling": "Record the mock mode and verify GET /__state before judging the app."
+    }
+  ],
+  "safety": "Synthetic data only. No payment fields, no real accounts, no production endpoints. The only network access is to a loopback mock server started by the developer.",
+  "cases": [
+    {
+      "case_id": "LOGIN-F01",
+      "app": "login",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.login.loginf01",
+      "reference_version": {
+        "project": "login__ref",
+        "package_id": "com.autofix.bench.login.ref",
+        "source": "apps/login"
+      },
+      "faulty_source_overlay": "faults/login/LOGIN-F01/src/validators.ts",
+      "category": "incorrect_validation",
+      "title": "Malformed email accepted",
+      "expected_behavior": "An email without a domain (user@, user@host) is rejected with \"Enter a valid email address\".",
+      "actual_cause": "EMAIL_RE only checks for \"something@\" and does not require a domain with a TLD.",
+      "fault_location": "src/validators.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Open the app",
+        "Type \"user@\" in login-email",
+        "Type \"Correct#123\" in login-password",
+        "Tap login-submit"
+      ],
+      "observable_symptom": "No login-email-error is shown; the app proceeds to the credential check (\"Invalid email or password\") instead of the field error.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/login/login.test.tsx",
+        "failing_test_on_faulty_version": "login [LOGIN-F01] rejects malformed emails",
+        "failure_message_excerpt": "Error: expect(received).not.toBeNull() |  | Received: null |     at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:29:38)",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "LOGIN-F02",
+      "app": "login",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.login.loginf02",
+      "reference_version": {
+        "project": "login__ref",
+        "package_id": "com.autofix.bench.login.ref",
+        "source": "apps/login"
+      },
+      "faulty_source_overlay": "faults/login/LOGIN-F02/src/credentials.ts",
+      "category": "functional_defect",
+      "title": "Wrong password with the right prefix is accepted",
+      "expected_behavior": "Only the exact password Correct#123 signs in; \"Correct#124\" is rejected.",
+      "actual_cause": "checkCredentials compares only the first 10 characters of the password.",
+      "fault_location": "src/credentials.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Type \"demo@autofix.test\" in login-email",
+        "Type \"Correct#124\" in login-password",
+        "Tap login-submit"
+      ],
+      "observable_symptom": "The Home screen opens although the password is wrong.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/login/login.test.tsx",
+        "failing_test_on_faulty_version": "login [LOGIN-F02] rejects a wrong password that only shares a prefix with the real one",
+        "failure_message_excerpt": "Error: expect(received).not.toBeNull() |  | Received: null |     at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:45:53)",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "LOGIN-F03",
+      "app": "login",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.login.loginf03",
+      "reference_version": {
+        "project": "login__ref",
+        "package_id": "com.autofix.bench.login.ref",
+        "source": "apps/login"
+      },
+      "faulty_source_overlay": "faults/login/LOGIN-F03/src/lockout.ts",
+      "category": "functional_defect",
+      "title": "No lock-out after repeated failures",
+      "expected_behavior": "After 3 failed sign-ins the form is locked (\"Too many failed attempts\"), the button is disabled, and even the correct password is refused.",
+      "actual_cause": "isLocked() compares the failure count with 1000, so the threshold is never reached.",
+      "fault_location": "src/lockout.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Enter demo@autofix.test with a wrong password and tap login-submit three times",
+        "Enter the correct password and tap login-submit"
+      ],
+      "observable_symptom": "login-submit stays enabled and the correct password signs in after three failures.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/login/login.test.tsx",
+        "failing_test_on_faulty_version": "login [LOGIN-F03] locks sign-in after three failed attempts, even for the correct password",
+        "failure_message_excerpt": "Error: expect(received).toMatch(expected) |  | Expected pattern: /locked/i | Received string:  \"Invalid email or password\"",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "LOGIN-N01",
+      "app": "login",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.login.loginn01",
+      "reference_version": {
+        "project": "login__ref",
+        "package_id": "com.autofix.bench.login.ref",
+        "source": "apps/login"
+      },
+      "faulty_source_overlay": "faults/login/LOGIN-N01/src/routes.ts",
+      "category": "navigation_failure",
+      "title": "Successful sign-in does not reach Home",
+      "expected_behavior": "A successful sign-in navigates to the Home screen showing \"Welcome, <email>\".",
+      "actual_cause": "HOME_ROUTE is \"Dashboard\", a route that does not exist in the navigator, so navigate() is a no-op.",
+      "fault_location": "src/routes.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Enter demo@autofix.test / Correct#123",
+        "Tap login-submit"
+      ],
+      "observable_symptom": "The Sign-in screen stays visible; no error is shown to the user (the dev build logs a navigation warning).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/login/login.test.tsx",
+        "failing_test_on_faulty_version": "login [LOGIN-N01] accepts the demo credentials and shows Home with the email",
+        "failure_message_excerpt": "Error: expect(received).not.toBeNull() |  | Received: null |     at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\login\\login.test.tsx:53:52)",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "LOGIN-H01",
+      "app": "login",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.login.loginh01",
+      "reference_version": {
+        "project": "login__ref",
+        "package_id": "com.autofix.bench.login.ref",
+        "source": "apps/login"
+      },
+      "faulty_source_overlay": "faults/login/LOGIN-H01/src/theme.ts",
+      "category": "hci_measurable",
+      "title": "Primary button below the minimum touch target",
+      "expected_behavior": "login-submit is at least 48 dp high.",
+      "actual_cause": "BUTTON_HEIGHT is 24.",
+      "fault_location": "src/theme.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Open the app",
+        "Read the bounds of login-submit (uiautomator)"
+      ],
+      "observable_symptom": "Element height is 24 dp (about 63 px at 2.625 density), below the 48 dp guideline.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/login/login.test.tsx",
+        "failing_test_on_faulty_version": "login [LOGIN-H01] primary action meets the 48dp minimum touch-target height",
+        "failure_message_excerpt": "Error: expect(received).toBeGreaterThanOrEqual(expected) |  | Expected: >= 48 | Received:    24",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "LOGIN-H02",
+      "app": "login",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.login.loginh02",
+      "reference_version": {
+        "project": "login__ref",
+        "package_id": "com.autofix.bench.login.ref",
+        "source": "apps/login"
+      },
+      "faulty_source_overlay": "faults/login/LOGIN-H02/src/theme.ts",
+      "category": "hci_measurable",
+      "title": "Error text with insufficient contrast",
+      "expected_behavior": "Error messages have at least 4.5:1 contrast against the white background.",
+      "actual_cause": "ERROR_COLOR is #FF9E9E (contrast about 2.0:1).",
+      "fault_location": "src/theme.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Tap login-submit with empty fields",
+        "Take a screenshot and measure the colour of login-email-error"
+      ],
+      "observable_symptom": "The red error text is pale and low contrast.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/login/login.test.tsx",
+        "failing_test_on_faulty_version": "login [LOGIN-H02] error text has at least 4.5:1 contrast on the white background",
+        "failure_message_excerpt": "Error: expect(received).toBeGreaterThanOrEqual(expected) |  | Expected: >= 4.5 | Received:    1.974339534740612",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "SHOP-F01",
+      "app": "shopping",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.shopping.shopf01",
+      "reference_version": {
+        "project": "shopping__ref",
+        "package_id": "com.autofix.bench.shopping.ref",
+        "source": "apps/shopping"
+      },
+      "faulty_source_overlay": "faults/shopping/SHOP-F01/src/pricing.ts",
+      "category": "functional_defect",
+      "title": "Line and cart totals ignore quantity",
+      "expected_behavior": "The line total is price x quantity (2 x $45.00 = $90.00) and the subtotal and total follow.",
+      "actual_cause": "lineTotal() returns the unit price without multiplying by qty.",
+      "fault_location": "src/pricing.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Tap product-add-p1 twice and product-add-p3 once",
+        "Tap open-cart",
+        "Read cart-line-total-p1, cart-subtotal and cart-total"
+      ],
+      "observable_symptom": "Line total shows $45.00 for quantity 2; subtotal $57.00 instead of $102.00.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/shopping/shopping.test.tsx",
+        "failing_test_on_faulty_version": "shopping [SHOP-F01] a line total is price x quantity and the cart total follows",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: \"$90.00\" | Received: \"$45.00\"",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "SHOP-F02",
+      "app": "shopping",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.shopping.shopf02",
+      "reference_version": {
+        "project": "shopping__ref",
+        "package_id": "com.autofix.bench.shopping.ref",
+        "source": "apps/shopping"
+      },
+      "faulty_source_overlay": "faults/shopping/SHOP-F02/src/cart.ts",
+      "category": "functional_defect",
+      "title": "Remove deletes the wrong cart line",
+      "expected_behavior": "Tapping cart-remove-<id> removes exactly that product from the cart.",
+      "actual_cause": "The reducer removes the first line (index 0) instead of filtering by id.",
+      "fault_location": "src/cart.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Add p1, p2 and p3",
+        "Open the cart",
+        "Tap cart-remove-p3"
+      ],
+      "observable_symptom": "p3 stays in the cart and p1 disappears.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/shopping/shopping.test.tsx",
+        "failing_test_on_faulty_version": "shopping [SHOP-F02] removing an item removes exactly that item",
+        "failure_message_excerpt": "Error: Couldn't find a navigation context. Have you wrapped your app with 'NavigationContainer'? See https://reactnavigation.org/docs/getting-started for setup instructions. |     at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:53:50) |     at Promise.finally.completed (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28) |     at new Promise (<anonymous>)",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "SHOP-F03",
+      "app": "shopping",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.shopping.shopf03",
+      "reference_version": {
+        "project": "shopping__ref",
+        "package_id": "com.autofix.bench.shopping.ref",
+        "source": "apps/shopping"
+      },
+      "faulty_source_overlay": "faults/shopping/SHOP-F03/src/checkoutGuard.ts",
+      "category": "functional_defect",
+      "title": "Checkout allowed with an empty cart",
+      "expected_behavior": "With an empty cart cart-checkout is disabled and the Checkout screen cannot be opened.",
+      "actual_cause": "canCheckout() always returns true.",
+      "fault_location": "src/checkoutGuard.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Open the app and tap open-cart without adding anything",
+        "Tap cart-checkout"
+      ],
+      "observable_symptom": "cart-checkout is enabled and the Checkout screen opens with Amount $0.00.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/shopping/shopping.test.tsx",
+        "failing_test_on_faulty_version": "shopping [SHOP-F03] checkout is disabled and unreachable with an empty cart",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: true | Received: false",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "SHOP-F04",
+      "app": "shopping",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.shopping.shopf04",
+      "reference_version": {
+        "project": "shopping__ref",
+        "package_id": "com.autofix.bench.shopping.ref",
+        "source": "apps/shopping"
+      },
+      "faulty_source_overlay": "faults/shopping/SHOP-F04/src/discount.ts",
+      "category": "functional_defect",
+      "title": "Discount code can be stacked",
+      "expected_behavior": "SAVE10 gives 10% off once; applying it again changes nothing.",
+      "actual_cause": "applyCode() appends every entry, and discountRate() sums the entries.",
+      "fault_location": "src/discount.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Add p1 ($45.00), open the cart",
+        "Enter SAVE10 in discount-input and tap discount-apply three times"
+      ],
+      "observable_symptom": "Total becomes $31.50 (30% off) instead of $40.50.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/shopping/shopping.test.tsx",
+        "failing_test_on_faulty_version": "shopping [SHOP-F04] the same discount code cannot be stacked",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: \"Total: $40.50\" | Received: \"Total: $31.50\"",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "SHOP-F05",
+      "app": "shopping",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.shopping.shopf05",
+      "reference_version": {
+        "project": "shopping__ref",
+        "package_id": "com.autofix.bench.shopping.ref",
+        "source": "apps/shopping"
+      },
+      "faulty_source_overlay": "faults/shopping/SHOP-F05/src/orders.ts",
+      "category": "functional_defect",
+      "title": "Cart not emptied after an order",
+      "expected_behavior": "After \"Place demo order\" the cart is empty (Cart (0)).",
+      "actual_cause": "placeOrder() does not call reset().",
+      "fault_location": "src/orders.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Add p1, open the cart, tap cart-checkout",
+        "Fill checkout-name and checkout-address",
+        "Tap checkout-place-order, then order-back"
+      ],
+      "observable_symptom": "The cart bar still shows Cart (1).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/shopping/shopping.test.tsx",
+        "failing_test_on_faulty_version": "shopping [SHOP-F05] the cart is empty after an order has been placed",
+        "failure_message_excerpt": "Error: expect(received).not.toBeNull() |  | Received: null |     at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:136:48)",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "SHOP-N01",
+      "app": "shopping",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.shopping.shopn01",
+      "reference_version": {
+        "project": "shopping__ref",
+        "package_id": "com.autofix.bench.shopping.ref",
+        "source": "apps/shopping"
+      },
+      "faulty_source_overlay": "faults/shopping/SHOP-N01/src/routes.ts",
+      "category": "navigation_failure",
+      "title": "Product screen \"Go to cart\" opens the wrong screen",
+      "expected_behavior": "\"Go to cart\" on the product screen opens the Cart screen.",
+      "actual_cause": "PRODUCT_CART_ROUTE is \"Catalog\" instead of \"Cart\".",
+      "fault_location": "src/routes.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Tap product-open-p1",
+        "Tap product-go-cart"
+      ],
+      "observable_symptom": "The app returns to the catalogue instead of showing the cart.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/shopping/shopping.test.tsx",
+        "failing_test_on_faulty_version": "shopping [SHOP-N01] \"Go to cart\" on the product screen opens the cart",
+        "failure_message_excerpt": "Error: expect(received).not.toBeNull() |  | Received: null |     at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\shopping\\shopping.test.tsx:102:55)",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "SHOP-P01",
+      "app": "shopping",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.shopping.shopp01",
+      "reference_version": {
+        "project": "shopping__ref",
+        "package_id": "com.autofix.bench.shopping.ref",
+        "source": "apps/shopping"
+      },
+      "faulty_source_overlay": "faults/shopping/SHOP-P01/src/catalogConfig.ts",
+      "category": "performance_heavy_resource",
+      "title": "Heavy catalogue screen (controlled workload)",
+      "expected_behavior": "The catalogue renders its 6 products with a virtualised list and no start-up work.",
+      "actual_cause": "3000 extra rows are rendered at once in a ScrollView and 700 ms of synchronous JS runs on mount.",
+      "fault_location": "src/catalogConfig.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Cold-start the app and measure time to the first interactive catalogue (adb shell am start -W, Perfetto/dumpsys gfxinfo)"
+      ],
+      "observable_symptom": "Start-up is slower by at least 700 ms and scrolling renders thousands of views (measurable with startup time, frame stats, memory).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/shopping/shopping.test.tsx",
+        "failing_test_on_faulty_version": "shopping [SHOP-P01] the catalogue screen mounts quickly (< 400 ms after a warm-up render)",
+        "failure_message_excerpt": "Error: expect(received).toBeLessThan(expected) |  | Expected: < 400 | Received:   7692",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "TASK-F01",
+      "app": "tasks",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.tasks.taskf01",
+      "reference_version": {
+        "project": "tasks__ref",
+        "package_id": "com.autofix.bench.tasks.ref",
+        "source": "apps/tasks"
+      },
+      "faulty_source_overlay": "faults/tasks/TASK-F01/src/removeTask.ts",
+      "category": "functional_defect",
+      "title": "Delete removes every task with the same title",
+      "expected_behavior": "task-delete-t1 removes only task t1; t3 (same title \"Buy milk\") stays.",
+      "actual_cause": "removeTask() filters by title instead of by id.",
+      "fault_location": "src/removeTask.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Tap task-delete-t1"
+      ],
+      "observable_symptom": "Both \"Buy milk\" tasks disappear (count 1 shown / 1 total).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/tasks/tasks.test.tsx",
+        "failing_test_on_faulty_version": "tasks [TASK-F01] deleting a task removes only that task, even if another task has the same title",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: true | Received: false",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "TASK-F02",
+      "app": "tasks",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.tasks.taskf02",
+      "reference_version": {
+        "project": "tasks__ref",
+        "package_id": "com.autofix.bench.tasks.ref",
+        "source": "apps/tasks"
+      },
+      "faulty_source_overlay": "faults/tasks/TASK-F02/src/validation.ts",
+      "category": "incorrect_validation",
+      "title": "Whitespace-only title accepted",
+      "expected_behavior": "A title of only spaces is rejected with \"Title is required\".",
+      "actual_cause": "validateTitle() does not trim before checking for emptiness.",
+      "fault_location": "src/validation.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Type three spaces in task-input",
+        "Tap task-add"
+      ],
+      "observable_symptom": "A task with an empty-looking title is added (4 total).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/tasks/tasks.test.tsx",
+        "failing_test_on_faulty_version": "tasks [TASK-F02] rejects an empty or whitespace-only title and does not add a task",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: true | Received: false",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "TASK-F03",
+      "app": "tasks",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.tasks.taskf03",
+      "reference_version": {
+        "project": "tasks__ref",
+        "package_id": "com.autofix.bench.tasks.ref",
+        "source": "apps/tasks"
+      },
+      "faulty_source_overlay": "faults/tasks/TASK-F03/src/toggleTask.ts",
+      "category": "functional_defect",
+      "title": "Toggle affects every task with the same title",
+      "expected_behavior": "task-toggle-t1 toggles only t1.",
+      "actual_cause": "toggleTask() matches on title instead of id.",
+      "fault_location": "src/toggleTask.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Tap task-toggle-t1"
+      ],
+      "observable_symptom": "t1 and t3 both become completed.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/tasks/tasks.test.tsx",
+        "failing_test_on_faulty_version": "tasks [TASK-F03] toggling a task changes only that task, even if another task has the same title",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: false | Received: true",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "TASK-F04",
+      "app": "tasks",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.tasks.taskf04",
+      "reference_version": {
+        "project": "tasks__ref",
+        "package_id": "com.autofix.bench.tasks.ref",
+        "source": "apps/tasks"
+      },
+      "faulty_source_overlay": "faults/tasks/TASK-F04/src/filters.ts",
+      "category": "functional_defect",
+      "title": "Active filter shows completed tasks",
+      "expected_behavior": "The Active filter hides completed tasks.",
+      "actual_cause": "filterTasks(\"active\") returns all tasks.",
+      "fault_location": "src/filters.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Tap task-toggle-t2",
+        "Tap filter-active"
+      ],
+      "observable_symptom": "The completed task t2 is still listed under Active.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/tasks/tasks.test.tsx",
+        "failing_test_on_faulty_version": "tasks [TASK-F04] the Active filter hides completed tasks and Done shows only completed ones",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: false | Received: true",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "TASK-F05",
+      "app": "tasks",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.tasks.taskf05",
+      "reference_version": {
+        "project": "tasks__ref",
+        "package_id": "com.autofix.bench.tasks.ref",
+        "source": "apps/tasks"
+      },
+      "faulty_source_overlay": "faults/tasks/TASK-F05/src/editTask.ts",
+      "category": "functional_defect",
+      "title": "Edited title is not saved",
+      "expected_behavior": "Saving an edited title updates the list.",
+      "actual_cause": "editTask() returns the state unchanged.",
+      "fault_location": "src/editTask.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Tap task-edit-t2",
+        "Replace the text of edit-input with \"Write final report\"",
+        "Tap edit-save"
+      ],
+      "observable_symptom": "The list still shows \"Write report\".",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/tasks/tasks.test.tsx",
+        "failing_test_on_faulty_version": "tasks [TASK-F05] editing a task saves the new title and returns to the list",
+        "failure_message_excerpt": "Error: expect(received).not.toBeNull() |  | Received: null |     at Object.toBeNull (D:\\AutoFix\\AutoFix-AI\\benchmark\\expo-apps\\oracle\\tasks\\tasks.test.tsx:80:62)",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "TASK-P01",
+      "app": "tasks",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.tasks.taskp01",
+      "reference_version": {
+        "project": "tasks__ref",
+        "package_id": "com.autofix.bench.tasks.ref",
+        "source": "apps/tasks"
+      },
+      "faulty_source_overlay": "faults/tasks/TASK-P01/src/selectors.ts",
+      "category": "performance_heavy_resource",
+      "title": "Expensive visible-list computation (controlled workload)",
+      "expected_behavior": "Computing the visible list of 2000 tasks takes well under 100 ms.",
+      "actual_cause": "visibleTasks() repeats an O(n^2) pass 30 times on every call (every render).",
+      "fault_location": "src/selectors.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Run the oracle test (JS-level measurement); on a device the cost shows as slow typing/filtering once the list is large"
+      ],
+      "observable_symptom": "Measured in the oracle test as a call time above 100 ms for 2000 tasks (not reachable from the UI with the 3 seeded tasks).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/tasks/tasks.test.tsx",
+        "failing_test_on_faulty_version": "tasks [TASK-P01] computing the visible list for 2000 tasks takes under 100 ms",
+        "failure_message_excerpt": "Error: expect(received).toBeLessThan(expected) |  | Expected: < 100 | Received:   1000",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "PROF-F01",
+      "app": "profile",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.profile.proff01",
+      "reference_version": {
+        "project": "profile__ref",
+        "package_id": "com.autofix.bench.profile.ref",
+        "source": "apps/profile"
+      },
+      "faulty_source_overlay": "faults/profile/PROF-F01/src/validators.ts",
+      "category": "incorrect_validation",
+      "title": "Age range and integer check missing",
+      "expected_behavior": "Age must be a whole number from 13 to 120.",
+      "actual_cause": "validateAge() only checks that the text is numeric.",
+      "fault_location": "src/validators.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Fill a valid profile but enter -5 (also 0, 12, 121, 200, 3.5) in profile-age",
+        "Tap profile-save"
+      ],
+      "observable_symptom": "The profile is saved with an impossible age.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/profile/profile.test.tsx",
+        "failing_test_on_faulty_version": "profile [PROF-F01] rejects ages outside 13-120 and non-integers",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: true | Received: false",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "PROF-F02",
+      "app": "profile",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.profile.proff02",
+      "reference_version": {
+        "project": "profile__ref",
+        "package_id": "com.autofix.bench.profile.ref",
+        "source": "apps/profile"
+      },
+      "faulty_source_overlay": "faults/profile/PROF-F02/src/validators.ts",
+      "category": "incorrect_validation",
+      "title": "Phone number accepts letters",
+      "expected_behavior": "Phone accepts digits, spaces, dashes and a leading +, with 7 to 15 digits.",
+      "actual_cause": "validatePhone() checks only the text length (7 to 15 characters).",
+      "fault_location": "src/validators.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Fill a valid profile but enter \"abc1234567\" in profile-phone",
+        "Tap profile-save"
+      ],
+      "observable_symptom": "The profile is saved with a phone number containing letters.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/profile/profile.test.tsx",
+        "failing_test_on_faulty_version": "profile [PROF-F02] rejects a phone number containing letters or too few digits",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: true | Received: false",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "PROF-F03",
+      "app": "profile",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.profile.proff03",
+      "reference_version": {
+        "project": "profile__ref",
+        "package_id": "com.autofix.bench.profile.ref",
+        "source": "apps/profile"
+      },
+      "faulty_source_overlay": "faults/profile/PROF-F03/src/validators.ts",
+      "category": "incorrect_validation",
+      "title": "Bio limit shown but not enforced",
+      "expected_behavior": "A bio of more than 160 characters is rejected.",
+      "actual_cause": "validateBio() always returns null.",
+      "fault_location": "src/validators.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Enter 161 characters in profile-bio (counter shows 161/160)",
+        "Tap profile-save"
+      ],
+      "observable_symptom": "The profile is saved with the over-long bio.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/profile/profile.test.tsx",
+        "failing_test_on_faulty_version": "profile [PROF-F03] rejects a bio over 160 characters and the counter shows the length",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: true | Received: false",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "PROF-F04",
+      "app": "profile",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.profile.proff04",
+      "reference_version": {
+        "project": "profile__ref",
+        "package_id": "com.autofix.bench.profile.ref",
+        "source": "apps/profile"
+      },
+      "faulty_source_overlay": "faults/profile/PROF-F04/src/saveProfile.ts",
+      "category": "functional_defect",
+      "title": "Summary shows stale data",
+      "expected_behavior": "After saving, the summary shows the values just entered.",
+      "actual_cause": "commitProfile() returns the previous profile instead of the draft.",
+      "fault_location": "src/saveProfile.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Fill a valid profile and tap profile-save"
+      ],
+      "observable_symptom": "The summary is blank after the first save, and one save behind afterwards.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/profile/profile.test.tsx",
+        "failing_test_on_faulty_version": "profile [PROF-F04] saves a valid profile and shows it on the summary screen",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: \"Alice Example\" | Received: \"\"",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "PROF-F05",
+      "app": "profile",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.profile.proff05",
+      "reference_version": {
+        "project": "profile__ref",
+        "package_id": "com.autofix.bench.profile.ref",
+        "source": "apps/profile"
+      },
+      "faulty_source_overlay": "faults/profile/PROF-F05/src/validators.ts",
+      "category": "incorrect_validation",
+      "title": "Whitespace-only name accepted",
+      "expected_behavior": "A name of only spaces is rejected with \"Name is required\".",
+      "actual_cause": "validateName() checks emptiness before trimming.",
+      "fault_location": "src/validators.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Enter three spaces in profile-name and valid values elsewhere",
+        "Tap profile-save"
+      ],
+      "observable_symptom": "The profile is saved with a blank-looking name.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/profile/profile.test.tsx",
+        "failing_test_on_faulty_version": "profile [PROF-F05] rejects a whitespace-only name",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: true | Received: false",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "PROF-H01",
+      "app": "profile",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.profile.profh01",
+      "reference_version": {
+        "project": "profile__ref",
+        "package_id": "com.autofix.bench.profile.ref",
+        "source": "apps/profile"
+      },
+      "faulty_source_overlay": "faults/profile/PROF-H01/src/theme.ts",
+      "category": "hci_measurable",
+      "title": "Inconsistent and too-small phone field",
+      "expected_behavior": "All single-line fields have the same height of 48 dp.",
+      "actual_cause": "fieldHeight(\"phone\") returns 32 while the others return 48.",
+      "fault_location": "src/theme.ts",
+      "preconditions": [],
+      "reproduction_steps": [
+        "Read the bounds of profile-name, profile-email, profile-phone and profile-age (uiautomator)"
+      ],
+      "observable_symptom": "The phone field is 32 dp high (the others 48 dp).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/profile/profile.test.tsx",
+        "failing_test_on_faulty_version": "profile [PROF-H01] all single-line fields have the same 48dp height",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 1 | Received: 2",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "API-F01",
+      "app": "api",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.api.apif01",
+      "reference_version": {
+        "project": "api__ref",
+        "package_id": "com.autofix.bench.api.ref",
+        "source": "apps/api"
+      },
+      "faulty_source_overlay": "faults/api/API-F01/src/status.ts",
+      "category": "network_failure",
+      "title": "HTTP 500 not treated as an error",
+      "expected_behavior": "A 500 response shows \"The server returned an error (500)\" with a Retry button.",
+      "actual_cause": "isSuccess() accepts every status below 600, so the error body is handled as data.",
+      "fault_location": "src/status.ts",
+      "preconditions": [
+        {
+          "mock_mode": "http500"
+        }
+      ],
+      "reproduction_steps": [
+        "Set the mock server mode to http500",
+        "Open the app (or tap posts-refresh)"
+      ],
+      "observable_symptom": "No error message and no Retry button; the screen is empty or shows no posts.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/api/api.test.tsx",
+        "failing_test_on_faulty_version": "api [API-F01] a 500 response shows an error with a retry button, not a list",
+        "failure_message_excerpt": "Error: expect(received).toMatch(expected) |  | Expected pattern: /500/ | Received string:  \"The server sent an unexpected response.\"",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "API-F02",
+      "app": "api",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.api.apif02",
+      "reference_version": {
+        "project": "api__ref",
+        "package_id": "com.autofix.bench.api.ref",
+        "source": "apps/api"
+      },
+      "faulty_source_overlay": "faults/api/API-F02/src/config.ts",
+      "category": "network_failure",
+      "title": "No request timeout",
+      "expected_behavior": "A server that never answers produces a timeout error after 3 seconds.",
+      "actual_cause": "config.timeoutMs is 0, which disables the abort timer.",
+      "fault_location": "src/config.ts",
+      "preconditions": [
+        {
+          "mock_mode": "timeout"
+        }
+      ],
+      "reproduction_steps": [
+        "Set the mock server mode to timeout",
+        "Open the app and wait 10 seconds"
+      ],
+      "observable_symptom": "The loading indicator never disappears.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/api/api.test.tsx",
+        "failing_test_on_faulty_version": "api [API-F02] a request that never answers ends with a timeout error",
+        "failure_message_excerpt": "Error: Unable to find an element with testID: posts-error |  | <RNCSafeAreaProvider> |   <RNSScreenStack>",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "API-F03",
+      "app": "api",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.api.apif03",
+      "reference_version": {
+        "project": "api__ref",
+        "package_id": "com.autofix.bench.api.ref",
+        "source": "apps/api"
+      },
+      "faulty_source_overlay": "faults/api/API-F03/src/parse.ts",
+      "category": "network_failure",
+      "title": "Unexpected JSON shape is rendered blindly",
+      "expected_behavior": "A 200 response that is valid JSON but not a list of posts shows \"The server sent an unexpected response\".",
+      "actual_cause": "parsePosts() casts the value without validation.",
+      "fault_location": "src/parse.ts",
+      "preconditions": [
+        {
+          "mock_mode": "wrongshape"
+        }
+      ],
+      "reproduction_steps": [
+        "Set the mock server mode to wrongshape",
+        "Open the app"
+      ],
+      "observable_symptom": "No error message; the screen is blank (no list, no empty state).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/api/api.test.tsx",
+        "failing_test_on_faulty_version": "api [API-F03] a 200 response with an unexpected JSON shape is rejected with an error message",
+        "failure_message_excerpt": "Error: Unable to find an element with testID: posts-error |  | <RNCSafeAreaProvider> |   <RNSScreenStack>",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "API-F04",
+      "app": "api",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.api.apif04",
+      "reference_version": {
+        "project": "api__ref",
+        "package_id": "com.autofix.bench.api.ref",
+        "source": "apps/api"
+      },
+      "faulty_source_overlay": "faults/api/API-F04/src/merge.ts",
+      "category": "functional_defect",
+      "title": "Refresh duplicates the list",
+      "expected_behavior": "Refresh replaces the list (3 posts stay 3 posts).",
+      "actual_cause": "mergeResults() returns [...previous, ...next].",
+      "fault_location": "src/merge.ts",
+      "preconditions": [
+        {
+          "mock_mode": "ok"
+        }
+      ],
+      "reproduction_steps": [
+        "Open the app (3 posts)",
+        "Tap posts-refresh"
+      ],
+      "observable_symptom": "Six posts are listed after one refresh (nine after two).",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/api/api.test.tsx",
+        "failing_test_on_faulty_version": "api [API-F04] refreshing replaces the list instead of appending to it",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 3 | Received: 6",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "API-F05",
+      "app": "api",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.api.apif05",
+      "reference_version": {
+        "project": "api__ref",
+        "package_id": "com.autofix.bench.api.ref",
+        "source": "apps/api"
+      },
+      "faulty_source_overlay": "faults/api/API-F05/src/cacheLabel.ts",
+      "category": "network_failure",
+      "title": "Stale data shown without a warning",
+      "expected_behavior": "After a failed refresh the old posts are shown with the label \"Offline copy (may be outdated)\" next to the error.",
+      "actual_cause": "staleLabel() always returns null.",
+      "fault_location": "src/cacheLabel.ts",
+      "preconditions": [
+        {
+          "mock_mode": "ok then http500"
+        }
+      ],
+      "reproduction_steps": [
+        "Open the app (3 posts)",
+        "Set the mock server mode to http500",
+        "Tap posts-refresh"
+      ],
+      "observable_symptom": "The error is shown together with the old posts but no outdated-copy label.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/api/api.test.tsx",
+        "failing_test_on_faulty_version": "api [API-F05] old data kept after a failed refresh is labelled as an outdated copy",
+        "failure_message_excerpt": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: true | Received: false",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    },
+    {
+      "case_id": "API-R01",
+      "app": "api",
+      "app_version": "1.0.0",
+      "version_role": "faulty",
+      "package_id": "com.autofix.bench.api.apir01",
+      "reference_version": {
+        "project": "api__ref",
+        "package_id": "com.autofix.bench.api.ref",
+        "source": "apps/api"
+      },
+      "faulty_source_overlay": "faults/api/API-R01/src/auth.ts",
+      "category": "expected_rejection",
+      "title": "Rejected session (401) not handled",
+      "expected_behavior": "A 401 response shows \"Your session expired. Please sign in again.\" with a Sign in button leading to the sign-in screen.",
+      "actual_cause": "isUnauthorized() always returns false, so the 401 is reported as a generic error.",
+      "fault_location": "src/auth.ts",
+      "preconditions": [
+        {
+          "mock_mode": "unauthorized"
+        }
+      ],
+      "reproduction_steps": [
+        "Set the mock server mode to unauthorized",
+        "Open the app",
+        "Tap posts-signin if it is shown"
+      ],
+      "observable_symptom": "A generic \"Could not reach the server\" error appears and there is no sign-in path.",
+      "evidence": {
+        "kind": "automated_oracle_test",
+        "oracle_test_file": "oracle/api/api.test.tsx",
+        "failing_test_on_faulty_version": "api [API-R01] a 401 response is rejected with a session-expired state that leads to sign-in",
+        "failure_message_excerpt": "Error: Unable to find an element with testID: posts-session-expired |  | <RNCSafeAreaProvider> |   <RNSScreenStack>",
+        "reference_version_passes_all": true,
+        "measured_at": "2026-12-05T04:01:27.631Z"
+      }
+    }
+  ]
+}

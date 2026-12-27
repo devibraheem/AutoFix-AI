@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-05T03:32:12.992Z",
+  "expo_cli": "expo export --platform android (Metro + Hermes)",
+  "results": [
+    {
+      "app": "shopping",
+      "case_id": "REF",
+      "ok": true,
+      "hermes_bundle_bytes": 1935400,
+      "seconds": 41.1
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F01",
+      "ok": true,
+      "hermes_bundle_bytes": 1935368,
+      "seconds": 40.5
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F02",
+      "ok": true,
+      "hermes_bundle_bytes": 1935367,
+      "seconds": 38.7
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F03",
+      "ok": true,
+      "hermes_bundle_bytes": 1935254,
+      "seconds": 32.1
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F04",
+      "ok": true,
+      "hermes_bundle_bytes": 1935370,
+      "seconds": 38.2
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-F05",
+      "ok": true,
+      "hermes_bundle_bytes": 1935382,
+      "seconds": 26.6
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-N01",
+      "ok": true,
+      "hermes_bundle_bytes": 1935401,
+      "seconds": 30.5
+    },
+    {
+      "app": "shopping",
+      "case_id": "SHOP-P01",
+      "ok": true,
+      "hermes_bundle_bytes": 1935409,
+      "seconds": 32
+    }
+  ]
+}

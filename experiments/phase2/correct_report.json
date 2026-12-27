@@ -1,0 +1,527 @@
+{
+  "report_version": 1,
+  "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+  "status": "completed",
+  "stop_reason": "completed",
+  "error": null,
+  "target_url": "http://127.0.0.1:57378",
+  "created_at": "2026-12-05T14:01:53.560806+00:00",
+  "started_at": "2026-12-05T14:01:53.571229+00:00",
+  "finished_at": "2026-12-05T14:02:05.268255+00:00",
+  "configuration": {
+    "limits": {
+      "max_pages": 20,
+      "max_actions": 40,
+      "max_actions_per_page": 8,
+      "max_seconds": 90,
+      "nav_timeout_ms": 8000,
+      "max_retries": 1
+    },
+    "scenario_count": 0,
+    "test_account_used": false,
+    "allow_mutating_requests": false,
+    "expected_behavior": null
+  },
+  "environment": {
+    "browser": "chromium",
+    "browser_version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "headless": true
+  },
+  "summary": {
+    "pages_visited": 5,
+    "actions": 9,
+    "skipped_unsafe": 2,
+    "blocked_requests": 0,
+    "external_links_not_visited": 0,
+    "findings": 0,
+    "counters": {
+      "requests": 20,
+      "responses": 20,
+      "console_messages": 0,
+      "exceptions": 0
+    }
+  },
+  "findings": [],
+  "pages": [
+    {
+      "url": "http://127.0.0.1:57378/",
+      "status": 200,
+      "title": "Welcome (correct site)"
+    },
+    {
+      "url": "http://127.0.0.1:57378/about",
+      "status": 200,
+      "title": "About"
+    },
+    {
+      "url": "http://127.0.0.1:57378/products",
+      "status": 200,
+      "title": "Products"
+    },
+    {
+      "url": "http://127.0.0.1:57378/contact",
+      "status": 200,
+      "title": "Contact"
+    },
+    {
+      "url": "http://127.0.0.1:57378/search?q=",
+      "status": 200,
+      "title": "Search results"
+    }
+  ],
+  "action_history": [
+    {
+      "action_id": 1,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:01:55.940863+00:00",
+      "page_url": "http://127.0.0.1:57378/",
+      "target": "http://127.0.0.1:57378/",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:57378/",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 2,
+      "type": "click",
+      "timestamp": "2026-12-05T14:01:58.036576+00:00",
+      "page_url": "http://127.0.0.1:57378/",
+      "target": "Show details",
+      "result": "ok",
+      "detail": "page content changed",
+      "url_after": "http://127.0.0.1:57378/",
+      "state_before": {
+        "url": "http://127.0.0.1:57378/",
+        "dom_hash": "9229fdbd022b289e"
+      },
+      "state_after": {
+        "url": "http://127.0.0.1:57378/",
+        "dom_hash": "8c722514f35039f2"
+      }
+    },
+    {
+      "action_id": 3,
+      "type": "click",
+      "timestamp": "2026-12-05T14:01:58.356633+00:00",
+      "page_url": "http://127.0.0.1:57378/",
+      "target": "Find",
+      "result": "ok",
+      "detail": "navigated",
+      "url_after": "http://127.0.0.1:57378/search?q=",
+      "state_before": {
+        "url": "http://127.0.0.1:57378/",
+        "dom_hash": "8c722514f35039f2"
+      },
+      "state_after": {
+        "url": "http://127.0.0.1:57378/search?q=",
+        "dom_hash": "be0757bee8b9971a"
+      }
+    },
+    {
+      "action_id": 4,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:01:59.428266+00:00",
+      "page_url": "http://127.0.0.1:57378/about",
+      "target": "http://127.0.0.1:57378/about",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:57378/about",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 5,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:00.413671+00:00",
+      "page_url": "http://127.0.0.1:57378/products",
+      "target": "http://127.0.0.1:57378/products",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:57378/products",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 6,
+      "type": "click",
+      "timestamp": "2026-12-05T14:02:01.390773+00:00",
+      "page_url": "http://127.0.0.1:57378/products",
+      "target": "Show details",
+      "result": "ok",
+      "detail": "page content changed",
+      "url_after": "http://127.0.0.1:57378/products",
+      "state_before": {
+        "url": "http://127.0.0.1:57378/products",
+        "dom_hash": "a502dc8d772b15cb"
+      },
+      "state_after": {
+        "url": "http://127.0.0.1:57378/products",
+        "dom_hash": "e9e4dc5de823b8c4"
+      }
+    },
+    {
+      "action_id": 7,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:01.769636+00:00",
+      "page_url": "http://127.0.0.1:57378/contact",
+      "target": "http://127.0.0.1:57378/contact",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:57378/contact",
+      "state_before": {},
+      "state_after": {}
+    },
+    {
+      "action_id": 8,
+      "type": "click",
+      "timestamp": "2026-12-05T14:02:02.596327+00:00",
+      "page_url": "http://127.0.0.1:57378/contact",
+      "target": "Find",
+      "result": "ok",
+      "detail": "navigated",
+      "url_after": "http://127.0.0.1:57378/search?q=",
+      "state_before": {
+        "url": "http://127.0.0.1:57378/contact",
+        "dom_hash": "de3ad2c45447a96b"
+      },
+      "state_after": {
+        "url": "http://127.0.0.1:57378/search?q=",
+        "dom_hash": "be0757bee8b9971a"
+      }
+    },
+    {
+      "action_id": 9,
+      "type": "navigate",
+      "timestamp": "2026-12-05T14:02:03.632632+00:00",
+      "page_url": "http://127.0.0.1:57378/search?q=",
+      "target": "http://127.0.0.1:57378/search?q=",
+      "result": "ok",
+      "detail": "HTTP 200",
+      "url_after": "http://127.0.0.1:57378/search?q=",
+      "state_before": {},
+      "state_after": {}
+    }
+  ],
+  "skipped_actions": [
+    {
+      "kind": "link",
+      "text": "Log out",
+      "target": "http://127.0.0.1:57378/logout",
+      "reason": "destructive/state-changing looking link"
+    },
+    {
+      "kind": "button",
+      "text": "Delete account",
+      "target": "http://127.0.0.1:57378/",
+      "reason": "destructive/state-changing looking control"
+    }
+  ],
+  "blocked_requests": [],
+  "external_links": [],
+  "scenario_results": [],
+  "evidence": [
+    {
+      "evidence_id": "72e4ae96-1ff4-4e42-a398-4af8997fda3e",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "screenshot",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/72e4ae96-1ff4-4e42-a398-4af8997fda3e.png",
+      "sha256": "66d45d05d96fbb498254d40bc6d4f8fc69c4de69e04694cb0ed9453e71515610",
+      "captured_at": "2026-12-05T14:01:57.963803Z",
+      "metadata": {
+        "label": "page-1",
+        "url": "http://127.0.0.1:57378/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "509f9007-fb67-4061-9609-90bec9a1e47f",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "dom",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/509f9007-fb67-4061-9609-90bec9a1e47f.html",
+      "sha256": "0bea7ac3fd8cdd38d9b56175761aced990166a23ca9095dda5ff102dec288cf7",
+      "captured_at": "2026-12-05T14:01:57.972724Z",
+      "metadata": {
+        "label": "page-1",
+        "url": "http://127.0.0.1:57378/"
+      }
+    },
+    {
+      "evidence_id": "1801ea18-0891-4488-883f-9a95635075e8",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/1801ea18-0891-4488-883f-9a95635075e8.json",
+      "sha256": "12ef8a2e97bc10e9c51a83a47ffd596512c917a78bdb5a9845a82f0e103637d5",
+      "captured_at": "2026-12-05T14:01:57.995816Z",
+      "metadata": {
+        "label": "page-1",
+        "url": "http://127.0.0.1:57378/",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "6bdee941-f221-4e7c-88f6-27d3fd3f2a8e",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/6bdee941-f221-4e7c-88f6-27d3fd3f2a8e.json",
+      "sha256": "6ec17328e5d49235b144051b6b9f18a4c3f16d2c4c0d86a51ce3bd30e6b00490",
+      "captured_at": "2026-12-05T14:01:59.384220Z",
+      "metadata": {
+        "label": "page-1",
+        "url": "http://127.0.0.1:57378/",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "888bcefa-4822-4682-a4a5-c1465f5def60",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "screenshot",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/888bcefa-4822-4682-a4a5-c1465f5def60.png",
+      "sha256": "db88c7341d32850e70261ebc0fc174eabd2a3ea4ebec4a6d67479d01feccc6f1",
+      "captured_at": "2026-12-05T14:02:00.183484Z",
+      "metadata": {
+        "label": "page-2",
+        "url": "http://127.0.0.1:57378/about",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "1b9dfe3e-7698-40bd-bc68-d97662c7a15a",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "dom",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/1b9dfe3e-7698-40bd-bc68-d97662c7a15a.html",
+      "sha256": "e9eb9549e775ec68ea01427f167b051eb25c7a8232db1093b5fd705c3f3a799a",
+      "captured_at": "2026-12-05T14:02:00.247896Z",
+      "metadata": {
+        "label": "page-2",
+        "url": "http://127.0.0.1:57378/about"
+      }
+    },
+    {
+      "evidence_id": "e2eb8b5d-8a0a-4d44-b7c2-de34db424e79",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/e2eb8b5d-8a0a-4d44-b7c2-de34db424e79.json",
+      "sha256": "d214016433308e767cd357450ebb0f0b06d6cb176576c6f0b0896b885b838fb2",
+      "captured_at": "2026-12-05T14:02:00.271733Z",
+      "metadata": {
+        "label": "page-2",
+        "url": "http://127.0.0.1:57378/about",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "59953306-03a2-43a9-8448-8c990a03b521",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/59953306-03a2-43a9-8448-8c990a03b521.json",
+      "sha256": "64eac55f0687c73f1a81599273a78bd5a100b443bd542fe608ad3f8d6c2bbb56",
+      "captured_at": "2026-12-05T14:02:00.359933Z",
+      "metadata": {
+        "label": "page-2",
+        "url": "http://127.0.0.1:57378/about",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "bb0cd8a3-0480-43c4-8cdc-63afbfa2e0cf",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "screenshot",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/bb0cd8a3-0480-43c4-8cdc-63afbfa2e0cf.png",
+      "sha256": "2c588723dc82b957a1a43017f486d000ced61aa2c53ae771c3b869863162bcbd",
+      "captured_at": "2026-12-05T14:02:01.259432Z",
+      "metadata": {
+        "label": "page-3",
+        "url": "http://127.0.0.1:57378/products",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "ef7d0909-d677-4f69-8901-5a56a3436e44",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "dom",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/ef7d0909-d677-4f69-8901-5a56a3436e44.html",
+      "sha256": "336613ac9afdfeb5da9380bb76ca2aa189f41644a3d74913124461881ef1d274",
+      "captured_at": "2026-12-05T14:02:01.303271Z",
+      "metadata": {
+        "label": "page-3",
+        "url": "http://127.0.0.1:57378/products"
+      }
+    },
+    {
+      "evidence_id": "fa2cb34b-bbd4-4291-82f7-d0d8a737a3e8",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/fa2cb34b-bbd4-4291-82f7-d0d8a737a3e8.json",
+      "sha256": "4a29a1bd4bb35254afe180a53d5edd602c9047071c663538d7d925967b64baa9",
+      "captured_at": "2026-12-05T14:02:01.338397Z",
+      "metadata": {
+        "label": "page-3",
+        "url": "http://127.0.0.1:57378/products",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "521bb74f-46d1-4f7f-bba3-d3974762cb31",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/521bb74f-46d1-4f7f-bba3-d3974762cb31.json",
+      "sha256": "1486545f8904fda1b2a9562ef76899a0220ffb9092a2514c8af0cd9935d43cae",
+      "captured_at": "2026-12-05T14:02:01.709278Z",
+      "metadata": {
+        "label": "page-3",
+        "url": "http://127.0.0.1:57378/products",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "7d61bef5-5efa-4c50-8fec-e71ac29d7396",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "screenshot",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/7d61bef5-5efa-4c50-8fec-e71ac29d7396.png",
+      "sha256": "1b917694b369874496a14bdf9b79109409d89aa6a89d51b235f772a52b530f2f",
+      "captured_at": "2026-12-05T14:02:02.464879Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:57378/contact",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "5820ae1c-4775-463b-86f1-1c9925c0cf87",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "dom",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/5820ae1c-4775-463b-86f1-1c9925c0cf87.html",
+      "sha256": "270656912d9dc1094182d8e4e2766a5cc300f1d9ec3187fbddbced1ec2762e88",
+      "captured_at": "2026-12-05T14:02:02.508042Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:57378/contact"
+      }
+    },
+    {
+      "evidence_id": "c1caee0a-f5ac-4eec-a6bc-4942afcb3f28",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/c1caee0a-f5ac-4eec-a6bc-4942afcb3f28.json",
+      "sha256": "0fde63c6b80ab52828e22487019da95d6c5d651d17cc7584c0eaf84b76021bc3",
+      "captured_at": "2026-12-05T14:02:02.546149Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:57378/contact",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "dd080975-a06f-48c4-ba92-02b60d96adbe",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/dd080975-a06f-48c4-ba92-02b60d96adbe.json",
+      "sha256": "0208313044176a864b5d7698d6cc29212c1373874ba587985c2de07228b2b798",
+      "captured_at": "2026-12-05T14:02:03.591960Z",
+      "metadata": {
+        "label": "page-4",
+        "url": "http://127.0.0.1:57378/contact",
+        "log_type": "network"
+      }
+    },
+    {
+      "evidence_id": "b3ced12b-47c3-48b4-9afd-74d93748c7e5",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "screenshot",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/b3ced12b-47c3-48b4-9afd-74d93748c7e5.png",
+      "sha256": "fe54d97b011d0c544f5143667280cb2a74c96aeb538a6c2cab246bb49461a655",
+      "captured_at": "2026-12-05T14:02:04.323873Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:57378/search?q=",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "masked": "password and hidden inputs"
+      }
+    },
+    {
+      "evidence_id": "d237e33f-31b2-41da-b5af-8f1028bd543c",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "dom",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/d237e33f-31b2-41da-b5af-8f1028bd543c.html",
+      "sha256": "3395a93492b0296fcf1d6b2cdf049efe53ae6fccba71292a3fb851153306932f",
+      "captured_at": "2026-12-05T14:02:04.381774Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:57378/search?q="
+      }
+    },
+    {
+      "evidence_id": "8ecae16b-3c9e-43f9-a40d-6a8634623a3e",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/8ecae16b-3c9e-43f9-a40d-6a8634623a3e.json",
+      "sha256": "b8644d9e6320a8e1319b222db5aca44ae2803472c5ea7228c4237541dbd81b8d",
+      "captured_at": "2026-12-05T14:02:04.417051Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:57378/search?q=",
+        "log_type": "page_state"
+      }
+    },
+    {
+      "evidence_id": "4cc2bbbe-6fd0-4ecd-8f64-2245ff2a6726",
+      "scan_id": "e3399b49-987e-4e57-9c5a-81febbf649fe",
+      "kind": "log",
+      "storage_path": "e3399b49-987e-4e57-9c5a-81febbf649fe/4cc2bbbe-6fd0-4ecd-8f64-2245ff2a6726.json",
+      "sha256": "2db718dc7a5c66f59e6a65ee1e0f877a4004f7d0483098c860fc619bae364a0f",
+      "captured_at": "2026-12-05T14:02:04.437996Z",
+      "metadata": {
+        "label": "page-5",
+        "url": "http://127.0.0.1:57378/search?q=",
+        "log_type": "network"
+      }
+    }
+  ],
+  "limitations": [
+    "All findings are SUSPECTED defects from browser observations; none are validated (AIBV is a later phase).",
+    "Only same-origin pages are explored; external links are counted but not visited.",
+    "Non-GET requests are blocked during exploration; forms/buttons that look destructive are never used.",
+    "Screenshots mask password/hidden inputs, but visual content cannot be redacted pixel-by-pixel.",
+    "DNS rebinding between the guard check and Chromium's own lookup is narrowed, not eliminated; use network isolation in production."
+  ],
+  "_duration_seconds": 12.1,
+  "_server_hits": {
+    "GET /": 2,
+    "GET /static/site.css": 9,
+    "GET /search": 3,
+    "GET /about": 1,
+    "GET /products": 1,
+    "GET /img/logo.svg": 1,
+    "GET /api/items": 1,
+    "GET /contact": 2
+  }
+}

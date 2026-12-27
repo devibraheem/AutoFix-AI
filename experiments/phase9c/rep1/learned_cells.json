@@ -1,0 +1,70 @@
+{
+ "n_training_observations": 464,
+ "min_count": 1,
+ "fallback_to_hand_written": [
+  "expected_behavior_check/defect",
+  "expected_behavior_check/agent_mistake",
+  "expected_behavior_check/environment_failure"
+ ],
+ "changed_vs_hand_written": [
+  {
+   "cell": "network_inspection/agent_mistake",
+   "hand": [
+    "policy_blocked",
+    "supported",
+    "unsupported"
+   ],
+   "learned": [
+    "supported",
+    "unsupported"
+   ]
+  },
+  {
+   "cell": "independent_replay/defect",
+   "hand": [
+    "intermittent",
+    "reproduced"
+   ],
+   "learned": [
+    "reproduced"
+   ]
+  },
+  {
+   "cell": "independent_replay/environment_failure",
+   "hand": [
+    "intermittent",
+    "not_reproduced",
+    "replay_infra_failure"
+   ],
+   "learned": [
+    "not_reproduced",
+    "replay_infra_failure",
+    "reproduced"
+   ]
+  },
+  {
+   "cell": "clean_session_retest/environment_failure",
+   "hand": [
+    "absent",
+    "unreachable"
+   ],
+   "learned": [
+    "absent",
+    "persists",
+    "unreachable"
+   ]
+  },
+  {
+   "cell": "environment_health_check/environment_failure",
+   "hand": [
+    "degraded",
+    "down",
+    "healthy"
+   ],
+   "learned": [
+    "down",
+    "healthy"
+   ]
+  }
+ ]
+}

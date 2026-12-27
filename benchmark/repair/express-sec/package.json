@@ -1,0 +1,8 @@
+{
+  "name": "bench-express-sec",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutoFix repair benchmark: Express app with seeded security CONFIGURATION weaknesses (technology banner, missing response headers, session cookie without HttpOnly/SameSite).",
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "dependencies": { "express": "4.21.2" }
+}

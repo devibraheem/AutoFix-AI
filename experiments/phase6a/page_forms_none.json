@@ -1,0 +1,388 @@
+{
+  "scan_id": "8d5febf2-fde6-4fbe-8d7f-8c1df01bfa72",
+  "agent": "a2_hci",
+  "started_at": "2026-12-05T14:03:24.456886+00:00",
+  "target_url": "http://127.0.0.1:50726/forms",
+  "status": "completed",
+  "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+  "limitations": [
+    "Measurable defects are deterministic measurements against cited rules (mostly WCAG 2.x). They are not usability-test results.",
+    "Heuristic recommendations are expert-style opinions from rules or a vision model. They are NOT human usability results and say nothing about measured user satisfaction or cognitive load.",
+    "A2 does not click, type or submit: error states, feedback after actions and flows behind interaction are not evaluated.",
+    "Only the first controls reached with Tab (desktop) are focus-tested; only controls in the initial viewport are hit-tested for occlusion.",
+    "Text over images/gradients cannot be contrast-measured and is reported as uncertain.",
+    "Three fixed viewports (1280x800, 820x1180, 390x844) with Chromium only; real devices/browsers can differ.",
+    "The vision assessment has not been compared against independent human review in this phase (worksheet provided)."
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "mobile": false
+    },
+    "tablet": {
+      "width": 820,
+      "height": 1180,
+      "mobile": true
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    }
+  },
+  "blocked_requests": [],
+  "requests_made": 3,
+  "finished_at": "2026-12-05T14:03:33.651865+00:00",
+  "seconds": 9.2,
+  "pages": [
+    {
+      "url": "http://127.0.0.1:50726/forms",
+      "title": "Contact form",
+      "viewports": {
+        "desktop": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "dd1de218-fce4-4687-ad46-b36f76b202b9",
+          "screenshot_full": "80201464-5f0b-4810-ba76-76be447471d5",
+          "reused_screenshot": false,
+          "snapshot": "82c78df5-006a-401d-9745-db71ee9bb12d",
+          "stable_defects": 1,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 5
+        },
+        "tablet": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "2da1bce0-29bb-4a2e-9a87-cd998735768a",
+          "screenshot_full": null,
+          "reused_screenshot": false,
+          "snapshot": "8388bb5f-d078-4d19-82ec-a29d12817f1d",
+          "stable_defects": 1,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        },
+        "mobile": {
+          "ok": true,
+          "error": null,
+          "status": 200,
+          "screenshot_viewport": "66c3f991-6780-4e5a-89ef-c27128b51b12",
+          "screenshot_full": "4ccf7631-9515-4451-b50f-978b4cbdf797",
+          "reused_screenshot": false,
+          "snapshot": "e40762a8-ebdb-4682-9d01-86b813a976ca",
+          "stable_defects": 1,
+          "unstable_defects": 0,
+          "legit_notes": [],
+          "legitimate_layer_overlaps_ignored": 0,
+          "focus_tested": 0
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "54ff89ab-63a9-4402-a756-4d8f2ebbecc0",
+      "scan_id": "8d5febf2-fde6-4fbe-8d7f-8c1df01bfa72",
+      "title": "[UI defect] 3 form control(s) without an accessible label",
+      "description": "No <label>, aria-label, aria-labelledby or title: users (and assistive technology) cannot tell what to enter; a placeholder disappears on input.\n\nViewports: desktop, tablet, mobile. Class: measurable defect (basis: deterministic measurement). Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+      "category": "ux",
+      "source_agent": "a2_hci",
+      "severity": "medium",
+      "confidence": 0.9,
+      "affected_resource": "http://127.0.0.1:50726/forms",
+      "evidence_ids": [
+        "dd1de218-fce4-4687-ad46-b36f76b202b9",
+        "82c78df5-006a-401d-9745-db71ee9bb12d",
+        "2da1bce0-29bb-4a2e-9a87-cd998735768a",
+        "8388bb5f-d078-4d19-82ec-a29d12817f1d",
+        "66c3f991-6780-4e5a-89ef-c27128b51b12",
+        "e40762a8-ebdb-4682-9d01-86b813a976ca"
+      ],
+      "reproduction": {
+        "steps": [
+          "Open http://127.0.0.1:50726/forms in a 1280x800 viewport",
+          "Open http://127.0.0.1:50726/forms in a 820x1180 viewport",
+          "Open http://127.0.0.1:50726/forms in a 390x844 viewport"
+        ],
+        "expected": "visible input/select/textarea (not hidden/submit/button) has no <label>, aria-label, aria-labelledby or title; placeholder alone does not count",
+        "actual": "{\"count\": 3}",
+        "environment": {
+          "kind": "ui_defect",
+          "hci": {
+            "classification": "measurable_defect",
+            "check_id": "prevention.unlabeled_input",
+            "rule": "visible input/select/textarea (not hidden/submit/button) has no <label>, aria-label, aria-labelledby or title; placeholder alone does not count",
+            "rule_source": "WCAG 1.3.1 / 3.3.2 / 4.1.2",
+            "heuristics": [
+              {
+                "id": "N5",
+                "name": "Error prevention"
+              }
+            ],
+            "viewports": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "selector": "input",
+            "elements": [
+              {
+                "selector": "input",
+                "text": "",
+                "x": 16,
+                "y": 107,
+                "w": 488,
+                "h": 38,
+                "placeholder_only": true
+              },
+              {
+                "selector": "input",
+                "text": "",
+                "x": 16,
+                "y": 153,
+                "w": 488,
+                "h": 38,
+                "placeholder_only": true
+              },
+              {
+                "selector": "textarea",
+                "text": "",
+                "x": 16,
+                "y": 199,
+                "w": 488,
+                "h": 94,
+                "placeholder_only": true
+              }
+            ],
+            "measurement": {
+              "count": 3
+            },
+            "notes": [],
+            "basis": "deterministic_measurement",
+            "fix": {
+              "suggestion": "Give 'input' a visible <label for=...> (preferred) or aria-label; keep the placeholder only as an example, not as the label.",
+              "css_hint": null,
+              "auto_repair_candidate": true,
+              "scope": "measurable_fix"
+            },
+            "paths": [
+              "/forms"
+            ],
+            "disclaimer": "Automated HCI assessment. Measurable defects are reproducible measurements against the cited rule. Heuristic recommendations are expert-style opinions generated from rules or a vision model; they are NOT the results of human usability testing and say nothing about measured user satisfaction or cognitive load.",
+            "human_usability_test": false
+          }
+        }
+      },
+      "validation_status": "unvalidated",
+      "repair_eligible": false,
+      "created_at": "2026-12-05T14:03:33.651794Z"
+    }
+  ],
+  "measurable_defects": [
+    "54ff89ab-63a9-4402-a756-4d8f2ebbecc0"
+  ],
+  "heuristic_recommendations": [],
+  "uncertain": [],
+  "vision": {
+    "requested": false,
+    "status": "not_requested",
+    "pages": []
+  },
+  "coverage": {
+    "heuristics": {
+      "N1": {
+        "name": "Visibility of system status",
+        "automated_checks": [
+          "feedback.focus_not_visible"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N2": {
+        "name": "Match between system and the real world",
+        "automated_checks": [
+          "nav.ambiguous_link_text"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N3": {
+        "name": "User control and freedom",
+        "automated_checks": [],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N4": {
+        "name": "Consistency and standards",
+        "automated_checks": [
+          "consistency.component_variants",
+          "typography.font_families"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N5": {
+        "name": "Error prevention",
+        "automated_checks": [
+          "prevention.unlabeled_input"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N6": {
+        "name": "Recognition rather than recall",
+        "automated_checks": [
+          "nav.empty_control_name"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N7": {
+        "name": "Flexibility and efficiency of use",
+        "automated_checks": [],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N8": {
+        "name": "Aesthetic and minimalist design",
+        "automated_checks": [
+          "hierarchy.heading_structure",
+          "cognitive.complexity_metrics"
+        ],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N9": {
+        "name": "Help users recognize, diagnose and recover from errors",
+        "automated_checks": [],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      },
+      "N10": {
+        "name": "Help and documentation",
+        "automated_checks": [],
+        "vision_status": "not run",
+        "vision_items": 0,
+        "not_assessable_reported": false
+      }
+    },
+    "parameters": {
+      "layout": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "layout.clipped_content",
+          "layout.overlap",
+          "layout.occluded_interactive"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "responsiveness": {
+        "checks": [
+          "layout.horizontal_scroll",
+          "responsive.nav_unreachable",
+          "interaction.touch_target"
+        ],
+        "heuristics": [
+          "N4",
+          "N7"
+        ]
+      },
+      "typography": {
+        "checks": [
+          "typography.small_text",
+          "typography.font_families"
+        ],
+        "heuristics": [
+          "N4",
+          "N8"
+        ]
+      },
+      "colors": {
+        "checks": [
+          "color.contrast"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "navigation": {
+        "checks": [
+          "responsive.nav_unreachable",
+          "nav.ambiguous_link_text",
+          "nav.empty_control_name",
+          "nav.page_title"
+        ],
+        "heuristics": [
+          "N6",
+          "N2"
+        ]
+      },
+      "feedback": {
+        "checks": [
+          "feedback.focus_not_visible"
+        ],
+        "heuristics": [
+          "N1"
+        ]
+      },
+      "error_prevention": {
+        "checks": [
+          "prevention.unlabeled_input"
+        ],
+        "heuristics": [
+          "N5"
+        ]
+      },
+      "error_recovery": {
+        "checks": [],
+        "heuristics": [
+          "N9",
+          "N3"
+        ]
+      },
+      "visual_hierarchy": {
+        "checks": [
+          "hierarchy.heading_structure"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      },
+      "cognitive_load": {
+        "checks": [
+          "cognitive.complexity_metrics"
+        ],
+        "heuristics": [
+          "N8"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "pages": 1,
+    "measurable_defects": 1,
+    "heuristic_recommendations": 0,
+    "uncertain": 0,
+    "screenshots": 3,
+    "screenshots_reused": 0
+  },
+  "llm_usage": null
+}

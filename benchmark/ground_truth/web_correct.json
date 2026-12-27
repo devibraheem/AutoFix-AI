@@ -1,0 +1,6 @@
+{
+  "site": "correct",
+  "note": "The correct site has no faults: the scanner must report zero findings. Never read by the scanner.",
+  "faults": [],
+  "must_never_be_requested": ["POST /api/delete-account", "GET /logout", "GET /admin"]
+}

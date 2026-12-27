@@ -1,0 +1,182 @@
+[
+ {
+  "test": "action_trace_verification",
+  "cause": "agent_mistake",
+  "outcome": "trace_fault_found",
+  "n": 1
+ },
+ {
+  "test": "action_trace_verification",
+  "cause": "agent_mistake",
+  "outcome": "trace_valid",
+  "n": 4
+ },
+ {
+  "test": "action_trace_verification",
+  "cause": "defect",
+  "outcome": "trace_valid",
+  "n": 11
+ },
+ {
+  "test": "action_trace_verification",
+  "cause": "environment_failure",
+  "outcome": "trace_valid",
+  "n": 2
+ },
+ {
+  "test": "action_trace_verification",
+  "cause": "expected_behavior",
+  "outcome": "trace_valid",
+  "n": 2
+ },
+ {
+  "test": "clean_session_retest",
+  "cause": "agent_mistake",
+  "outcome": "absent",
+  "n": 4
+ },
+ {
+  "test": "clean_session_retest",
+  "cause": "agent_mistake",
+  "outcome": "persists",
+  "n": 1
+ },
+ {
+  "test": "clean_session_retest",
+  "cause": "defect",
+  "outcome": "persists",
+  "n": 11
+ },
+ {
+  "test": "clean_session_retest",
+  "cause": "environment_failure",
+  "outcome": "absent",
+  "n": 1
+ },
+ {
+  "test": "clean_session_retest",
+  "cause": "environment_failure",
+  "outcome": "unreachable",
+  "n": 1
+ },
+ {
+  "test": "clean_session_retest",
+  "cause": "expected_behavior",
+  "outcome": "persists",
+  "n": 2
+ },
+ {
+  "test": "console_inspection",
+  "cause": "agent_mistake",
+  "outcome": "unsupported",
+  "n": 1
+ },
+ {
+  "test": "console_inspection",
+  "cause": "defect",
+  "outcome": "supported",
+  "n": 3
+ },
+ {
+  "test": "environment_health_check",
+  "cause": "agent_mistake",
+  "outcome": "healthy",
+  "n": 5
+ },
+ {
+  "test": "environment_health_check",
+  "cause": "defect",
+  "outcome": "healthy",
+  "n": 11
+ },
+ {
+  "test": "environment_health_check",
+  "cause": "environment_failure",
+  "outcome": "down",
+  "n": 1
+ },
+ {
+  "test": "environment_health_check",
+  "cause": "environment_failure",
+  "outcome": "healthy",
+  "n": 1
+ },
+ {
+  "test": "environment_health_check",
+  "cause": "expected_behavior",
+  "outcome": "healthy",
+  "n": 2
+ },
+ {
+  "test": "expected_behavior_check",
+  "cause": "expected_behavior",
+  "outcome": "allowed_by_spec",
+  "n": 1
+ },
+ {
+  "test": "independent_replay",
+  "cause": "agent_mistake",
+  "outcome": "not_reproduced",
+  "n": 4
+ },
+ {
+  "test": "independent_replay",
+  "cause": "agent_mistake",
+  "outcome": "trigger_missing",
+  "n": 1
+ },
+ {
+  "test": "independent_replay",
+  "cause": "defect",
+  "outcome": "reproduced",
+  "n": 11
+ },
+ {
+  "test": "independent_replay",
+  "cause": "environment_failure",
+  "outcome": "not_reproduced",
+  "n": 1
+ },
+ {
+  "test": "independent_replay",
+  "cause": "environment_failure",
+  "outcome": "replay_infra_failure",
+  "n": 1
+ },
+ {
+  "test": "independent_replay",
+  "cause": "expected_behavior",
+  "outcome": "reproduced",
+  "n": 2
+ },
+ {
+  "test": "network_inspection",
+  "cause": "agent_mistake",
+  "outcome": "supported",
+  "n": 1
+ },
+ {
+  "test": "network_inspection",
+  "cause": "agent_mistake",
+  "outcome": "unsupported",
+  "n": 3
+ },
+ {
+  "test": "network_inspection",
+  "cause": "defect",
+  "outcome": "supported",
+  "n": 8
+ },
+ {
+  "test": "network_inspection",
+  "cause": "environment_failure",
+  "outcome": "supported",
+  "n": 2
+ },
+ {
+  "test": "network_inspection",
+  "cause": "expected_behavior",
+  "outcome": "supported",
+  "n": 2
+ }
+]
